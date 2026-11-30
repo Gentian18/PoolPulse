@@ -1,3 +1,4 @@
+using Zwemclub.Configuration;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Zwemclub.ViewModels;
 
@@ -23,15 +24,7 @@ namespace Zwemclub.Controllers
             var gebruiker = await _userManager.GetUserAsync(User);
             if (gebruiker == null) return Challenge();
             await VulGeslachtenAsync();
-            return View(new MijnAccountViewModel
-            {
-                Voornaam = gebruiker.Voornaam ?? string.Empty,
-                Naam = gebruiker.Naam ?? string.Empty,
-                Geboortedatum = gebruiker.Geboortedatum,
-                GeslachtId = gebruiker.GeslachtId,
-                Emailadres = gebruiker.Email ?? string.Empty,
-                Telefoonnummer = gebruiker.PhoneNumber ?? string.Empty
-            });
+            return View(MapperProfile.NaarMijnAccount(gebruiker));
         }
 
         [HttpPost]
@@ -55,13 +48,7 @@ namespace Zwemclub.Controllers
                 return View(model);
             }
 
-            gebruiker.Voornaam = model.Voornaam;
-            gebruiker.Naam = model.Naam;
-            gebruiker.Geboortedatum = model.Geboortedatum;
-            gebruiker.GeslachtId = model.GeslachtId;
-            gebruiker.Email = model.Emailadres;
-            gebruiker.UserName = model.Emailadres;
-            gebruiker.PhoneNumber = model.Telefoonnummer;
+            MapperProfile.WerkMijnAccountBij(model, gebruiker);
             var resultaat = await _userManager.UpdateAsync(gebruiker);
             if (!resultaat.Succeeded)
             {

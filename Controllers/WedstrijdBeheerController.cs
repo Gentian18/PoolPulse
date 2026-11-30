@@ -1,4 +1,5 @@
-﻿using Zwemclub.ViewModels;
+using Zwemclub.Configuration;
+using Zwemclub.ViewModels;
 
 namespace Zwemclub.Controllers
 {
@@ -37,17 +38,7 @@ namespace Zwemclub.Controllers
                         zoekterm.Trim(),
                         StringComparison.OrdinalIgnoreCase))
                 .OrderBy(wedstrijd => wedstrijd.Datum)
-                .Select(wedstrijd => new WedstrijdOverzichtViewModel
-                {
-                    Id = wedstrijd.Id,
-                    Naam = wedstrijd.Naam,
-                    Datum = wedstrijd.Datum,
-                    Locatie = plaatsenPerId.TryGetValue(
-                        wedstrijd.PlaatsId,
-                        out var plaats)
-                        ? plaats.Gemeente
-                        : "Locatie niet gevonden"
-                })
+                .Select(wedstrijd => MapperProfile.NaarBeheerOverzicht(wedstrijd, plaatsenPerId))
                 .ToList();
 
             ViewData["Zoekterm"] = zoekterm;
@@ -100,24 +91,9 @@ namespace Zwemclub.Controllers
                 return View(formulier);
             }
 
-            var plaats = new Plaats
-            {
-                Naam = formulier.PlaatsNaam,
-                Straat = formulier.Straat,
-                HuisNummer = formulier.HuisNummer,
-                Postcode = formulier.Postcode,
-                Gemeente = formulier.Gemeente,
-                Land = formulier.Land
-            };
+            var plaats = MapperProfile.NaarPlaats(formulier);
 
-            var wedstrijd = new Wedstrijd
-            {
-                Naam = formulier.Naam,
-                Datum = formulier.Datum.Value,
-                DeadlineInschrijven = formulier.DeadlineInschrijven.Value,
-                UrlWedstrijd = formulier.UrlWedstrijd,
-                Plaats = plaats
-            };
+            var wedstrijd = MapperProfile.NaarWedstrijd(formulier, plaats);
 
             _unitOfWork.Wedstrijden.Add(wedstrijd);
 
