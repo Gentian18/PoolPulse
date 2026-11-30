@@ -1,3 +1,4 @@
+using Zwemclub.Configuration;
 using Zwemclub.ViewModels;
 
 namespace Zwemclub.Controllers
@@ -21,12 +22,7 @@ namespace Zwemclub.Controllers
                 return View(new ContactViewModel());
             }
 
-            var viewModel = new ContactViewModel
-            {
-                Voornaam = voorzitter.Voornaam ?? string.Empty,
-                Naam = voorzitter.Naam ?? string.Empty,
-                Email = voorzitter.Email ?? string.Empty
-            };
+            var viewModel = MapperProfile.NaarContact(voorzitter);
 
             return View(viewModel);
         }

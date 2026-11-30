@@ -22,9 +22,6 @@ builder.Services.Configure<WachtwoordResetTokenOptions>(options =>
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IEmailService, EmailService>();
 
-
-TypeAdapterConfig.GlobalSettings.Scan(typeof(Program).Assembly);
-
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Gebruiker/Login";

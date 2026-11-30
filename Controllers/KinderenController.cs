@@ -1,4 +1,4 @@
-﻿using Mapster;
+using Zwemclub.Configuration;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -55,7 +55,7 @@ namespace Zwemclub.Controllers
 
             KinderenViewModel vm = new KinderenViewModel
             {
-                Kinderen = kinderen.Adapt<List<KindViewModel>>()
+                Kinderen = kinderen.Select(MapperProfile.NaarKind).ToList()
             };
 
             List<InschrijvingWedstrijd> inschrijvingen =
@@ -116,16 +116,7 @@ namespace Zwemclub.Controllers
                     }
 
                     KindWedstrijdViewModel wedstrijdVm =
-                        new KindWedstrijdViewModel
-                        {
-                            WedstrijdNaam = wedstrijd.Naam,
-                            Datum = wedstrijd.Datum,
-                            ReeksNaam = reeksType.Naam,
-                            Startuur = reeks.Startuur,
-                            Status = status,
-                            BehaaldeTijd = inschrijving.BehaaldeTijd,
-                            BehaaldePlaats = inschrijving.BehaaldePlaats
-                        };
+                        MapperProfile.NaarKindWedstrijd(inschrijving, reeks, wedstrijd, reeksType, status);
 
                     kind.Wedstrijden.Add(wedstrijdVm);
                 }
@@ -246,7 +237,7 @@ namespace Zwemclub.Controllers
 
             string uniekNummer = await GenereerUniekNummer();
 
-            Gebruiker kind = vm.Adapt<Gebruiker>();
+            Gebruiker kind = MapperProfile.NaarNieuwKind(vm);
 
             kind.UniekNummer = uniekNummer;
             kind.UserName = uniekNummer;
@@ -360,7 +351,7 @@ namespace Zwemclub.Controllers
             //    return RedirectToAction(nameof(Index));
             //}
 
-            KindViewModel vm = zwemmer.Adapt<KindViewModel>();
+            KindViewModel vm = MapperProfile.NaarKind(zwemmer);
 
             return View(vm);
         }

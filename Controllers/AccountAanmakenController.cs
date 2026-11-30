@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Zwemclub.Configuration;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.IdentityModel.Tokens;
 using Zwemclub.ViewModels;
@@ -81,18 +82,9 @@ namespace Zwemclub.Controllers
                     return View(vm);
                 }
 
-                var gebruiker = new Gebruiker
-                {
-                    Voornaam = vm.Voornaam,
-                    Naam = vm.Naam,
-                    Geboortedatum = vm.Geboortedatum,
-                    GeslachtId = vm.GeslachtId,
-                    Email = vm.Emailadres,
-                    UserName = vm.Emailadres,
-                    PhoneNumber = vm.Telefoonnummer,
-                    UniekNummer = Guid.NewGuid().ToString("N"),
-                    IsActief = true
-                };
+                var gebruiker = MapperProfile.NaarNieuweGebruiker(vm);
+                gebruiker.UniekNummer = Guid.NewGuid().ToString("N");
+                gebruiker.IsActief = true;
 
                 await using var transactie = await
                     _context.Database.BeginTransactionAsync();
@@ -152,16 +144,7 @@ namespace Zwemclub.Controllers
                 .FirstOrDefaultAsync();
             var rollen = await _userManager.GetRolesAsync(gebruiker);
 
-            return View(new AccountBevestigingViewModel
-            {
-                Voornaam = gebruiker.Voornaam,
-                Naam = gebruiker.Naam,
-                Geboortedatum = gebruiker.Geboortedatum,
-                Geslacht = geslacht,
-                Emailadres = gebruiker.Email,
-                Telefoonnummer = gebruiker.PhoneNumber,
-                Rol = string.Join(", ", rollen)
-            });
+            return View(MapperProfile.NaarAccountBevestiging(gebruiker, geslacht, string.Join(", ", rollen)));
         }
 
         private async Task VulGeslachtenAsync()
