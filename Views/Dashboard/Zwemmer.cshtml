@@ -2,17 +2,88 @@
     ViewData["Title"] = "Dashboard Zwemmer";
 }
 
+@model List<Zwemclub.ViewModels.ZwemmerInschrijvingViewModel>
+
 <partial name="_DashboardStijl" />
+
+<style>
+    .inschrijvingen-titel {
+        margin: 0 0 8px;
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .inschrijvingen-intro { margin-bottom: 20px; color: #60758A; }
+    .inschrijvingen-lijst { display: grid; gap: 16px; }
+
+    .inschrijving-wedstrijd, .inschrijvingen-leeg {
+        padding: 22px;
+        border: 1px solid #D3E7FA;
+        border-radius: 14px;
+        background: #F3F9FC;
+    }
+
+    .inschrijving-wedstrijd h3 { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+    .inschrijving-gegevens { margin-bottom: 16px; color: #60758A; font-size: 14px; }
+    .inschrijving-reeksen { margin: 0 0 16px; padding: 0; list-style: none; }
+
+    .inschrijving-reeks {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 0;
+        border-top: 1px solid #DDEBF2;
+    }
+
+    .inschrijving-status { font-size: 13px; font-weight: 700; color: #10345C; }
+    .inschrijving-link { color: #1769E8; font-size: 14px; font-weight: 700; }
+    .inschrijvingen-leeg p { margin: 6px 0 0; color: #60758A; }
+</style>
 
 <div class="dashboard-pagina">
     <div class="dashboard-hero">
         <p class="dashboard-label">Dashboard zwemmer</p>
         <h1>Welkom terug</h1>
-        <p class="dashboard-omschrijving">Bekijk de wedstrijden en de details van elke wedstrijd.</p>
+        <p class="dashboard-omschrijving">Bekijk je wedstrijden, reeksen en inschrijvingsstatus.</p>
     </div>
 
     <div class="dashboard-paneel">
-        <div class="dashboard-kaarten">
+        <h2 class="inschrijvingen-titel">Mijn wedstrijden</h2>
+        <p class="inschrijvingen-intro">Hier vind je de wedstrijden waarvoor je bent ingeschreven.</p>
+
+        @if (Model.Count == 0)
+        {
+            <div class="inschrijvingen-leeg">
+                <strong>Nog geen inschrijvingen</strong>
+                <p>Je hebt je nog niet ingeschreven voor een wedstrijd.</p>
+            </div>
+        }
+        else
+        {
+            <div class="inschrijvingen-lijst">
+                @foreach (var wedstrijd in Model.GroupBy(inschrijving => inschrijving.WedstrijdId))
+                {
+                    var gegevens = wedstrijd.First();
+                    <article class="inschrijving-wedstrijd">
+                        <h3>@gegevens.WedstrijdNaam</h3>
+                        <p class="inschrijving-gegevens"><time datetime="@gegevens.Datum.ToString("yyyy-MM-dd")">@gegevens.Datum.ToString("dd/MM/yyyy")</time> · @gegevens.Locatie</p>
+                        <ul class="inschrijving-reeksen">
+                            @foreach (var inschrijving in wedstrijd)
+                            {
+                                <li class="inschrijving-reeks">
+                                    <span>@inschrijving.ReeksNaam · @inschrijving.Startuur</span>
+                                    <span class="inschrijving-status">@inschrijving.Status</span>
+                                </li>
+                            }
+                        </ul>
+                        <a class="inschrijving-link" asp-controller="Wedstrijden" asp-action="Details" asp-route-id="@gegevens.WedstrijdId" aria-label="Bekijk wedstrijd: @gegevens.WedstrijdNaam">Bekijk wedstrijd →</a>
+                    </article>
+                }
+            </div>
+        }
+
+        <div class="dashboard-kaarten mt-4">
             <a class="dashboard-kaart" asp-controller="Wedstrijden" asp-action="Index">
                 <span class="dashboard-kaart-titel">Wedstrijden</span>
                 <span class="dashboard-kaart-tekst">Bekijk alle wedstrijden en open de details van een wedstrijd.</span>
