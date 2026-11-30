@@ -1,12 +1,115 @@
+using System.Linq.Expressions;
+using Zwemclub.ViewModels;
 using Zwemclub.ViewModels.Kinderen;
 
-namespace Zwemclub.Configuration
+namespace Zwemclub.Configuration;
+
+// Alleen de gegevens die hier expliciet worden genoemd, worden overgenomen.
+public static class MapperProfile
 {
-    public class MapperProfile : IRegister
+    public static ContactViewModel NaarContact(Gebruiker bron) => new()
     {
-        public void Register(TypeAdapterConfig config)
-        {
-            
-        }
+        Voornaam = bron.Voornaam ?? string.Empty,
+        Naam = bron.Naam ?? string.Empty,
+        Email = bron.Email ?? string.Empty
+    };
+
+    public static MijnAccountViewModel NaarMijnAccount(Gebruiker bron) => new()
+    {
+        Voornaam = bron.Voornaam ?? string.Empty,
+        Naam = bron.Naam ?? string.Empty,
+        Geboortedatum = bron.Geboortedatum,
+        GeslachtId = bron.GeslachtId,
+        Emailadres = bron.Email ?? string.Empty,
+        Telefoonnummer = bron.PhoneNumber ?? string.Empty
+    };
+
+    public static void WerkMijnAccountBij(MijnAccountViewModel bron, Gebruiker doel)
+    {
+        doel.Voornaam = bron.Voornaam;
+        doel.Naam = bron.Naam;
+        doel.Geboortedatum = bron.Geboortedatum;
+        doel.GeslachtId = bron.GeslachtId;
+        doel.Email = bron.Emailadres;
+        doel.UserName = bron.Emailadres;
+        doel.PhoneNumber = bron.Telefoonnummer;
     }
+
+    public static Gebruiker NaarNieuweGebruiker(AccountAanmakenViewModel bron) => new()
+    {
+        Voornaam = bron.Voornaam, Naam = bron.Naam, Geboortedatum = bron.Geboortedatum,
+        GeslachtId = bron.GeslachtId, Email = bron.Emailadres, UserName = bron.Emailadres,
+        PhoneNumber = bron.Telefoonnummer
+    };
+
+    public static Gebruiker NaarNieuwKind(KindToevoegenViewModel bron) => new()
+    {
+        Voornaam = bron.Voornaam, Naam = bron.Naam,
+        Geboortedatum = bron.Geboortedatum, GeslachtId = bron.GeslachtId
+    };
+
+    public static KindViewModel NaarKind(Gebruiker bron) => new()
+    {
+        Id = bron.Id, Voornaam = bron.Voornaam ?? string.Empty, Naam = bron.Naam ?? string.Empty,
+        Geboortedatum = bron.Geboortedatum, UniekNummer = bron.UniekNummer, ProfielFoto = bron.ProfielFoto
+    };
+
+    public static AccountBevestigingViewModel NaarAccountBevestiging(Gebruiker bron, string? geslacht, string rol) => new()
+    {
+        Voornaam = bron.Voornaam, Naam = bron.Naam, Geboortedatum = bron.Geboortedatum,
+        Geslacht = geslacht, Emailadres = bron.Email, Telefoonnummer = bron.PhoneNumber, Rol = rol
+    };
+
+    public static KindWedstrijdViewModel NaarKindWedstrijd(InschrijvingWedstrijd inschrijving, WedstrijdReeks reeks, Wedstrijd wedstrijd, ReeksType reeksType, string status) => new()
+    {
+        WedstrijdNaam = wedstrijd.Naam, Datum = wedstrijd.Datum, ReeksNaam = reeksType.Naam,
+        Startuur = reeks.Startuur, Status = status, BehaaldeTijd = inschrijving.BehaaldeTijd,
+        BehaaldePlaats = inschrijving.BehaaldePlaats
+    };
+
+    public static Plaats NaarPlaats(WedstrijdToevoegenViewModel bron) => new()
+    {
+        Naam = bron.PlaatsNaam, Straat = bron.Straat, HuisNummer = bron.HuisNummer,
+        Postcode = bron.Postcode, Gemeente = bron.Gemeente, Land = bron.Land
+    };
+
+    public static Wedstrijd NaarWedstrijd(WedstrijdToevoegenViewModel bron, Plaats plaats) => new()
+    {
+        Naam = bron.Naam, Datum = bron.Datum!.Value, DeadlineInschrijven = bron.DeadlineInschrijven!.Value,
+        UrlWedstrijd = bron.UrlWedstrijd, Plaats = plaats
+    };
+
+    public static WedstrijdOverzichtViewModel NaarBeheerOverzicht(Wedstrijd bron, IReadOnlyDictionary<int, Plaats> plaatsen) => new()
+    {
+        Id = bron.Id, Naam = bron.Naam, Datum = bron.Datum,
+        Locatie = plaatsen.TryGetValue(bron.PlaatsId, out var plaats) ? plaats.Gemeente : "Locatie niet gevonden"
+    };
+
+    // Expressions blijven onderdeel van de SQL-query, inclusief filters en sortering.
+    public static readonly Expression<Func<Wedstrijd, WedstrijdOverzichtViewModel>> PubliekOverzicht = wedstrijd => new WedstrijdOverzichtViewModel
+    {
+        Id = wedstrijd.Id, Naam = wedstrijd.Naam, Datum = wedstrijd.Datum, Locatie = wedstrijd.Plaats.Gemeente
+    };
+
+    public static readonly Expression<Func<Wedstrijd, WedstrijdDetailsViewModel>> PubliekeDetails = wedstrijd => new WedstrijdDetailsViewModel
+    {
+        Naam = wedstrijd.Naam,
+        Datum = wedstrijd.Datum,
+        Locatie = wedstrijd.Plaats.Naam,
+        Adres = wedstrijd.Plaats.Straat + " " + wedstrijd.Plaats.HuisNummer + ", " + wedstrijd.Plaats.Postcode + " " + wedstrijd.Plaats.Gemeente,
+        Reeksen = wedstrijd.Reeksen.Where(reeks => !reeks.IsVerwijderd)
+            .OrderBy(reeks => reeks.Startuur).ThenBy(reeks => reeks.Id)
+            .Select(reeks => new ReeksViewModel
+            {
+                Naam = reeks.ReeksType.Naam, Geslacht = reeks.Geslacht.Naam, Startuur = reeks.Startuur,
+                Deelnemers = reeks.Inschrijvingen
+                    .Where(inschrijving => inschrijving.DatumDefinitief != null && inschrijving.DatumAnnulatie == null && !inschrijving.IsVerwijderd && inschrijving.Zwemmer.IsVerwijderd != true)
+                    .OrderBy(inschrijving => inschrijving.Zwemmer.Naam).ThenBy(inschrijving => inschrijving.Zwemmer.Voornaam)
+                    .Select(inschrijving => new DeelnemerViewModel
+                    {
+                        Voornaam = inschrijving.Zwemmer.Voornaam, Naam = inschrijving.Zwemmer.Naam,
+                        BehaaldeTijd = inschrijving.BehaaldeTijd, BehaaldePlaats = inschrijving.BehaaldePlaats
+                    }).ToList()
+            }).ToList()
+    };
 }

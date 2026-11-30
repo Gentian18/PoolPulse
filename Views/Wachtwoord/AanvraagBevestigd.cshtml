@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Resetlink aangevraagd";
+    Layout = "_AuthLayout";
+    ViewData["AuthLabel"] = "We helpen je verder";
+    ViewData["AuthHeading"] = "Controleer je mailbox.";
+    ViewData["AuthDescription"] = "De resetlink is één dag geldig.";
+}
+<section class="auth-form-panel">
+    <h1>Controleer je mailbox</h1>
+    <p>Als er een actief account met dit e-mailadres bestaat, ontvang je een resetlink. Controleer ook je ongewenste e-mail.</p>
+    <p class="auth-help"><a asp-controller="Gebruiker" asp-action="Login">Terug naar aanmelden</a></p>
+</section>

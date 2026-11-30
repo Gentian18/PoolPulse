@@ -1,0 +1,20 @@
+@model Zwemclub.ViewModels.WachtwoordResetViewModel
+@{
+    ViewData["Title"] = "Nieuw wachtwoord";
+    Layout = "_AuthLayout";
+    ViewData["AuthLabel"] = "Mijn account";
+    ViewData["AuthHeading"] = "Kies een nieuw wachtwoord.";
+    ViewData["AuthDescription"] = "Daarmee kun je opnieuw aanmelden bij de club.";
+}
+<section class="auth-form-panel">
+    <h1>Nieuw wachtwoord</h1>
+    <form asp-action="Reset" method="post" class="auth-form">
+        <input asp-for="GebruikerId" type="hidden" />
+        <input asp-for="Token" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="auth-validation-summary" role="alert"></div>
+        <div class="auth-field"><label asp-for="Wachtwoord"></label><input asp-for="Wachtwoord" autocomplete="new-password" /><span asp-validation-for="Wachtwoord" class="auth-validation"></span></div>
+        <div class="auth-field"><label asp-for="BevestigWachtwoord"></label><input asp-for="BevestigWachtwoord" autocomplete="new-password" /><span asp-validation-for="BevestigWachtwoord" class="auth-validation"></span></div>
+        <button type="submit" class="auth-button">Wachtwoord opslaan <span aria-hidden="true">→</span></button>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

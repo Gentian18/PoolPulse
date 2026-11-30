@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Zwemclub.Configuration;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.IdentityModel.Tokens;
 using Zwemclub.ViewModels;
@@ -81,18 +82,9 @@ namespace Zwemclub.Controllers
                     return View(vm);
                 }
 
-                var gebruiker = new Gebruiker
-                {
-                    Voornaam = vm.Voornaam,
-                    Naam = vm.Naam,
-                    Geboortedatum = vm.Geboortedatum,
-                    GeslachtId = vm.GeslachtId,
-                    Email = vm.Emailadres,
-                    UserName = vm.Emailadres,
-                    PhoneNumber = vm.Telefoonnummer,
-                    UniekNummer = Guid.NewGuid().ToString("N"),
-                    IsActief = true
-                };
+                var gebruiker = MapperProfile.NaarNieuweGebruiker(vm);
+                gebruiker.UniekNummer = Guid.NewGuid().ToString("N");
+                gebruiker.IsActief = true;
 
                 await using var transactie = await
                     _context.Database.BeginTransactionAsync();
@@ -133,14 +125,26 @@ namespace Zwemclub.Controllers
         }
 
         [HttpGet]
-        public IActionResult Bevestiging()
+        public async Task<IActionResult> Bevestiging()
         {
             if (TempData["AccountAangemaakt"] is not true)
             {
                 return RedirectToAction(nameof(Index));
             }
 
-            return View();
+            var gebruiker = await _userManager.GetUserAsync(User);
+            if (gebruiker == null)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            var geslacht = await _context.Geslachten
+                .Where(x => x.Id == gebruiker.GeslachtId)
+                .Select(x => x.Naam)
+                .FirstOrDefaultAsync();
+            var rollen = await _userManager.GetRolesAsync(gebruiker);
+
+            return View(MapperProfile.NaarAccountBevestiging(gebruiker, geslacht, string.Join(", ", rollen)));
         }
 
         private async Task VulGeslachtenAsync()
