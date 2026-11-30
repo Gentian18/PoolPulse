@@ -58,8 +58,46 @@ namespace Zwemclub.Controllers
                 Kinderen = kinderen.Select(MapperProfile.NaarKind).ToList()
             };
 
+            return View(vm);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Details(string id)
+        {
+            Gebruiker? ouder = await _userManager.GetUserAsync(User);
+
+            if (ouder == null)
+            {
+                return Unauthorized();
+            }
+
+            List<VoogdZwemmer> gekoppeldeKinderen =
+                await _unitOfWork.VoogdZwemmers.GetAllAsync();
+
+            bool isGekoppeld = gekoppeldeKinderen.Any(k =>
+                k.VoogdId == ouder.Id &&
+                k.ZwemmerId == id);
+
+            if (!isGekoppeld)
+            {
+                return Forbid();
+            }
+
+            List<Gebruiker> gebruikers =
+                await _unitOfWork.GebruikerRepository.GetAllAsync();
+
+            Gebruiker? kind = gebruikers.FirstOrDefault(g =>
+                g.Id == id);
+
+            if (kind == null)
+            {
+                return NotFound();
+            }
+
+            KindViewModel vm = MapperProfile.NaarKind(kind);
+
             List<InschrijvingWedstrijd> inschrijvingen =
-       await _unitOfWork.InschrijvingWedstrijden.GetAllAsync();
+                await _unitOfWork.InschrijvingWedstrijden.GetAllAsync();
 
             List<WedstrijdReeks> reeksen =
                 await _unitOfWork.WedstrijdReeksen.GetAllAsync();
@@ -70,56 +108,62 @@ namespace Zwemclub.Controllers
             List<ReeksType> reeksTypes =
                 await _unitOfWork.ReeksTypes.GetAllAsync();
 
-            foreach (KindViewModel kind in vm.Kinderen)
+            List<InschrijvingWedstrijd> inschrijvingenKind =
+                inschrijvingen
+                    .Where(i =>
+                        i.ZwemmerId == kind.Id &&
+                        !i.IsVerwijderd)
+                    .ToList();
+
+            foreach (InschrijvingWedstrijd inschrijving in inschrijvingenKind)
             {
-                List<InschrijvingWedstrijd> inschrijvingenKind =
-                    inschrijvingen
-                        .Where(i =>
-                            i.ZwemmerId == kind.Id &&
-                            !i.IsVerwijderd)
-                        .ToList();
+                WedstrijdReeks? reeks = reeksen.FirstOrDefault(r =>
+                    r.Id == inschrijving.WedstrijdReeksId);
 
-                foreach (InschrijvingWedstrijd inschrijving in inschrijvingenKind)
+                if (reeks == null)
                 {
-                    WedstrijdReeks? reeks = reeksen.FirstOrDefault(r =>
-                        r.Id == inschrijving.WedstrijdReeksId);
-
-                    if (reeks == null)
-                    {
-                        continue;
-                    }
-
-                    Wedstrijd? wedstrijd = wedstrijden.FirstOrDefault(w =>
-                        w.Id == reeks.WedstrijdId);
-
-                    ReeksType? reeksType = reeksTypes.FirstOrDefault(r =>
-                        r.Id == reeks.ReeksTypeId);
-
-                    if (wedstrijd == null || reeksType == null)
-                    {
-                        continue;
-                    }
-
-                    string status;
-
-                    if (inschrijving.DatumAnnulatie != null)
-                    {
-                        status = "Geannuleerd";
-                    }
-                    else if (inschrijving.DatumDefinitief != null)
-                    {
-                        status = "Definitief";
-                    }
-                    else
-                    {
-                        status = "Ingeschreven";
-                    }
-
-                    KindWedstrijdViewModel wedstrijdVm =
-                        MapperProfile.NaarKindWedstrijd(inschrijving, reeks, wedstrijd, reeksType, status);
-
-                    kind.Wedstrijden.Add(wedstrijdVm);
+                    continue;
                 }
+
+                Wedstrijd? wedstrijd = wedstrijden.FirstOrDefault(w =>
+                    w.Id == reeks.WedstrijdId);
+
+                ReeksType? reeksType = reeksTypes.FirstOrDefault(r =>
+                    r.Id == reeks.ReeksTypeId);
+
+                if (wedstrijd == null || reeksType == null)
+                {
+                    continue;
+                }
+
+                string status;
+
+                if (inschrijving.DatumAnnulatie != null)
+                {
+                    status = "Geannuleerd";
+                }
+                else if (inschrijving.DatumDefinitief != null)
+                {
+                    status = "Definitief";
+                }
+                else
+                {
+                    status = "Ingeschreven";
+                }
+
+                KindWedstrijdViewModel wedstrijdVm =
+                    new KindWedstrijdViewModel
+                    {
+                        WedstrijdNaam = wedstrijd.Naam,
+                        Datum = wedstrijd.Datum,
+                        ReeksNaam = reeksType.Naam,
+                        Startuur = reeks.Startuur,
+                        Status = status,
+                        BehaaldeTijd = inschrijving.BehaaldeTijd,
+                        BehaaldePlaats = inschrijving.BehaaldePlaats
+                    };
+
+                vm.Wedstrijden.Add(wedstrijdVm);
             }
 
             return View(vm);
