@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Wachtwoord gewijzigd";
+    Layout = "_AuthLayout";
+    ViewData["AuthLabel"] = "Mijn account";
+    ViewData["AuthHeading"] = "Je wachtwoord is gewijzigd.";
+    ViewData["AuthDescription"] = "Je kunt nu aanmelden met je nieuwe wachtwoord.";
+}
+<section class="auth-form-panel">
+    <h1>Wachtwoord gewijzigd</h1>
+    <p>Je wachtwoord is opgeslagen. Je kunt nu aanmelden met je nieuwe wachtwoord.</p>
+    <p class="auth-help"><a asp-controller="Gebruiker" asp-action="Login">Naar aanmelden</a></p>
+</section>

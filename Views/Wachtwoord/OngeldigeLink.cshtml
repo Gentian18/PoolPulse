@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Resetlink ongeldig";
+    Layout = "_AuthLayout";
+    ViewData["AuthLabel"] = "Mijn account";
+    ViewData["AuthHeading"] = "Vraag een nieuwe link aan.";
+    ViewData["AuthDescription"] = "Een resetlink is één dag geldig en kan één keer worden gebruikt.";
+}
+<section class="auth-form-panel">
+    <h1>Resetlink ongeldig of verlopen</h1>
+    <p>Deze link is ongeldig, verlopen of al gebruikt. Vraag een nieuwe resetlink aan.</p>
+    <p class="auth-help"><a asp-action="Vergeten">Nieuwe resetlink aanvragen</a></p>
+</section>
