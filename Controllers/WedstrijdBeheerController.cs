@@ -3,7 +3,7 @@ using Zwemclub.ViewModels;
 
 namespace Zwemclub.Controllers
 {
-    [Authorize(Roles = "Voorzitter")]
+    [Authorize(Roles = "Voorzitter,Trainer")]
     public class WedstrijdBeheerController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;

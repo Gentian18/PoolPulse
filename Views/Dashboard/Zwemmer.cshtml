@@ -2,8 +2,26 @@
     ViewData["Title"] = "Dashboard Zwemmer";
 }
 
-<section class="container py-5">
-    <h1 class="h2">Dashboard Zwemmer</h1>
-    <p>Hier zie je straks je wedstrijden en inschrijvingen.</p>
-    <partial name="_AfmeldenKnop" />
-</section>
+<partial name="_DashboardStijl" />
+
+<div class="dashboard-pagina">
+    <div class="dashboard-hero">
+        <p class="dashboard-label">Dashboard zwemmer</p>
+        <h1>Welkom terug</h1>
+        <p class="dashboard-omschrijving">Bekijk de wedstrijden en de details van elke wedstrijd.</p>
+    </div>
+
+    <div class="dashboard-paneel">
+        <div class="dashboard-kaarten">
+            <a class="dashboard-kaart" asp-controller="Wedstrijden" asp-action="Index">
+                <span class="dashboard-kaart-titel">Wedstrijden</span>
+                <span class="dashboard-kaart-tekst">Bekijk alle wedstrijden en open de details van een wedstrijd.</span>
+                <span class="dashboard-kaart-actie">Openen</span>
+            </a>
+        </div>
+
+        <div class="dashboard-afmeldregel">
+            <partial name="_AfmeldenKnop" />
+        </div>
+    </div>
+</div>

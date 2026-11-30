@@ -20,8 +20,4 @@
         </PackageReference>
         <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
     </ItemGroup>
-    <ItemGroup>
-      <Folder Include="Views\Dashboard\" />
-      <Folder Include="Views\MijnAccount\" />
-    </ItemGroup>
 </Project>
