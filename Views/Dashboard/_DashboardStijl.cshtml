@@ -1,0 +1,122 @@
+﻿<style>
+    .dashboard-pagina {
+        max-width: 1050px;
+        margin: 35px auto 60px;
+        padding: 32px;
+        border: 1px solid #D8EAF2;
+        border-radius: 24px;
+        background: linear-gradient(145deg, #E6F3FA 0%, #F1F8FB 55%, #E4F1F7 100%);
+        box-shadow: 0 18px 50px rgba(11, 31, 59, 0.08);
+        font-family: Arial, Helvetica, sans-serif;
+        color: #0B1F3B;
+    }
+
+    .dashboard-hero {
+        padding: 38px;
+        border-radius: 18px;
+        background: linear-gradient(120deg, #0B1F3B 0%, #10345C 65%, #14537A 100%);
+        box-shadow: 0 14px 28px rgba(11, 31, 59, 0.18);
+        color: #FFFFFF;
+    }
+
+    .dashboard-label {
+        margin-bottom: 12px;
+        color: #46E2D0;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+    }
+
+    .dashboard-hero h1 {
+        margin: 0 0 12px;
+        color: #FFFFFF;
+        font-size: 38px;
+        font-weight: 700;
+        letter-spacing: -1px;
+        line-height: 1.1;
+    }
+
+    .dashboard-omschrijving {
+        margin: 0;
+        color: #B9CEDD;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .dashboard-paneel {
+        margin-top: 22px;
+        padding: 25px;
+        border: 1px solid #DDEBF2;
+        border-radius: 16px;
+        background: #FFFFFF;
+        box-shadow: 0 12px 30px rgba(25, 69, 98, 0.09);
+    }
+
+    .dashboard-kaarten {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+    }
+
+    .dashboard-kaart {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 22px;
+        border: 1px solid #D3E7FA;
+        border-radius: 14px;
+        background: #F3F9FC;
+        color: #0B1F3B;
+        text-decoration: none;
+        transition: background 0.15s, border-color 0.15s;
+    }
+
+        .dashboard-kaart:hover {
+            border-color: #AFCFF4;
+            background: #E7F3FC;
+            color: #0B1F3B;
+        }
+
+    .dashboard-kaart-titel {
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .dashboard-kaart-tekst {
+        color: #60758A;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .dashboard-kaart-actie {
+        margin-top: auto;
+        padding-top: 8px;
+        color: #1769E8;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .dashboard-afmeldregel {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid #EAF0F4;
+    }
+
+    @@media (max-width: 600px) {
+        .dashboard-pagina {
+            margin: 20px auto 40px;
+            padding: 16px;
+        }
+
+        .dashboard-hero {
+            padding: 27px;
+        }
+
+            .dashboard-hero h1 {
+                font-size: 30px;
+            }
+    }
+</style>
