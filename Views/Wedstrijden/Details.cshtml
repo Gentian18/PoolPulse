@@ -4,12 +4,14 @@
 }
 
 <div class="publieke-wedstrijden">
-    <a asp-action="Index" class="wedstrijd-terug">← Terug naar wedstrijden</a>
-    <section class="wedstrijd-banner" aria-labelledby="wedstrijd-titel">
-        <p class="wedstrijd-kicker">Wedstrijddetails</p>
-        <h1 id="wedstrijd-titel">@Model.Naam</h1>
-        <p><time datetime="@Model.Datum.ToString("yyyy-MM-dd")">@Model.Datum.ToString("dd/MM/yyyy")</time> · @Model.Locatie</p>
-        <p>@Model.Adres</p>
+    <section class="wedstrijd-banner wedstrijd-detail-banner" aria-labelledby="wedstrijd-titel">
+        <div class="wedstrijd-detail-inhoud">
+            <p class="wedstrijd-kicker">Wedstrijddetails</p>
+            <h1 id="wedstrijd-titel">@Model.Naam</h1>
+            <p><time datetime="@Model.Datum.ToString("yyyy-MM-dd")">@Model.Datum.ToString("dd/MM/yyyy")</time> · @Model.Locatie</p>
+            <p>@Model.Adres</p>
+        </div>
+        <a asp-action="Index" class="details-terug">← Terug naar wedstrijden</a>
     </section>
 
     <section class="wedstrijd-sectie" aria-labelledby="reeksen-titel">

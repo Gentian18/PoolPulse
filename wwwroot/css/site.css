@@ -32,11 +32,11 @@ html {
 .wedstrijd-kicker, .wedstrijd-sectielabel { margin: 0 0 12px; color: #46E2D0; font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
 .wedstrijd-banner h1 { max-width: 700px; margin: 0 0 16px; color: #FFF; font-size: clamp(36px, 5vw, 58px); font-weight: 700; letter-spacing: -1.5px; line-height: 1.08; overflow-wrap: anywhere; }
 .wedstrijd-banner h1 span { color: #46E2D0; }
-.wedstrijd-banner > p:not(.wedstrijd-kicker) { max-width: 620px; margin: 4px 0; color: #D4E4EE; line-height: 1.6; }
+.wedstrijd-banner > p:not(.wedstrijd-kicker), .wedstrijd-detail-inhoud > p:not(.wedstrijd-kicker) { max-width: 620px; margin: 4px 0; color: #D4E4EE; line-height: 1.6; }
+.wedstrijd-detail-banner { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.wedstrijd-detail-inhoud { min-width: 0; }
 .wedstrijd-banner-link { display: inline-flex; gap: 18px; margin-top: 24px; padding: 11px 17px; border-radius: 9px; background: #46E2D0; color: #0B1F3B; font-size: 14px; font-weight: 700; text-decoration: none; }
 .wedstrijd-banner-link:hover { background: #79EADD; color: #0B1F3B; }
-.wedstrijd-terug { display: inline-block; margin-bottom: 24px; color: #1769E8; font-size: 14px; font-weight: 700; text-decoration: none; }
-.wedstrijd-terug:hover { text-decoration: underline; }
 .wedstrijd-sectie { padding-top: 36px; }
 .wedstrijd-sectielabel { margin-bottom: 8px; color: #1769E8; }
 .wedstrijd-sectie h2 { margin: 0 0 8px; font-size: 26px; font-weight: 700; }
@@ -69,12 +69,47 @@ html {
 @media (max-width: 600px) {
     .publieke-wedstrijden { margin: 20px auto 40px; padding: 16px; }
     .wedstrijd-banner { padding: 28px; }
+    .wedstrijd-detail-banner { flex-direction: column; }
     .wedstrijd-sectie { padding-top: 26px; }
     .wedstrijd-item { flex-wrap: wrap; padding: 18px; }
     .wedstrijd-link { margin-left: 78px; }
     .reeks-kop { align-items: flex-start; flex-direction: column; padding: 18px; }
     .resultaten-tabel th, .resultaten-tabel td { padding: 12px 16px; }
 }
+
+/* Inschrijvingen op het zwemmersdashboard */
+.inschrijvingen-titel {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.inschrijvingen-intro { margin-bottom: 20px; color: #60758A; }
+.inschrijvingen-lijst { display: grid; gap: 16px; }
+
+.inschrijving-wedstrijd, .inschrijvingen-leeg {
+    padding: 22px;
+    border: 1px solid #D3E7FA;
+    border-radius: 14px;
+    background: #F3F9FC;
+}
+
+.inschrijving-wedstrijd h3 { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+.inschrijving-gegevens { margin-bottom: 16px; color: #60758A; font-size: 14px; }
+.inschrijving-reeksen { margin: 0 0 16px; padding: 0; list-style: none; }
+
+.inschrijving-reeks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0;
+    border-top: 1px solid #DDEBF2;
+}
+
+.inschrijving-status { font-size: 13px; font-weight: 700; color: #10345C; }
+.inschrijving-link { color: #1769E8; font-size: 14px; font-weight: 700; }
+.inschrijvingen-leeg p { margin: 6px 0 0; color: #60758A; }
 
 /* Views/AccountAanmaken/Index.cshtml.css */
 /* CSS for Index view */
