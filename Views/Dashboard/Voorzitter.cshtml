@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Dashboard voorzitter";
+}
+
+<section class="voorzitter-dashboard" aria-labelledby="voorzitter-dashboard-titel">
+    <header class="voorzitter-dashboard-hero">
+        <p class="voorzitter-dashboard-label">Dashboard voorzitter</p>
+        <h1 id="voorzitter-dashboard-titel">Welkom terug</h1>
+        <p>Beheer de wedstrijden en je persoonlijke gegevens op één plek.</p>
+    </header>
+
+    <div class="voorzitter-dashboard-paneel">
+        <div class="voorzitter-dashboard-kaarten">
+            <a class="voorzitter-dashboard-kaart" asp-controller="WedstrijdBeheer" asp-action="Index">
+                <span class="voorzitter-dashboard-titel">Wedstrijdbeheer</span>
+                <span class="voorzitter-dashboard-tekst">Bekijk wedstrijden en beheer de bijbehorende reeksen.</span>
+                <span class="voorzitter-dashboard-link">Openen <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="voorzitter-dashboard-kaart" asp-controller="WedstrijdBeheer" asp-action="Toevoegen">
+                <span class="voorzitter-dashboard-titel">Wedstrijd toevoegen</span>
+                <span class="voorzitter-dashboard-tekst">Voeg een nieuwe wedstrijd en locatie toe.</span>
+                <span class="voorzitter-dashboard-link">Toevoegen <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="voorzitter-dashboard-kaart" asp-controller="MijnAccount" asp-action="Index">
+                <span class="voorzitter-dashboard-titel">Mijn gegevens</span>
+                <span class="voorzitter-dashboard-tekst">Bekijk en wijzig je persoonlijke gegevens.</span>
+                <span class="voorzitter-dashboard-link">Bekijken <span aria-hidden="true">→</span></span>
+            </a>
+        </div>
+        <div class="voorzitter-dashboard-afmelden">
+            <form asp-controller="Gebruiker" asp-action="Logout" method="post">
+                <button class="voorzitter-dashboard-knop" type="submit">Afmelden</button>
+            </form>
+        </div>
+    </div>
+</section>

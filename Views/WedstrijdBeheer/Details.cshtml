@@ -4,6 +4,7 @@
     ViewData["Title"] = "Wedstrijddetails";
 
     var plaats = ViewData["Plaats"] as Zwemclub.Models.Plaats;
+    var reeksen = ViewData["Reeksen"] as List<Zwemclub.ViewModels.WedstrijdReeksOverzichtViewModel> ?? [];
 }
 
 <div class="details-pagina">
@@ -140,4 +141,31 @@
             }
         </section>
     </div>
+    <section class="reeksen-beheer-paneel" aria-labelledby="reeksen-beheer-titel">
+        <div class="reeksen-beheer-kop">
+            <div><h2 id="reeksen-beheer-titel">Wedstrijdreeksen</h2><p>@reeksen.Count @(reeksen.Count == 1 ? "reeks" : "reeksen") bij deze wedstrijd</p></div>
+            @if (User.IsInRole("Voorzitter"))
+            {
+                <a class="reeksen-beheer-knop" asp-controller="WedstrijdReeksen" asp-action="Index" asp-route-wedstrijdId="@Model.Id">Reeksen beheren <span aria-hidden="true">→</span></a>
+            }
+        </div>
+        @if (!User.IsInRole("Voorzitter"))
+        {
+            <p class="reeksen-beheer-toegang">Alleen de voorzitter kan reeksen toevoegen of aanpassen. Meld je aan met een voorzitteraccount om reeksen te beheren.</p>
+        }
+        @if (reeksen.Count == 0)
+        {
+            <div class="reeksen-beheer-leeg">Er zijn nog geen reeksen toegevoegd.</div>
+        }
+        else
+        {
+            @foreach (var reeks in reeksen)
+            {
+                <div class="reeksen-beheer-rij">
+                    <div class="reeksen-beheer-tijd">@reeks.Startuur</div>
+                    <div class="reeksen-beheer-info"><h3>@reeks.Type</h3><p>@reeks.Geslacht · maximaal @reeks.Capaciteit deelnemers</p></div>
+                </div>
+            }
+        }
+    </section>
 </div>

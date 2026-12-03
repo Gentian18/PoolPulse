@@ -1,0 +1,27 @@
+@model Zwemclub.ViewModels.WedstrijdReeksenViewModel
+@{ ViewData["Title"] = "Wedstrijdreeksen"; }
+<div class="reeksen-beheer">
+    <div class="reeksen-beheer-kruimel"><a asp-controller="WedstrijdBeheer" asp-action="Index">Beheer / Wedstrijden</a> / <a asp-controller="WedstrijdBeheer" asp-action="Details" asp-route-id="@Model.WedstrijdId">Wedstrijddetails</a> / <strong>Reeksen</strong></div>
+    <header class="reeksen-beheer-hero">
+        <div><p class="reeksen-beheer-label">Wedstrijdbeheer</p><h1>Wedstrijdreeksen</h1><p>@Model.WedstrijdNaam · @Model.WedstrijdDatum.ToString("dd/MM/yyyy")</p></div>
+        <div class="reeksen-beheer-hero-acties">
+            <a class="reeksen-beheer-hero-terug" asp-controller="WedstrijdBeheer" asp-action="Details" asp-route-id="@Model.WedstrijdId">← Terug naar wedstrijddetails</a>
+            <a class="reeksen-beheer-knop" asp-action="Toevoegen" asp-route-wedstrijdId="@Model.WedstrijdId">+ Reeks toevoegen</a>
+        </div>
+    </header>
+    @if (TempData["ReeksMelding"] is string melding) { <div class="alert alert-success mt-3" role="status">@melding</div> }
+    <section class="reeksen-beheer-paneel" aria-labelledby="reeksen-titel">
+        <div class="reeksen-beheer-kop"><div><h2 id="reeksen-titel">Reeksen bij deze wedstrijd</h2><p>Beheer de reeksen die trainers kunnen bekijken.</p></div><span class="reeksen-beheer-aantal">@Model.Reeksen.Count @(Model.Reeksen.Count == 1 ? "reeks" : "reeksen")</span></div>
+        @if (Model.Reeksen.Count == 0)
+        {
+            <div class="reeksen-beheer-leeg"><strong>Nog geen reeksen</strong><p>Voeg de eerste reeks toe voor deze wedstrijd.</p></div>
+        }
+        else
+        {
+            @foreach (var reeks in Model.Reeksen)
+            {
+                <div class="reeksen-beheer-rij"><div class="reeksen-beheer-tijd">@reeks.Startuur</div><div class="reeksen-beheer-info"><h3>@reeks.Type</h3><p>@reeks.Geslacht · maximaal @reeks.Capaciteit deelnemers</p></div><a class="reeksen-beheer-secundair" asp-action="Aanpassen" asp-route-wedstrijdId="@Model.WedstrijdId" asp-route-id="@reeks.Id" aria-label="@reeks.Type aanpassen">Aanpassen →</a></div>
+            }
+        }
+    </section>
+</div>

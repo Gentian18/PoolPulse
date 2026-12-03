@@ -7,7 +7,7 @@
         {
             if (User.IsInRole("Voorzitter"))
             {
-                return RedirectToAction("Index", "WedstrijdBeheer");
+                return RedirectToAction(nameof(Voorzitter));
             }
 
             if (User.IsInRole("Trainer"))
@@ -27,6 +27,9 @@
 
             return Forbid();
         }
+
+        [Authorize(Roles = "Voorzitter")]
+        public IActionResult Voorzitter() => View();
 
         [Authorize(Roles = "Trainer")]
         public IActionResult Trainer() => View();

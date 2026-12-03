@@ -1,0 +1,20 @@
+@model Zwemclub.ViewModels.WedstrijdReeksFormulierViewModel
+@{ var aanpassen = Model.Id.HasValue; ViewData["Title"] = aanpassen ? "Reeks aanpassen" : "Reeks toevoegen"; }
+<div class="reeksen-beheer">
+    <div class="reeksen-beheer-kruimel"><a asp-action="Index" asp-route-wedstrijdId="@Model.WedstrijdId">Wedstrijdreeksen</a> / <strong>@ViewData["Title"]</strong></div>
+    <header class="reeksen-beheer-hero"><div><p class="reeksen-beheer-label">Wedstrijdbeheer</p><h1>@ViewData["Title"]</h1><p>@Model.WedstrijdNaam</p></div><a class="reeksen-beheer-hero-terug" asp-action="Index" asp-route-wedstrijdId="@Model.WedstrijdId">← Terug naar reeksen</a></header>
+    <section class="reeksen-beheer-formulier" aria-labelledby="formulier-titel">
+        <h2 id="formulier-titel">Gegevens van de reeks</h2><p>Vul de gegevens voor deze wedstrijdreeks in.</p>
+        <form asp-action="Opslaan" asp-route-wedstrijdId="@Model.WedstrijdId" asp-route-id="@Model.Id" method="post">
+            <div asp-validation-summary="ModelOnly" class="reeksen-beheer-fout" role="alert"></div>
+            <div class="reeksen-beheer-grid">
+                <div class="reeksen-beheer-veld reeks-breed"><label asp-for="ReeksTypeId"></label><select asp-for="ReeksTypeId" asp-items="Model.ReeksTypes"><option value="">Kies een type reeks</option></select><span asp-validation-for="ReeksTypeId" class="reeksen-beheer-fout"></span></div>
+                <div class="reeksen-beheer-veld"><label asp-for="GeslachtId"></label><select asp-for="GeslachtId" asp-items="Model.Geslachten"><option value="">Kies een geslacht</option></select><span asp-validation-for="GeslachtId" class="reeksen-beheer-fout"></span></div>
+                <div class="reeksen-beheer-veld"><label asp-for="Startuur"></label><input asp-for="Startuur" type="time" /><span asp-validation-for="Startuur" class="reeksen-beheer-fout"></span></div>
+                <div class="reeksen-beheer-veld reeks-breed"><label asp-for="Capaciteit"></label><input asp-for="Capaciteit" type="number" min="1" placeholder="Bijvoorbeeld 8" /><span asp-validation-for="Capaciteit" class="reeksen-beheer-fout"></span></div>
+            </div>
+            <div class="reeksen-beheer-acties"><a class="reeksen-beheer-secundair" asp-action="Index" asp-route-wedstrijdId="@Model.WedstrijdId">Annuleren</a><button class="reeksen-beheer-knop" type="submit">Reeks opslaan</button></div>
+        </form>
+    </section>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

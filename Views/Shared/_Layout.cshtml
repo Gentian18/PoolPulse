@@ -58,18 +58,28 @@
                             <a class="nav-link @(isInschrijven ? "active" : "")" aria-current="@(isInschrijven ? "page" : null)"
                                asp-area="" asp-controller="AccountAanmaken" asp-action="Index">Inschrijven</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link club-login @(isAanmelden ? "active" : "")" aria-current="@(isAanmelden ? "page" : null)"
-                               asp-area="" asp-controller="Gebruiker" asp-action="Login">Aanmelden</a>
-                        </li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item dropdown">
                                 <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Mijn account</button>
                                 <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" asp-controller="Dashboard" asp-action="Index">Mijn dashboard</a></li>
                                     <li><a class="dropdown-item" asp-controller="MijnAccount" asp-action="Index">Mijn gegevens</a></li>
                                     <li><a class="dropdown-item text-danger" asp-controller="MijnAccount" asp-action="Verwijderen">Account verwijderen</a></li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        <form asp-controller="Gebruiker" asp-action="Logout" method="post">
+                                            <button type="submit" class="dropdown-item">Afmelden</button>
+                                        </form>
+                                    </li>
                                 </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link club-login @(isAanmelden ? "active" : "")" aria-current="@(isAanmelden ? "page" : null)"
+                                   asp-area="" asp-controller="Gebruiker" asp-action="Login">Aanmelden</a>
                             </li>
                         }
                     </ul>

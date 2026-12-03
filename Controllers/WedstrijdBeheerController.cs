@@ -10,17 +10,20 @@ namespace Zwemclub.Controllers
         private readonly IEmailService _emailService;
         private readonly UserManager<Gebruiker> _userManager;
         private readonly ILogger<WedstrijdBeheerController> _logger;
+        private readonly ZwemclubContext _context;
 
         public WedstrijdBeheerController(
             IUnitOfWork unitOfWork,
             IEmailService emailService,
             UserManager<Gebruiker> userManager,
-            ILogger<WedstrijdBeheerController> logger)
+            ILogger<WedstrijdBeheerController> logger,
+            ZwemclubContext context)
         {
             _unitOfWork = unitOfWork;
             _emailService = emailService;
             _userManager = userManager;
             _logger = logger;
+            _context = context;
         }
 
         public async Task<IActionResult> Index(string? zoekterm)
@@ -65,6 +68,11 @@ namespace Zwemclub.Controllers
             );
 
             ViewData["Plaats"] = plaats;
+            ViewData["Reeksen"] = await _context.WedstrijdReeksen.AsNoTracking()
+                .Where(reeks => reeks.WedstrijdId == id && !reeks.IsVerwijderd)
+                .OrderBy(reeks => reeks.Startuur).ThenBy(reeks => reeks.Id)
+                .Select(MapperProfile.ReeksBeheerOverzicht)
+                .ToListAsync();
 
             return View(wedstrijd);
         }
