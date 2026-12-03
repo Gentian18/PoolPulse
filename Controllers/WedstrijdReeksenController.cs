@@ -68,6 +68,18 @@ public class WedstrijdReeksenController(ZwemclubContext context) : Controller
         if (model.GeslachtId.HasValue && !await context.Geslachten.AnyAsync(g => g.Id == model.GeslachtId && !g.IsVerwijderd))
             ModelState.AddModelError(nameof(model.GeslachtId), "Kies een geldig geslacht.");
 
+        if (reeks != null && model.Capaciteit.HasValue)
+        {
+            var actieveInschrijvingen = await context.InschrijvingWedstrijden.CountAsync(inschrijving =>
+                inschrijving.WedstrijdReeksId == reeks.Id &&
+                !inschrijving.IsVerwijderd && inschrijving.DatumAnnulatie == null &&
+                inschrijving.Zwemmer.IsVerwijderd != true);
+
+            if (model.Capaciteit.Value < actieveInschrijvingen)
+                ModelState.AddModelError(nameof(model.Capaciteit),
+                    $"De capaciteit kan niet lager zijn dan het aantal actieve inschrijvingen ({actieveInschrijvingen}).");
+        }
+
         if (!ModelState.IsValid)
         {
             model.WedstrijdId = wedstrijdId;
