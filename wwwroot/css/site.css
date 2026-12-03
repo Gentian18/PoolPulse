@@ -2779,3 +2779,52 @@ body {
     .gebruiker-dashboard-kaart, .gebruiker-dashboard-hero-knop { transition: none; }
     .gebruiker-dashboard-kaart:hover { transform: none; }
 }
+
+/* Hoofdnavigatie */
+.club-nav { position: relative; min-height: 78px; padding: 10px 0; border: 0; background: linear-gradient(115deg, #091c35, #0c2b49 70%, #104b60); box-shadow: 0 8px 25px rgba(9, 28, 53, .16); }
+.club-nav::before { top: auto; bottom: 0; height: 3px; background: linear-gradient(90deg, #1769e8, #46e2d0); }
+.club-nav .club-brand, .club-nav .club-brand:hover { color: #fff; }
+.club-nav .club-brand-accent { color: #6de5dd; }
+.club-brand-tekst { display: flex; flex-direction: column; line-height: 1.1; }
+.club-brand-tekst small { margin-top: 5px; color: #aec8d7; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.club-nav .club-links { gap: 5px; }
+.club-nav .club-links .nav-link { padding: 10px 12px; border-radius: 9px; color: #d3e2ec; font-weight: 700; }
+.club-nav .club-links .nav-link:hover, .club-nav .club-links .nav-link.active, .club-nav .club-links .nav-link.show { background: rgba(109, 229, 221, .12); color: #80eee3; }
+.club-nav .club-links .club-login { margin-left: 10px; padding: 10px 17px; background: #6de5dd; color: #0b1f3b; }
+.club-nav .club-links .club-login:hover, .club-nav .club-links .club-login.active { background: #a4f5ea; color: #0b1f3b; }
+.club-nav .dropdown-menu { margin-top: 8px; padding: 8px; border: 1px solid #dceaf2; border-radius: 12px; box-shadow: 0 12px 30px rgba(9, 28, 53, .16); }
+.club-nav .dropdown-item { padding: 9px 12px; border-radius: 7px; font-size: 14px; }
+.club-nav .dropdown-item:hover, .club-nav .dropdown-item:focus { background: #eaf4ff; }
+.club-nav .navbar-toggler { display: none; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; border: 1px solid rgba(183, 215, 227, .4); background: rgba(255,255,255,.08); color: #fff; font-size: 13px; font-weight: 700; }
+.club-nav .navbar-toggler-icon { width: 22px; height: 22px; filter: brightness(0) invert(1); }
+.club-nav .nav-link:focus-visible, .club-nav .club-brand:focus-visible, .club-nav .navbar-toggler:focus-visible, .club-nav .dropdown-item:focus-visible { outline: 3px solid #80eee3; outline-offset: 3px; box-shadow: none; }
+@media (max-width: 991.98px) {
+    .club-nav { min-height: 70px; }
+    .club-nav .navbar-toggler { display: inline-flex; }
+    .club-nav .club-links { align-items: stretch; gap: 2px; padding: 14px 0 8px; }
+    .club-nav .club-links .nav-link { padding: 12px; }
+    .club-nav .club-links .club-login { margin: 8px 0 0; text-align: center; }
+    .club-nav .dropdown-menu { margin-top: 4px; }
+}
+
+/* Rustige achtergrond en beweging */
+body:not(.auth-body) { background: #f2f7fa; }
+.club-content main { animation: pagina-verschijnt .55s ease both; }
+@keyframes pagina-verschijnt {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (hover: hover) {
+    .landing-kaart, .pp-wedstrijd-rij, .pp-foto-kaart, .gebruiker-dashboard-wedstrijd {
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .landing-kaart:hover, .pp-wedstrijd-rij:hover, .pp-foto-kaart:hover, .gebruiker-dashboard-wedstrijd:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgba(20, 64, 91, .12);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .club-content main { animation: none; }
+    .landing-kaart, .pp-wedstrijd-rij, .pp-foto-kaart, .gebruiker-dashboard-wedstrijd { transition: none; }
+    .landing-kaart:hover, .pp-wedstrijd-rij:hover, .pp-foto-kaart:hover, .gebruiker-dashboard-wedstrijd:hover { transform: none; }
+}
