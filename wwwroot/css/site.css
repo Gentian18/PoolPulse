@@ -2867,3 +2867,56 @@ body {
     .auth-grid-wide, .auth-role-field { grid-column: auto; }
     .auth-intro { margin-bottom: 32px; }
 }
+
+/* Wedstrijdreeksen beheren */
+.reeksen-beheer { max-width: 1050px; margin: 35px auto 60px; padding: 32px; border: 1px solid #d8eaf2; border-radius: 24px; background: linear-gradient(145deg,#e6f3fa,#f1f8fb 55%,#e4f1f7); color: #0b1f3b; }
+.reeksen-beheer-kruimel { margin-bottom: 20px; color: #60758a; font-size: 13px; }
+.reeksen-beheer-kruimel a, .reeksen-beheer-terug { color: #1769e8; text-decoration: none; }
+.reeksen-beheer-kruimel a:hover, .reeksen-beheer-terug:hover { text-decoration: underline; }
+.reeksen-beheer-hero { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 38px; border-radius: 18px; background: linear-gradient(120deg,#0b1f3b,#10345c 65%,#14537a); color: #fff; }
+.reeksen-beheer-label { margin: 0 0 12px; color: #46e2d0; font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+.reeksen-beheer-hero h1 { margin: 0 0 12px; font-size: 38px; font-weight: 700; letter-spacing: -1px; }
+.reeksen-beheer-hero p:last-child { margin: 0; color: #d4e4ee; }
+.reeksen-beheer-hero-acties { display: flex; flex-wrap: wrap; gap: 10px; }
+.reeksen-beheer-knop, .reeksen-beheer-secundair, .reeksen-beheer-hero-terug { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border: 1px solid transparent; border-radius: 9px; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.reeksen-beheer-knop { background: #1769e8; color: #fff; }
+.reeksen-beheer-knop:hover { background: #1059ca; color: #fff; }
+.reeksen-beheer-secundair { border-color: #d3e7fa; background: #eaf4ff; color: #1769e8; }
+.reeksen-beheer-secundair:hover { background: #dceeff; color: #1059ca; }
+.reeksen-beheer-hero-terug { border-color: #ffffff59; background: #ffffff14; color: #fff; }
+.reeksen-beheer-hero-terug:hover { border-color: #46e2d0; color: #fff; }
+.reeksen-beheer-paneel, .reeksen-beheer-formulier { margin-top: 22px; border: 1px solid #ddebf2; border-radius: 16px; background: #fff; box-shadow: 0 12px 30px rgba(25,69,98,.07); overflow: hidden; }
+.reeksen-beheer-kop { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 25px; background: #f3f9fc; }
+.reeksen-beheer-kop h2, .reeksen-beheer-formulier h2, .reeksen-beheer-actie h2 { margin: 0 0 6px; font-size: 19px; font-weight: 700; }
+.reeksen-beheer-kop p, .reeksen-beheer-formulier > p, .reeksen-beheer-actie p { margin: 0; color: #60758a; font-size: 14px; }
+.reeksen-beheer-aantal { padding: 8px 12px; border-radius: 20px; background: #e1f0ff; color: #1769e8; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.reeksen-beheer-rij { display: flex; align-items: center; gap: 16px; padding: 18px 25px; border-top: 1px solid #edf2f5; }
+.reeksen-beheer-tijd { display: grid; place-items: center; min-width: 62px; height: 54px; border-radius: 12px; background: #e7f3fc; color: #1769e8; font-size: 14px; font-weight: 700; }
+.reeksen-beheer-info { flex: 1; min-width: 0; }.reeksen-beheer-info h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }.reeksen-beheer-info p { margin: 0; color: #60758a; font-size: 13px; }
+.reeksen-beheer-leeg { padding: 30px 25px; color: #526b80; }.reeksen-beheer-leeg p { margin: 8px 0 0; }
+.reeksen-beheer-toegang { margin: 0; padding: 14px 25px; border-top: 1px solid #ddebf2; color: #526b80; font-size: 13px; }
+.reeksen-beheer-terug { display: inline-block; margin-top: 20px; font-weight: 700; font-size: 14px; }
+.reeksen-beheer-formulier { padding: 30px; }.reeksen-beheer-formulier > p { margin-bottom: 24px; }
+.reeksen-beheer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }.reeks-breed { grid-column: 1 / -1; }
+.reeksen-beheer-veld { display: flex; flex-direction: column; gap: 7px; }.reeksen-beheer-veld label { font-size: 13px; font-weight: 700; }.reeksen-beheer-veld input,.reeksen-beheer-veld select { width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid #c7dae5; border-radius: 9px; background: white; color: #0b1f3b; font: inherit; }.reeksen-beheer-veld input:focus,.reeksen-beheer-veld select:focus { outline: 2px solid #a9caf9; border-color: #1769e8; }
+.reeksen-beheer-fout { color: #b42318; font-size: 13px; }.reeksen-beheer-acties { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+.reeksen-beheer-actie { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 22px; padding: 24px; border: 1px solid #b7e6e3; border-radius: 16px; background: #edfafa; }
+.reeksen-beheer a:focus-visible,.reeksen-beheer button:focus-visible,.reeksen-beheer-actie a:focus-visible { outline: 3px solid #1769e8; outline-offset: 3px; }
+@media(max-width:600px) { .reeksen-beheer { margin: 20px auto 40px; padding: 16px; }.reeksen-beheer-hero,.reeksen-beheer-actie { align-items: flex-start; flex-direction: column; padding: 24px; }.reeksen-beheer-hero h1 { font-size: 30px; }.reeksen-beheer-rij { flex-wrap: wrap; padding: 18px; }.reeksen-beheer-rij .reeksen-beheer-secundair { margin-left: 78px; }.reeksen-beheer-formulier { padding: 22px; }.reeksen-beheer-grid { grid-template-columns: 1fr; }.reeks-breed { grid-column: auto; }.reeksen-beheer-acties { flex-direction: column-reverse; }.reeksen-beheer-acties > * { width: 100%; } }
+
+/* Dashboard voorzitter */
+.voorzitter-dashboard { max-width: 1050px; margin: 35px auto 60px; padding: 32px; border: 1px solid #d8eaf2; border-radius: 24px; background: linear-gradient(145deg,#e6f3fa,#f1f8fb 55%,#e4f1f7); box-shadow: 0 18px 50px rgba(11,31,59,.08); color: #0b1f3b; }
+.voorzitter-dashboard-hero { padding: 38px; border-radius: 18px; background: linear-gradient(120deg,#0b1f3b,#10345c 65%,#14537a); box-shadow: 0 14px 28px rgba(11,31,59,.18); color: #fff; }
+.voorzitter-dashboard-label { margin: 0 0 12px; color: #46e2d0; font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+.voorzitter-dashboard-hero h1 { margin: 0 0 12px; font-size: 38px; font-weight: 700; letter-spacing: -1px; line-height: 1.1; }
+.voorzitter-dashboard-hero > p:last-child { margin: 0; color: #d4e4ee; line-height: 1.6; }
+.voorzitter-dashboard-paneel { margin-top: 22px; padding: 25px; border: 1px solid #ddebf2; border-radius: 16px; background: #fff; box-shadow: 0 12px 30px rgba(25,69,98,.09); }
+.voorzitter-dashboard-kaarten { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.voorzitter-dashboard-kaart { display: flex; flex-direction: column; gap: 8px; min-height: 170px; padding: 22px; border: 1px solid #d3e7fa; border-radius: 14px; background: #f3f9fc; color: #0b1f3b; text-decoration: none; transition: background-color .15s, border-color .15s; }
+.voorzitter-dashboard-kaart:hover { border-color: #afcff4; background: #e7f3fc; color: #0b1f3b; }
+.voorzitter-dashboard-titel { font-size: 17px; font-weight: 700; }.voorzitter-dashboard-tekst { color: #526b80; font-size: 13px; line-height: 1.5; }.voorzitter-dashboard-link { margin-top: auto; padding-top: 8px; color: #1769e8; font-size: 13px; font-weight: 700; }
+.voorzitter-dashboard-afmelden { display: flex; justify-content: flex-end; margin-top: 25px; padding-top: 20px; border-top: 1px solid #eaf0f4; }
+.voorzitter-dashboard-knop { min-height: 44px; padding: 10px 18px; border: 1px solid #1769e8; border-radius: 9px; background: #1769e8; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }.voorzitter-dashboard-knop:hover { background: #1059ca; }
+.voorzitter-dashboard-kaart:focus-visible, .voorzitter-dashboard-knop:focus-visible { outline: 3px solid #1769e8; outline-offset: 3px; }
+@media (max-width: 767px) { .voorzitter-dashboard { margin: 20px auto 40px; padding: 16px; }.voorzitter-dashboard-hero { padding: 28px; }.voorzitter-dashboard-paneel { padding: 20px; }.voorzitter-dashboard-kaarten { grid-template-columns: 1fr; }.voorzitter-dashboard-kaart { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .voorzitter-dashboard-kaart { transition: none; } }
