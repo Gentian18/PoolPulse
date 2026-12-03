@@ -1,63 +1,73 @@
-﻿@{
-    ViewData["Title"] = "Dashboard Zwemmer";
+@model List<Zwemclub.ViewModels.ZwemmerInschrijvingViewModel>
+@{
+    ViewData["Title"] = "Dashboard zwemmer";
 }
 
-@model List<Zwemclub.ViewModels.ZwemmerInschrijvingViewModel>
+<section class="gebruiker-dashboard" aria-labelledby="zwemmer-dashboard-titel">
+    <header class="gebruiker-dashboard-hero">
+        <div class="gebruiker-dashboard-hero-inhoud">
+            <p class="gebruiker-dashboard-label"><span></span> DASHBOARD ZWEMMER</p>
+            <h1 id="zwemmer-dashboard-titel">Klaar voor je <em>volgende duik?</em></h1>
+            <p>Volg jouw wedstrijden, reeksen en inschrijvingen op één plek.</p>
+            <a class="gebruiker-dashboard-hero-knop" asp-controller="Wedstrijden" asp-action="Index">Bekijk wedstrijden <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="gebruiker-dashboard-visual" aria-hidden="true">
+            <div class="gebruiker-dashboard-beeldmerk"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN IN BEWEGING</small></span></div>
+        </div>
+    </header>
 
-<partial name="_DashboardStijl" />
-
-<div class="dashboard-pagina">
-    <div class="dashboard-hero">
-        <p class="dashboard-label">Dashboard zwemmer</p>
-        <h1>Welkom terug</h1>
-        <p class="dashboard-omschrijving">Bekijk je wedstrijden, reeksen en inschrijvingsstatus.</p>
+    <div class="gebruiker-dashboard-sectiekop">
+        <div><p class="gebruiker-dashboard-kicker">JOUW OVERZICHT</p><h2>Mijn wedstrijden</h2><p>Bekijk de wedstrijden waarvoor je bent ingeschreven.</p></div>
+        <span class="gebruiker-dashboard-merk" aria-hidden="true">POOLPULSE <span>✦</span></span>
     </div>
 
-    <div class="dashboard-paneel">
-        <h2 class="inschrijvingen-titel">Mijn wedstrijden</h2>
-        <p class="inschrijvingen-intro">Hier vind je de wedstrijden waarvoor je bent ingeschreven.</p>
-
-        @if (Model.Count == 0)
-        {
-            <div class="inschrijvingen-leeg">
-                <strong>Nog geen inschrijvingen</strong>
-                <p>Je hebt je nog niet ingeschreven voor een wedstrijd.</p>
-            </div>
-        }
-        else
-        {
-            <div class="inschrijvingen-lijst">
+    <div class="gebruiker-dashboard-zwemmer-indeling">
+        <div class="gebruiker-dashboard-inschrijvingen">
+            @if (Model.Count == 0)
+            {
+                <div class="gebruiker-dashboard-leeg">
+                    <span class="gebruiker-dashboard-leeg-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h8"/></svg></span>
+                    <h3>Nog geen inschrijvingen</h3>
+                    <p>Je bent nog niet ingeschreven voor een wedstrijd.</p>
+                    <a asp-controller="Wedstrijden" asp-action="Index">Bekijk wedstrijden <span aria-hidden="true">→</span></a>
+                </div>
+            }
+            else
+            {
                 @foreach (var wedstrijd in Model.GroupBy(inschrijving => inschrijving.WedstrijdId))
                 {
                     var gegevens = wedstrijd.First();
-                    <article class="inschrijving-wedstrijd">
-                        <h3>@gegevens.WedstrijdNaam</h3>
-                        <p class="inschrijving-gegevens"><time datetime="@gegevens.Datum.ToString("yyyy-MM-dd")">@gegevens.Datum.ToString("dd/MM/yyyy")</time> · @gegevens.Locatie</p>
-                        <ul class="inschrijving-reeksen">
+                    <article class="gebruiker-dashboard-wedstrijd">
+                        <div class="gebruiker-dashboard-wedstrijd-kop">
+                            <span class="gebruiker-dashboard-wedstrijd-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h3"/></svg></span>
+                            <div><h3>@gegevens.WedstrijdNaam</h3><p><time datetime="@gegevens.Datum.ToString("yyyy-MM-dd")">@gegevens.Datum.ToString("dd/MM/yyyy")</time> · @gegevens.Locatie</p></div>
+                        </div>
+                        <ul class="gebruiker-dashboard-reeksen">
                             @foreach (var inschrijving in wedstrijd)
                             {
-                                <li class="inschrijving-reeks">
-                                    <span>@inschrijving.ReeksNaam · @inschrijving.Startuur</span>
-                                    <span class="inschrijving-status">@inschrijving.Status</span>
-                                </li>
+                                var statusClass = inschrijving.Status switch
+                                {
+                                    "Bevestigd" => "gebruiker-status-bevestigd",
+                                    "Geannuleerd" => "gebruiker-status-geannuleerd",
+                                    _ => "gebruiker-status-ingeschreven"
+                                };
+                                <li><span>@inschrijving.ReeksNaam · @inschrijving.Startuur</span><span class="gebruiker-dashboard-status @statusClass">@inschrijving.Status</span></li>
                             }
                         </ul>
-                        <a class="inschrijving-link" asp-controller="Wedstrijden" asp-action="Details" asp-route-id="@gegevens.WedstrijdId" aria-label="Bekijk wedstrijd: @gegevens.WedstrijdNaam">Bekijk wedstrijd →</a>
+                        <a class="gebruiker-dashboard-wedstrijd-link" asp-controller="Wedstrijden" asp-action="Details" asp-route-id="@gegevens.WedstrijdId" aria-label="Bekijk wedstrijd: @gegevens.WedstrijdNaam">Bekijk wedstrijd <span aria-hidden="true">→</span></a>
                     </article>
                 }
-            </div>
-        }
-
-        <div class="dashboard-kaarten mt-4">
-            <a class="dashboard-kaart" asp-controller="Wedstrijden" asp-action="Index">
-                <span class="dashboard-kaart-titel">Wedstrijden</span>
-                <span class="dashboard-kaart-tekst">Bekijk alle wedstrijden en open de details van een wedstrijd.</span>
-                <span class="dashboard-kaart-actie">Openen</span>
-            </a>
+            }
         </div>
-
-        <div class="dashboard-afmeldregel">
-            <partial name="_AfmeldenKnop" />
-        </div>
+        <aside class="gebruiker-dashboard-snel" aria-label="Snelle links">
+            <p class="gebruiker-dashboard-kicker">SNEL NAAR</p>
+            <a asp-controller="Wedstrijden" asp-action="Index"><span><strong>Alle wedstrijden</strong><small>Bekijk het wedstrijdoverzicht</small></span><span aria-hidden="true">↗</span></a>
+            <a asp-controller="MijnAccount" asp-action="Index"><span><strong>Mijn gegevens</strong><small>Bekijk en wijzig je profiel</small></span><span aria-hidden="true">↗</span></a>
+        </aside>
     </div>
-</div>
+
+    <div class="gebruiker-dashboard-afmelden">
+        <div><strong>Klaar voor vandaag?</strong><p>Je kunt je afmelden van je account.</p></div>
+        <form asp-controller="Gebruiker" asp-action="Logout" method="post"><button type="submit">Afmelden <span aria-hidden="true">→</span></button></form>
+    </div>
+</section>
