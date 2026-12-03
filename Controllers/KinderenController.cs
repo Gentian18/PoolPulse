@@ -118,20 +118,26 @@ namespace Zwemclub.Controllers
             foreach (InschrijvingWedstrijd inschrijving in inschrijvingenKind)
             {
                 WedstrijdReeks? reeks = reeksen.FirstOrDefault(r =>
-                    r.Id == inschrijving.WedstrijdReeksId);
+                r.Id == inschrijving.WedstrijdReeksId && !r.IsVerwijderd);
 
                 if (reeks == null)
                 {
                     continue;
                 }
 
+
                 Wedstrijd? wedstrijd = wedstrijden.FirstOrDefault(w =>
-                    w.Id == reeks.WedstrijdId);
+                w.Id == reeks.WedstrijdId && !w.IsVerwijderd);
+
+                if (wedstrijd == null)
+                {
+                    continue;
+                }
 
                 ReeksType? reeksType = reeksTypes.FirstOrDefault(r =>
-                    r.Id == reeks.ReeksTypeId);
+                r.Id == reeks.ReeksTypeId);
 
-                if (wedstrijd == null || reeksType == null)
+                if (reeksType == null)
                 {
                     continue;
                 }
@@ -151,19 +157,15 @@ namespace Zwemclub.Controllers
                     status = "Ingeschreven";
                 }
 
-                KindWedstrijdViewModel wedstrijdVm =
-                    new KindWedstrijdViewModel
-                    {
-                        WedstrijdNaam = wedstrijd.Naam,
-                        Datum = wedstrijd.Datum,
-                        ReeksNaam = reeksType.Naam,
-                        Startuur = reeks.Startuur,
-                        Status = status,
-                        BehaaldeTijd = inschrijving.BehaaldeTijd,
-                        BehaaldePlaats = inschrijving.BehaaldePlaats
-                    };
-
-                vm.Wedstrijden.Add(wedstrijdVm);
+                vm.Wedstrijden.Add(
+                    MapperProfile.NaarKindWedstrijd(
+                        inschrijving,
+                        reeks,
+                        wedstrijd,
+                        reeksType,
+                        status
+                    )
+                );
             }
 
             return View(vm);
