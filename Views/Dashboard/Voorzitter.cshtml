@@ -4,33 +4,66 @@
 
 <section class="voorzitter-dashboard" aria-labelledby="voorzitter-dashboard-titel">
     <header class="voorzitter-dashboard-hero">
-        <p class="voorzitter-dashboard-label">Dashboard voorzitter</p>
-        <h1 id="voorzitter-dashboard-titel">Welkom terug</h1>
-        <p>Beheer de wedstrijden en je persoonlijke gegevens op één plek.</p>
+        <div class="voorzitter-dashboard-hero-inhoud">
+            <p class="voorzitter-dashboard-label"><span></span> DASHBOARD VOORZITTER</p>
+            <h1 id="voorzitter-dashboard-titel">Samen houden we de club <em>in beweging.</em></h1>
+            <p>Alles wat je nodig hebt om jouw zwemclub te beheren, op één plek.</p>
+            <a class="voorzitter-dashboard-hero-knop" asp-controller="WedstrijdBeheer" asp-action="Index">Naar wedstrijdbeheer <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="voorzitter-dashboard-illustratie" aria-hidden="true">
+            <div class="voorzitter-dashboard-embleem">
+                <img src="~/images/golven.svg" alt="" />
+                <span>POOLPULSE<small>SAMEN IN BEWEGING</small></span>
+            </div>
+        </div>
     </header>
 
-    <div class="voorzitter-dashboard-paneel">
-        <div class="voorzitter-dashboard-kaarten">
-            <a class="voorzitter-dashboard-kaart" asp-controller="WedstrijdBeheer" asp-action="Index">
-                <span class="voorzitter-dashboard-titel">Wedstrijdbeheer</span>
-                <span class="voorzitter-dashboard-tekst">Bekijk wedstrijden en beheer de bijbehorende reeksen.</span>
-                <span class="voorzitter-dashboard-link">Openen <span aria-hidden="true">→</span></span>
-            </a>
-            <a class="voorzitter-dashboard-kaart" asp-controller="WedstrijdBeheer" asp-action="Toevoegen">
-                <span class="voorzitter-dashboard-titel">Wedstrijd toevoegen</span>
-                <span class="voorzitter-dashboard-tekst">Voeg een nieuwe wedstrijd en locatie toe.</span>
-                <span class="voorzitter-dashboard-link">Toevoegen <span aria-hidden="true">→</span></span>
-            </a>
-            <a class="voorzitter-dashboard-kaart" asp-controller="MijnAccount" asp-action="Index">
-                <span class="voorzitter-dashboard-titel">Mijn gegevens</span>
-                <span class="voorzitter-dashboard-tekst">Bekijk en wijzig je persoonlijke gegevens.</span>
-                <span class="voorzitter-dashboard-link">Bekijken <span aria-hidden="true">→</span></span>
-            </a>
+    <div class="voorzitter-dashboard-sectiekop">
+        <div>
+            <p class="voorzitter-dashboard-kicker">JOUW OVERZICHT</p>
+            <h2>Wat wil je doen?</h2>
+            <p>Kies waar je mee aan de slag gaat.</p>
         </div>
-        <div class="voorzitter-dashboard-afmelden">
-            <form asp-controller="Gebruiker" asp-action="Logout" method="post">
-                <button class="voorzitter-dashboard-knop" type="submit">Afmelden</button>
-            </form>
+        <span class="voorzitter-dashboard-sectiemarkering" aria-hidden="true">POOLPULSE <span>✦</span></span>
+    </div>
+
+    <div class="voorzitter-dashboard-kaarten">
+        <a class="voorzitter-dashboard-kaart voorzitter-dashboard-kaart-wedstrijden" asp-controller="WedstrijdBeheer" asp-action="Index">
+            <span class="voorzitter-dashboard-kaart-boven">
+                <span class="voorzitter-dashboard-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg></span>
+                <span class="voorzitter-dashboard-pijl" aria-hidden="true">↗</span>
+            </span>
+            <span class="voorzitter-dashboard-titel">Wedstrijdbeheer</span>
+            <span class="voorzitter-dashboard-tekst">Bekijk wedstrijden en beheer de bijbehorende reeksen.</span>
+            <span class="voorzitter-dashboard-link">Bekijk wedstrijden <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="voorzitter-dashboard-kaart voorzitter-dashboard-kaart-toevoegen" asp-controller="WedstrijdBeheer" asp-action="Toevoegen">
+            <span class="voorzitter-dashboard-kaart-boven">
+                <span class="voorzitter-dashboard-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg></span>
+                <span class="voorzitter-dashboard-pijl" aria-hidden="true">↗</span>
+            </span>
+            <span class="voorzitter-dashboard-titel">Wedstrijd toevoegen</span>
+            <span class="voorzitter-dashboard-tekst">Organiseer een nieuwe wedstrijd voor je club.</span>
+            <span class="voorzitter-dashboard-link">Nieuwe wedstrijd <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="voorzitter-dashboard-kaart voorzitter-dashboard-kaart-account" asp-controller="MijnAccount" asp-action="Index">
+            <span class="voorzitter-dashboard-kaart-boven">
+                <span class="voorzitter-dashboard-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span>
+                <span class="voorzitter-dashboard-pijl" aria-hidden="true">↗</span>
+            </span>
+            <span class="voorzitter-dashboard-titel">Mijn gegevens</span>
+            <span class="voorzitter-dashboard-tekst">Bekijk en wijzig de gegevens van jouw account.</span>
+            <span class="voorzitter-dashboard-link">Bekijk mijn profiel <span aria-hidden="true">→</span></span>
+        </a>
+    </div>
+
+    <div class="voorzitter-dashboard-afmelden">
+        <div class="voorzitter-dashboard-afmelden-tekst">
+            <span class="voorzitter-dashboard-afmelden-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M14 16l4-4-4-4M7 12h11"/></svg></span>
+            <div><strong>Klaar voor vandaag?</strong><p>Je kunt je veilig afmelden van je account.</p></div>
         </div>
+        <form asp-controller="Gebruiker" asp-action="Logout" method="post">
+            <button class="voorzitter-dashboard-knop" type="submit">Afmelden <span aria-hidden="true">→</span></button>
+        </form>
     </div>
 </section>
