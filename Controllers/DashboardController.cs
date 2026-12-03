@@ -38,6 +38,7 @@
         [Authorize(Roles = "Ouder")]
         public IActionResult Ouder() => View();
 
+        // PLAK HIER DE BESTAANDE ZWEMMER-ACTIE UIT JE BRANCH (met het ophalen van de wedstrijden).
         [Authorize(Roles = "Zwemmer")]
         public IActionResult Zwemmer() => View();
     }
