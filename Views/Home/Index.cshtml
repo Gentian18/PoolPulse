@@ -2,50 +2,99 @@
     ViewData["Title"] = "Home";
 }
 
-<div class="home-page">
-    <section class="home-hero" aria-labelledby="hero-title">
-        <div class="home-hero-content">
-            <p class="home-label">Welkom bij onze zwemclub</p>
-            <h1 id="hero-title">Samen maken we <span>golven.</span></h1>
-            <p class="home-intro">Van je eerste baantje tot je volgende wedstrijd: bij onze zwemclub zwemmen we samen vooruit.</p>
-            <a class="home-button home-button-aqua" asp-controller="Gebruiker" asp-action="Registreren">Word lid <span aria-hidden="true">→</span></a>
+<div class="landing">
+    <section class="landing-hero" aria-labelledby="landing-title">
+        <div class="landing-hero-beeld" aria-hidden="true"></div>
+        <div class="landing-hero-inhoud">
+            <p class="landing-eyebrow"><span></span> JOUW ZWEMCLUB, JOUW PLEK</p>
+            <h1 id="landing-title">Samen maken<br />we <em>golven.</em></h1>
+            <p class="landing-hero-intro">Van je eerste baantje tot je volgende wedstrijd: bij PoolPulse zwemmen we samen vooruit.</p>
+            <div class="landing-hero-acties">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="landing-knop landing-knop-aqua" asp-controller="Dashboard" asp-action="Index">Naar mijn dashboard <span aria-hidden="true">→</span></a>
+                }
+                else
+                {
+                    <a class="landing-knop landing-knop-aqua" asp-controller="AccountAanmaken" asp-action="Index">Maak een account <span aria-hidden="true">→</span></a>
+                }
+                <a class="landing-knop landing-knop-outline" asp-controller="Wedstrijden" asp-action="Index">Bekijk wedstrijden <span aria-hidden="true">↗</span></a>
+            </div>
         </div>
-        <div class="home-water" aria-hidden="true">
-            <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="181" cy="66" r="18" fill="white" fill-opacity=".95" />
-                <path d="M112 121l39-26 38 25 32-17" stroke="white" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M55 151c18 0 18 12 36 12s18-12 36-12 18 12 36 12 18-12 36-12 18 12 36 12 18-12 36-12" stroke="white" stroke-opacity=".9" stroke-width="8" stroke-linecap="round" />
-                <path d="M73 184c18 0 18 12 36 12s18-12 36-12 18 12 36 12 18-12 36-12 18 12 36 12" stroke="white" stroke-opacity=".5" stroke-width="8" stroke-linecap="round" />
-            </svg>
+        <div class="landing-hero-badge" aria-hidden="true">
+            <span class="landing-hero-badge-icoon"><img src="~/images/golven.svg" alt="" /></span>
+            <span>POOLPULSE<small>SAMEN IN BEWEGING</small></span>
+        </div>
+        <div class="landing-hero-onder" aria-hidden="true"><span>ZWEM</span><span>GROEI</span><span>BELEEF</span></div>
+    </section>
+
+    <section class="landing-welkom" aria-labelledby="landing-welkom-title">
+        <div class="landing-sectiekop">
+            <div>
+                <p class="landing-kicker"><span></span> WELKOM BIJ POOLPULSE</p>
+                <h2 id="landing-welkom-title">Meer dan <em>zwemmen.</em></h2>
+            </div>
+            <p>Een plek waar we samen trainen, elkaar aanmoedigen en met plezier vooruitgaan.</p>
+        </div>
+        <div class="landing-kaarten">
+            <article class="landing-kaart landing-kaart-samen">
+                <span class="landing-kaart-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/></svg></span>
+                <h3>Samen sterker</h3>
+                <p>Train samen, moedig elkaar aan en voel je thuis in onze zwemclub.</p>
+                <span class="landing-kaart-detail" aria-hidden="true">SAMEN <span>↗</span></span>
+            </article>
+            <article class="landing-kaart landing-kaart-groei">
+                <span class="landing-kaart-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 10 13l4 4 6-9"/><path d="M15 8h5v5"/><path d="M4 5v14h16"/></svg></span>
+                <h3>Groei op jouw tempo</h3>
+                <p>Van je eerste meters tot nieuwe doelen: elke stap telt.</p>
+                <span class="landing-kaart-detail" aria-hidden="true">GROEI <span>↗</span></span>
+            </article>
+            <article class="landing-kaart landing-kaart-wedstrijd">
+                <span class="landing-kaart-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 0 1-8 0V4ZM8 6H5v1a4 4 0 0 0 4 4M16 6h3v1a4 4 0 0 1-4 4M12 12v4M8 20h8M9 16h6v4"/></svg></span>
+                <h3>Beleef de wedstrijd</h3>
+                <p>Deel de spanning aan de start en geniet samen van elk resultaat.</p>
+                <a asp-controller="Wedstrijden" asp-action="Index">Ontdek wedstrijden <span aria-hidden="true">→</span></a>
+            </article>
         </div>
     </section>
 
-    <section class="home-about" aria-labelledby="about-title">
-        <p class="home-section-label">Onze zwemclub</p>
-        <h2 id="about-title">Samen sterker in het water</h2>
-        <p class="home-section-intro">Zwemmen is meer dan baantjes trekken. In onze club staan samen trainen, plezier maken en groeien als zwemmer centraal.</p>
-        <div class="home-cards">
-            <article class="home-card">
-                <span class="home-card-number" aria-hidden="true">01</span>
-                <h3>Samen trainen</h3>
-                <p>Werk samen met andere zwemmers aan je techniek en ontdek hoe fijn het is om vooruitgang te boeken.</p>
-            </article>
-            <article class="home-card">
-                <span class="home-card-number" aria-hidden="true">02</span>
-                <h3>Groeien op jouw tempo</h3>
-                <p>Van de eerste meters tot nieuwe uitdagingen: elke zwemmer volgt zijn eigen traject.</p>
-            </article>
-            <article class="home-card">
-                <span class="home-card-number" aria-hidden="true">03</span>
-                <h3>Samen naar wedstrijden</h3>
-                <p>Deel de spanning van wedstrijden en moedig elkaar aan, in en naast het water.</p>
-            </article>
+    <section class="landing-club" aria-labelledby="landing-club-title">
+        <div class="landing-club-foto">
+            <img src="~/images/fotos/sfeer.png" alt="Zwembril en badmuts aan de rand van het zwembad" loading="lazy" />
+            <div class="landing-club-foto-label" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>JOUW CLUB.<br />JOUW TEMPO.</span></div>
+        </div>
+        <div class="landing-club-inhoud">
+            <p class="landing-kicker"><span></span> SAMEN IN HET WATER</p>
+            <h2 id="landing-club-title">Een club die met je <em>meegroeit.</em></h2>
+            <p>Of je nu zwemmer, ouder of trainer bent: bij PoolPulse vind je je plek in de club.</p>
+            <div class="landing-club-links">
+                <a asp-controller="Fotos" asp-action="Index"><span><strong>Ontdek de club</strong><small>Bekijk onze foto’s</small></span><span aria-hidden="true">↗</span></a>
+                <a asp-controller="Contact" asp-action="Index"><span><strong>We helpen je graag</strong><small>Neem contact met ons op</small></span><span aria-hidden="true">↗</span></a>
+            </div>
         </div>
     </section>
 
-    <section id="inschrijven" class="home-signup" aria-labelledby="signup-title">
-        <p class="home-section-label">Zwem met ons mee</p>
-        <h2 id="signup-title">Klaar om de sprong te wagen?</h2>
-        <p>Leuk dat je interesse hebt in onze zwemclub. Online inschrijven is binnenkort beschikbaar.</p>
+    <section id="inschrijven" class="landing-start" aria-labelledby="landing-start-title">
+        <div>
+            <p class="landing-eyebrow"><span></span> DUIK MEE MET ONS</p>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <h2 id="landing-start-title">Welkom terug bij <em>PoolPulse.</em></h2>
+                <p>Je dashboard brengt je naar jouw plek in de club.</p>
+            }
+            else
+            {
+                <h2 id="landing-start-title">Klaar om de sprong <em>te wagen?</em></h2>
+                <p>Maak je account aan en ontdek jouw plek bij PoolPulse.</p>
+            }
+        </div>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="landing-knop landing-knop-aqua" asp-controller="Dashboard" asp-action="Index">Naar mijn dashboard <span aria-hidden="true">→</span></a>
+        }
+        else
+        {
+            <a class="landing-knop landing-knop-aqua" asp-controller="AccountAanmaken" asp-action="Index">Maak een account <span aria-hidden="true">→</span></a>
+        }
     </section>
 </div>

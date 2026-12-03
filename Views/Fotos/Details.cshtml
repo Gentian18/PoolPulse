@@ -1,13 +1,14 @@
 @model Zwemclub.ViewModels.FotoViewModel
-
 @{
     ViewData["Title"] = Model.Titel;
     var categorie = ViewData["Categorie"]?.ToString() ?? "Alles";
 }
 
-<section class="foto-detail" aria-labelledby="foto-titel">
-    <a asp-action="Index" asp-route-categorie="@categorie" asp-fragment="fotogalerij" class="foto-terug">← Terug naar de foto’s</a>
-    <p class="foto-detail-label">@Model.Categorie · Voorbeeldbeeld</p>
-    <h1 id="foto-titel">@Model.Titel</h1>
-    <img src="~/images/fotos/@Model.Bestand" alt="@Model.Beschrijving" />
+<section class="pp-page pp-foto-detail" aria-labelledby="foto-titel">
+    <a asp-action="Index" asp-route-categorie="@categorie" asp-fragment="fotogalerij" class="pp-terug"><span aria-hidden="true">←</span> Terug naar de foto’s</a>
+    <div class="pp-foto-detail-kop">
+        <div><p class="pp-kicker"><span></span> @Model.Categorie · VOORBEELDBEELD</p><h1 id="foto-titel">@Model.Titel<span>.</span></h1><p>@Model.Beschrijving</p></div>
+        <span class="pp-aantal">PoolPulse in beeld</span>
+    </div>
+    <div class="pp-foto-detail-beeld"><img src="~/images/fotos/@Model.Bestand" alt="@Model.Beschrijving" /></div>
 </section>
