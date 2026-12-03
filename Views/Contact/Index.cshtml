@@ -1,85 +1,54 @@
-﻿@model Zwemclub.ViewModels.ContactViewModel
-
+@model Zwemclub.ViewModels.ContactViewModel
 @{
     ViewData["Title"] = "Contact";
+    var eersteInitiaal = string.IsNullOrWhiteSpace(Model.Voornaam) ? "" : Model.Voornaam.Trim()[..1];
+    var tweedeInitiaal = string.IsNullOrWhiteSpace(Model.Naam) ? "" : Model.Naam.Trim()[..1];
+    var initialen = (eersteInitiaal + tweedeInitiaal).ToUpperInvariant();
 }
 
-<div class="contact-page">
-
-    <section class="contact-header">
-        <p class="contact-label">Contact</p>
-
-        <h1>
-            We helpen je graag <span>verder.</span>
-        </h1>
-
-        <p class="contact-intro">
-            Heb je een vraag over onze zwemclub?
-            Hieronder vind je de contactgegevens van onze voorzitter.
-        </p>
-    </section>
-
-    <section class="contact-section">
-
-        <div class="contact-section-header">
-            <p class="contact-section-label">Contactgegevens</p>
-            <h2>Neem contact op met onze voorzitter</h2>
+<div class="pp-page">
+    <section class="pp-hero pp-hero-contact" aria-labelledby="contact-titel">
+        <div class="pp-hero-inhoud">
+            <p class="pp-label"><span></span> WE STAAN VOOR JE KLAAR</p>
+            <h1 id="contact-titel">Samen komen we <em>verder.</em></h1>
+            <p>Een vraag over onze zwemclub? We helpen je graag op weg.</p>
+            <a class="pp-knop pp-knop-aqua" href="#contactgegevens">Neem contact op <span aria-hidden="true">↓</span></a>
         </div>
-
-        @if (!string.IsNullOrWhiteSpace(Model.Email))
-        {
-            <article class="contact-card">
-
-                <div class="contact-person">
-                    <div class="contact-avatar" aria-hidden="true">
-                        @Model.Voornaam.FirstOrDefault()@Model.Naam.FirstOrDefault()
-                    </div>
-
-                    <div class="contact-person-info">
-                        <h3>@Model.VolledigeNaam</h3>
-                        <p>Voorzitter</p>
-                    </div>
-                </div>
-
-                <div class="contact-divider"></div>
-
-                <div class="contact-details">
-                    <p>
-                        Heb je een vraag over lid worden, trainingen,
-                        wedstrijden of de werking van onze club?
-                        Neem gerust contact op.
-                    </p>
-
-                    <div class="contact-email-block">
-                        <span class="contact-email-label">E-mail</span>
-
-                        <a href="mailto:@Model.Email"
-                           class="contact-email">
-                            @Model.Email
-                        </a>
-                    </div>
-                </div>
-
-                <a href="mailto:@Model.Email"
-                   class="contact-button">
-                    Stuur een e-mail
-                    <span aria-hidden="true">→</span>
-                </a>
-
-            </article>
-        }
-        else
-        {
-            <div class="contact-unavailable">
-                <h3>Contactgegevens niet beschikbaar</h3>
-
-                <p>
-                    De contactgegevens van onze voorzitter
-                    zijn momenteel niet beschikbaar.
-                </p>
-            </div>
-        }
-
+        <div class="pp-hero-badge" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN IN BEWEGING</small></span></div>
     </section>
 
+    <section id="contactgegevens" class="pp-sectie" aria-labelledby="contactgegevens-titel">
+        <div class="pp-sectiekop">
+            <div><p class="pp-kicker"><span></span> CONTACTGEGEVENS</p><h2 id="contactgegevens-titel">Hoe kunnen we helpen<span>?</span></h2><p>Neem contact op met de voorzitter van de zwemclub.</p></div>
+            <span class="pp-merk" aria-hidden="true">POOLPULSE <span>✦</span></span>
+        </div>
+        <div class="pp-contact-grid">
+            @if (!string.IsNullOrWhiteSpace(Model.Email))
+            {
+                <article class="pp-contact-kaart">
+                    <div class="pp-contact-kop">
+                        <span class="pp-contact-avatar" aria-hidden="true">@(string.IsNullOrWhiteSpace(initialen) ? "P" : initialen)</span>
+                        <div><p>JOUW CONTACTPERSOON</p><h3>@(string.IsNullOrWhiteSpace(Model.VolledigeNaam) ? "Voorzitter" : Model.VolledigeNaam)</h3><span>Voorzitter</span></div>
+                    </div>
+                    <div class="pp-contact-inhoud">
+                        <h4>Stuur ons een bericht</h4>
+                        <p>Heb je een vraag over lid worden, trainingen, wedstrijden of de werking van onze club? Neem gerust contact op.</p>
+                        <div class="pp-contact-email"><span>E-MAILADRES</span><a href="mailto:@Model.Email">@Model.Email</a></div>
+                        <a href="mailto:@Model.Email" class="pp-knop pp-knop-blauw">Stuur een e-mail <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+            }
+            else
+            {
+                <div class="pp-contact-kaart pp-contact-leeg"><span class="pp-contact-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg></span><h3>Contactgegevens niet beschikbaar</h3><p>De contactgegevens van onze voorzitter zijn momenteel niet beschikbaar.</p></div>
+            }
+            <aside class="pp-contact-extra">
+                <p class="pp-contact-extra-label">ONTDEK POOLPULSE</p>
+                <h3>Samen in en naast het water.</h3>
+                <p>Ontdek de wedstrijden en bekijk de sfeer bij onze zwemclub.</p>
+                <a asp-controller="Wedstrijden" asp-action="Index"><span><strong>Wedstrijden</strong><small>Bekijk het wedstrijdoverzicht</small></span><span aria-hidden="true">↗</span></a>
+                <a asp-controller="Fotos" asp-action="Index"><span><strong>Foto’s</strong><small>Bekijk onze voorbeeldbeelden</small></span><span aria-hidden="true">↗</span></a>
+            </aside>
+        </div>
+    </section>
 </div>

@@ -3,34 +3,35 @@
     ViewData["Title"] = "Wedstrijden";
 }
 
-<div class="publieke-wedstrijden">
-    <section class="wedstrijd-banner" aria-labelledby="wedstrijd-titel">
-        <p class="wedstrijd-kicker">Samen aan de start</p>
-        <h1 id="wedstrijd-titel">Onze <span>wedstrijden.</span></h1>
-        <p>Ontdek de wedstrijden van onze zwemclub en bekijk de reeksen, deelnemers en resultaten.</p>
-        <a class="wedstrijd-banner-link" href="#wedstrijd-overzicht">Bekijk het overzicht <span aria-hidden="true">↓</span></a>
+<div class="pp-page">
+    <section class="pp-hero pp-hero-wedstrijden" aria-labelledby="wedstrijd-titel">
+        <div class="pp-hero-inhoud">
+            <p class="pp-label"><span></span> SAMEN AAN DE START</p>
+            <h1 id="wedstrijd-titel">Elke start is een <em>nieuw verhaal.</em></h1>
+            <p>Ontdek de wedstrijden van onze zwemclub, van de eerste reeks tot het laatste resultaat.</p>
+            <a class="pp-knop pp-knop-aqua" href="#wedstrijd-overzicht">Bekijk wedstrijden <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="pp-hero-badge" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN AAN DE START</small></span></div>
     </section>
 
-    <section id="wedstrijd-overzicht" class="wedstrijd-sectie" aria-labelledby="overzicht-titel">
-        <p class="wedstrijd-sectielabel">Op naar de start</p>
-        <h2 id="overzicht-titel">Wedstrijden</h2>
-        <p class="wedstrijd-intro">Kies een wedstrijd voor alle reeksen en deelnemers.</p>
+    <section id="wedstrijd-overzicht" class="pp-sectie" aria-labelledby="overzicht-titel">
+        <div class="pp-sectiekop">
+            <div><p class="pp-kicker"><span></span> OP NAAR DE START</p><h2 id="overzicht-titel">Onze wedstrijden<span>.</span></h2><p>Kies een wedstrijd en bekijk de reeksen en deelnemers.</p></div>
+            <span class="pp-aantal">@Model.Count @(Model.Count == 1 ? "wedstrijd" : "wedstrijden")</span>
+        </div>
         @if (Model.Count == 0)
         {
-            <div class="wedstrijd-leeg"><strong>Nog geen wedstrijden</strong><p>Er zijn momenteel geen wedstrijden om te tonen.</p></div>
+            <div class="pp-leeg"><span class="pp-leeg-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h8"/></svg></span><div><strong>Nog geen wedstrijden</strong><p>Er zijn momenteel geen wedstrijden om te tonen.</p></div></div>
         }
         else
         {
-            <div class="wedstrijd-lijst">
+            <div class="pp-wedstrijd-lijst">
                 @foreach (var wedstrijd in Model)
                 {
-                    <article class="wedstrijd-item">
-                        <div class="wedstrijd-datum" aria-hidden="true"><strong>@wedstrijd.Datum.ToString("dd")</strong><span>@wedstrijd.Datum.ToString("MMM", System.Globalization.CultureInfo.GetCultureInfo("nl-BE"))</span></div>
-                        <div class="wedstrijd-item-info">
-                            <h3>@wedstrijd.Naam</h3>
-                            <p><time datetime="@wedstrijd.Datum.ToString("yyyy-MM-dd")">@wedstrijd.Datum.ToString("dd/MM/yyyy")</time> · @wedstrijd.Locatie</p>
-                        </div>
-                        <a asp-action="Details" asp-route-id="@wedstrijd.Id" class="wedstrijd-link" aria-label="Bekijk wedstrijd: @wedstrijd.Naam">Bekijk wedstrijd <span aria-hidden="true">→</span></a>
+                    <article class="pp-wedstrijd-rij">
+                        <div class="pp-datum" aria-hidden="true"><strong>@wedstrijd.Datum.ToString("dd")</strong><span>@wedstrijd.Datum.ToString("MMM", System.Globalization.CultureInfo.GetCultureInfo("nl-BE"))</span></div>
+                        <div class="pp-wedstrijd-info"><p class="pp-wedstrijd-label">WEDSTRIJD</p><h3>@wedstrijd.Naam</h3><p><time datetime="@wedstrijd.Datum.ToString("yyyy-MM-dd")">@wedstrijd.Datum.ToString("dd/MM/yyyy")</time> <span aria-hidden="true">·</span> @wedstrijd.Locatie</p></div>
+                        <a asp-action="Details" asp-route-id="@wedstrijd.Id" class="pp-wedstrijd-link" aria-label="Bekijk wedstrijd: @wedstrijd.Naam">Bekijk wedstrijd <span aria-hidden="true">→</span></a>
                     </article>
                 }
             </div>

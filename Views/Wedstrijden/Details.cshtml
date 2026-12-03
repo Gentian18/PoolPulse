@@ -3,43 +3,48 @@
     ViewData["Title"] = Model.Naam;
 }
 
-<div class="publieke-wedstrijden">
-    <section class="wedstrijd-banner wedstrijd-detail-banner" aria-labelledby="wedstrijd-titel">
-        <div class="wedstrijd-detail-inhoud">
-            <p class="wedstrijd-kicker">Wedstrijddetails</p>
+<div class="pp-page">
+    <a asp-action="Index" class="pp-terug"><span aria-hidden="true">←</span> Terug naar wedstrijden</a>
+    <section class="pp-hero pp-hero-detail" aria-labelledby="wedstrijd-titel">
+        <div class="pp-hero-inhoud">
+            <p class="pp-label"><span></span> WEDSTRIJDDETAILS</p>
             <h1 id="wedstrijd-titel">@Model.Naam</h1>
-            <p><time datetime="@Model.Datum.ToString("yyyy-MM-dd")">@Model.Datum.ToString("dd/MM/yyyy")</time> · @Model.Locatie</p>
-            <p>@Model.Adres</p>
+            <div class="pp-detail-meta">
+                <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><time datetime="@Model.Datum.ToString("yyyy-MM-dd")">@Model.Datum.ToString("dd/MM/yyyy")</time></p>
+                <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>@Model.Locatie<br /><span class="pp-detail-adres">@Model.Adres</span></span></p>
+            </div>
         </div>
-        <a asp-action="Index" class="details-terug">← Terug naar wedstrijden</a>
+        <div class="pp-hero-badge" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN AAN DE START</small></span></div>
     </section>
 
-    <section class="wedstrijd-sectie" aria-labelledby="reeksen-titel">
-        <p class="wedstrijd-sectielabel">Aan de start</p>
-        <h2 id="reeksen-titel">Reeksen en deelnemers</h2>
-        <p class="wedstrijd-intro">Hier vind je de definitief bevestigde deelnemers en hun resultaten zodra die beschikbaar zijn.</p>
+    <section class="pp-sectie" aria-labelledby="reeksen-titel">
+        <div class="pp-sectiekop">
+            <div><p class="pp-kicker"><span></span> AAN DE START</p><h2 id="reeksen-titel">Reeksen en deelnemers<span>.</span></h2><p>Bekijk de definitief bevestigde deelnemers en hun resultaten zodra die beschikbaar zijn.</p></div>
+            <span class="pp-aantal">@Model.Reeksen.Count @(Model.Reeksen.Count == 1 ? "reeks" : "reeksen")</span>
+        </div>
         @if (Model.Reeksen.Count == 0)
         {
-            <div class="wedstrijd-leeg"><strong>Nog geen reeksen</strong><p>Voor deze wedstrijd zijn nog geen reeksen beschikbaar.</p></div>
+            <div class="pp-leeg"><span class="pp-leeg-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><div><strong>Nog geen reeksen</strong><p>Voor deze wedstrijd zijn nog geen reeksen beschikbaar.</p></div></div>
         }
         else
         {
-            <div class="reeksen-lijst">
+            <div class="pp-reeksen">
                 @foreach (var reeks in Model.Reeksen)
                 {
-                    <article class="reeks-kaart">
-                        <div class="reeks-kop">
-                            <div><h3>@reeks.Naam</h3><p>@reeks.Geslacht · Start @reeks.Startuur</p></div>
-                            <span class="reeks-aantal">@reeks.Deelnemers.Count @(reeks.Deelnemers.Count == 1 ? "deelnemer" : "deelnemers")</span>
+                    <article class="pp-reeks">
+                        <div class="pp-reeks-kop">
+                            <span class="pp-reeks-tijd" aria-label="Start om @reeks.Startuur">@reeks.Startuur</span>
+                            <div class="pp-reeks-info"><p class="pp-wedstrijd-label">WEDSTRIJDREEKS</p><h3>@reeks.Naam</h3><p>@reeks.Geslacht · Start @reeks.Startuur</p></div>
+                            <span class="pp-aantal">@reeks.Deelnemers.Count @(reeks.Deelnemers.Count == 1 ? "deelnemer" : "deelnemers")</span>
                         </div>
                         @if (reeks.Deelnemers.Count == 0)
                         {
-                            <p class="reeks-leeg">Nog geen definitief bevestigde deelnemers.</p>
+                            <p class="pp-reeks-leeg">Nog geen definitief bevestigde deelnemers.</p>
                         }
                         else
                         {
-                            <div class="resultaten-scroll">
-                                <table class="resultaten-tabel">
+                            <div class="pp-tabel-scroll">
+                                <table class="pp-resultaten">
                                     <thead><tr><th scope="col">Deelnemer</th><th scope="col">Tijd</th><th scope="col">Plaats</th></tr></thead>
                                     <tbody>
                                     @foreach (var deelnemer in reeks.Deelnemers)

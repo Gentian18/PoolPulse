@@ -94,8 +94,59 @@
     </div>
 
     <footer class="club-footer">
-        <div class="container">
-            &copy; @DateTime.Now.Year - Zwemclub - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        <div class="club-footer-accent" aria-hidden="true"></div>
+        <div class="container club-footer-inner">
+            <div class="club-footer-grid">
+                <div class="club-footer-about">
+                    <a class="club-footer-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                        <span class="club-footer-brand-mark" aria-hidden="true"><img src="~/images/golven.svg" width="24" height="24" alt="" /></span>
+                        <span>Pool<span>Pulse</span></span>
+                    </a>
+                    <p class="club-footer-tagline">Samen maken we golven.</p>
+                    <p class="club-footer-description">Van trainingen tot wedstrijden: jouw zwemclub brengt iedereen samen.</p>
+                </div>
+
+                <nav class="club-footer-nav" aria-label="Ontdek PoolPulse">
+                    <h2>Ontdek</h2>
+                    <ul>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li><a asp-area="" asp-controller="Wedstrijden" asp-action="Index">Wedstrijden</a></li>
+                        <li><a asp-area="" asp-controller="Fotos" asp-action="Index">Foto’s</a></li>
+                        <li><a asp-area="" asp-controller="Contact" asp-action="Index">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="club-footer-nav" aria-label="Account">
+                    <h2>Mijn account</h2>
+                    <ul>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li><a asp-area="" asp-controller="Dashboard" asp-action="Index">Mijn dashboard</a></li>
+                            <li><a asp-area="" asp-controller="MijnAccount" asp-action="Index">Mijn gegevens</a></li>
+                        }
+                        else
+                        {
+                            <li><a asp-area="" asp-controller="Gebruiker" asp-action="Login">Aanmelden</a></li>
+                            <li><a asp-area="" asp-controller="AccountAanmaken" asp-action="Index">Inschrijven</a></li>
+                        }
+                        <li><a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a></li>
+                    </ul>
+                </nav>
+
+                <div class="club-footer-contact">
+                    <span class="club-footer-contact-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L4 20l1-4.5a8.5 8.5 0 1 1 16-4Z"/><path d="M8.5 11.5h7M12 8v7"/></svg>
+                    </span>
+                    <h2>Een vraag voor ons?</h2>
+                    <p>We helpen je graag verder met alles over de zwemclub.</p>
+                    <a class="club-footer-contact-link" asp-area="" asp-controller="Contact" asp-action="Index">Neem contact op <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+
+            <div class="club-footer-bottom">
+                <p>&copy; @DateTime.Now.Year PoolPulse</p>
+                <p>Met plezier voor onze zwemclub <span aria-hidden="true">✦</span></p>
+            </div>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

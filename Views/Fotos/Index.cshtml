@@ -1,48 +1,50 @@
 @model List<Zwemclub.ViewModels.FotoViewModel>
-
 @{
     ViewData["Title"] = "Foto’s";
     var categorie = ViewData["Categorie"]?.ToString() ?? "Alles";
     var categorieen = new[] { "Alles", "Zwembad", "Sfeer", "Podium" };
 }
 
-<div class="fotos-page">
-    <section class="fotos-header" aria-labelledby="fotos-titel">
-        <p class="fotos-label">Onze zwemclub in beeld</p>
-        <h1 id="fotos-titel">Samen maken we <span>herinneringen.</span></h1>
-        <p>Van de spanning aan de start tot de sfeer naast het water: ontdek de mooie momenten van onze zwemclub.</p>
-        <a href="#fotogalerij" class="fotos-header-link">Bekijk de foto’s <span aria-hidden="true">↓</span></a>
+<div class="pp-page">
+    <section class="pp-hero pp-hero-fotos" aria-labelledby="fotos-titel">
+        <div class="pp-hero-inhoud">
+            <p class="pp-label"><span></span> ONZE ZWEMCLUB IN BEELD</p>
+            <h1 id="fotos-titel">Momenten om te <em>koesteren.</em></h1>
+            <p>Van de spanning aan de start tot de sfeer naast het water: ontdek de wereld van onze zwemclub.</p>
+            <a href="#fotogalerij" class="pp-knop pp-knop-aqua">Bekijk de foto’s <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="pp-hero-badge" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN BELEVEN</small></span></div>
     </section>
 
-    <section id="fotogalerij" class="fotos-galerij" aria-labelledby="galerij-titel">
-        <div class="galerij-heading">
-            <div>
-                <p class="galerij-label">Een kijkje in de club</p>
-                <h2 id="galerij-titel">Onze momenten</h2>
-                <p>Een verzameling van momenten in en rond het zwembad.</p>
-            </div>
-            <nav class="foto-filters" aria-label="Filter foto’s">
+    <section id="fotogalerij" class="pp-sectie" aria-labelledby="galerij-titel">
+        <div class="pp-sectiekop pp-galerij-kop">
+            <div><p class="pp-kicker"><span></span> EEN KIJKJE IN DE CLUB</p><h2 id="galerij-titel">Onze momenten<span>.</span></h2><p>Een verzameling van momenten in en rond het zwembad.</p></div>
+            <nav class="pp-foto-filters" aria-label="Filter foto’s">
                 @foreach (var filter in categorieen)
                 {
-                    <a asp-action="Index" asp-route-categorie="@filter" asp-fragment="fotogalerij"
-                       class="@(categorie == filter ? "active" : "")" aria-current="@(categorie == filter ? "true" : null)">@filter</a>
+                    <a asp-action="Index" asp-route-categorie="@filter" asp-fragment="fotogalerij" class="@(categorie == filter ? "active" : "")" aria-current="@(categorie == filter ? "true" : null)">@filter</a>
                 }
             </nav>
         </div>
-
-        <p class="voorbeeldmelding">Dit zijn voorbeeldbeelden. Echte clubfoto’s verschijnen hier later, met toestemming van de betrokkenen.</p>
-
-        <div class="foto-grid">
-            @foreach (var foto in Model)
-            {
-                <article class="foto-kaart">
-                    <a asp-action="Details" asp-route-id="@foto.Id" asp-route-categorie="@categorie" class="foto-link" aria-label="Bekijk voorbeeldfoto: @foto.Titel">
-                        <img src="~/images/fotos/@foto.Bestand" alt="@foto.Beschrijving" loading="lazy" />
-                        <span class="foto-overlay"><span>@foto.Categorie</span><strong>@foto.Titel</strong></span>
-                        <span class="foto-open" aria-hidden="true">↗</span>
-                    </a>
-                </article>
-            }
-        </div>
+        <p class="pp-voorbeeldmelding"><span aria-hidden="true">ⓘ</span> Dit zijn voorbeeldbeelden. Echte clubfoto’s verschijnen hier later, met toestemming van de betrokkenen.</p>
+        @if (Model.Count == 0)
+        {
+            <div class="pp-leeg"><div><strong>Nog geen foto’s</strong><p>Voor deze categorie zijn er momenteel geen foto’s.</p></div></div>
+        }
+        else
+        {
+            <div class="pp-foto-grid">
+                @foreach (var foto in Model)
+                {
+                    <article class="pp-foto-kaart">
+                        <a asp-action="Details" asp-route-id="@foto.Id" asp-route-categorie="@categorie" aria-label="Bekijk voorbeeldfoto: @foto.Titel">
+                            <img src="~/images/fotos/@foto.Bestand" alt="@foto.Beschrijving" loading="lazy" />
+                            <span class="pp-foto-overlay"><span>@foto.Categorie <span aria-hidden="true">·</span> VOORBEELDBEELD</span><strong>@foto.Titel</strong></span>
+                            <span class="pp-foto-open" aria-hidden="true">↗</span>
+                        </a>
+                    </article>
+                }
+            </div>
+        }
     </section>
 </div>
