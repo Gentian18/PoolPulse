@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Dashboard Voorzitter";
+}
+
+<partial name="_DashboardStijl" />
+
+<div class="dashboard-pagina">
+    <div class="dashboard-hero">
+        <p class="dashboard-label">Dashboard voorzitter</p>
+        <h1>Welkom terug</h1>
+        <p class="dashboard-omschrijving">Beheer de wedstrijden van de club.</p>
+    </div>
+
+    <div class="dashboard-paneel">
+        <div class="dashboard-kaarten">
+            <a class="dashboard-kaart" asp-controller="WedstrijdBeheer" asp-action="Index">
+                <span class="dashboard-kaart-titel">Wedstrijdbeheer</span>
+                <span class="dashboard-kaart-tekst">Bekijk en beheer alle wedstrijden.</span>
+                <span class="dashboard-kaart-actie">Openen</span>
+            </a>
+
+            <a class="dashboard-kaart" asp-controller="WedstrijdBeheer" asp-action="Toevoegen">
+                <span class="dashboard-kaart-titel">Wedstrijd toevoegen</span>
+                <span class="dashboard-kaart-tekst">Voeg een nieuwe wedstrijd toe aan het overzicht.</span>
+                <span class="dashboard-kaart-actie">Toevoegen</span>
+            </a>
+        </div>
+
+        <div class="dashboard-afmeldregel">
+            <partial name="_AfmeldenKnop" />
+        </div>
+    </div>
+</div>

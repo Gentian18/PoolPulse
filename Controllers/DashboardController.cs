@@ -1,13 +1,14 @@
 ﻿namespace Zwemclub.Controllers
 {
     [Authorize]
-    public class DashboardController(IUnitOfWork unitOfWork, UserManager<Gebruiker> userManager) : Controller
+    public class DashboardController : Controller
     {
+        // Bij meerdere rollen geldt de volgorde: Voorzitter, Trainer, Ouder, Zwemmer.
         public IActionResult Index()
         {
             if (User.IsInRole("Voorzitter"))
             {
-                return RedirectToAction("Index", "WedstrijdBeheer");
+                return RedirectToAction(nameof(Voorzitter));
             }
 
             if (User.IsInRole("Trainer"))
@@ -28,6 +29,9 @@
             return Forbid();
         }
 
+        [Authorize(Roles = "Voorzitter")]
+        public IActionResult Voorzitter() => View();
+
         [Authorize(Roles = "Trainer")]
         public IActionResult Trainer() => View();
 
@@ -35,15 +39,6 @@
         public IActionResult Ouder() => View();
 
         [Authorize(Roles = "Zwemmer")]
-        public async Task<IActionResult> Zwemmer()
-        {
-            string? zwemmerId = userManager.GetUserId(User);
-            if (zwemmerId == null)
-            {
-                return Unauthorized();
-            }
-
-            return View(await unitOfWork.InschrijvingWedstrijden.GetVoorZwemmerAsync(zwemmerId));
-        }
+        public IActionResult Zwemmer() => View();
     }
 }
