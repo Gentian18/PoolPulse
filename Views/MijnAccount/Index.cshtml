@@ -1,35 +1,89 @@
 @model Zwemclub.ViewModels.MijnAccountViewModel
 @{
     ViewData["Title"] = "Mijn gegevens";
+    var eersteInitiaal = string.IsNullOrWhiteSpace(Model.Voornaam) ? "" : Model.Voornaam.Trim()[..1];
+    var tweedeInitiaal = string.IsNullOrWhiteSpace(Model.Naam) ? "" : Model.Naam.Trim()[..1];
+    var initialen = (eersteInitiaal + tweedeInitiaal).ToUpperInvariant();
+    var naam = $"{Model.Voornaam} {Model.Naam}".Trim();
 }
 
-@section Styles {
-    <link rel="stylesheet" href="~/css/mijn-account.css" asp-append-version="true" />
-}
+<div class="profiel-pagina">
+    <a class="profiel-terug" asp-controller="Dashboard" asp-action="Index"><span aria-hidden="true">←</span> Terug naar mijn dashboard</a>
 
-<div class="mijn-account">
-    <header class="mijn-account-header">
-        <p>Mijn account</p>
-        <h1>Mijn gegevens</h1>
-        <p>Bekijk en wijzig je persoonlijke gegevens.</p>
+    <header class="profiel-hero">
+        <div class="profiel-hero-inhoud">
+            <p class="profiel-label"><span></span> MIJN ACCOUNT</p>
+            <h1>Helemaal <em>jij.</em></h1>
+            <p>Hier beheer je de gegevens van jouw PoolPulse-account.</p>
+        </div>
+        <div class="profiel-hero-golven" aria-hidden="true">
+            <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+                <path d="M-20 90 C60 30 110 150 200 90 S340 30 420 90" />
+                <path d="M-20 110 C60 50 110 170 200 110 S340 50 420 110" />
+                <path d="M-20 130 C60 70 110 190 200 130 S340 70 420 130" />
+            </svg>
+        </div>
     </header>
-    <section class="mijn-account-card">
-        @if (TempData["Melding"] is string melding)
-        {
-            <div class="alert alert-success" role="status">@melding</div>
-        }
-        <form asp-action="Index" method="post" class="mijn-account-form">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div><label asp-for="Voornaam" class="form-label"></label><input asp-for="Voornaam" class="form-control" /><span asp-validation-for="Voornaam" class="text-danger"></span></div>
-            <div><label asp-for="Naam" class="form-label"></label><input asp-for="Naam" class="form-control" /><span asp-validation-for="Naam" class="text-danger"></span></div>
-            <div><label asp-for="Geboortedatum" class="form-label"></label><input asp-for="Geboortedatum" type="date" class="form-control" /><span asp-validation-for="Geboortedatum" class="text-danger"></span></div>
-            <div><label asp-for="GeslachtId" class="form-label"></label><select asp-for="GeslachtId" asp-items="ViewBag.Geslachten" class="form-select"><option value="">Selecteer een geslacht</option></select><span asp-validation-for="GeslachtId" class="text-danger"></span></div>
-            <div><label asp-for="Emailadres" class="form-label"></label><input asp-for="Emailadres" class="form-control" /><span asp-validation-for="Emailadres" class="text-danger"></span></div>
-            <div><label asp-for="Telefoonnummer" class="form-label"></label><input asp-for="Telefoonnummer" class="form-control" /><span asp-validation-for="Telefoonnummer" class="text-danger"></span></div>
-            <div class="mt-3"><button type="submit" class="btn mijn-account-button">Wijzigingen opslaan</button></div>
-        </form>
-        <p class="mt-4 mb-0"><a asp-controller="Wachtwoord" asp-action="Vergeten">Wachtwoord opnieuw instellen</a></p>
-    </section>
+
+    <div class="profiel-indeling">
+        <aside class="profiel-zijbalk">
+            <div class="profiel-identiteit">
+                <div class="profiel-avatar" aria-hidden="true">@(string.IsNullOrWhiteSpace(initialen) ? "P" : initialen)</div>
+                <span class="profiel-identiteit-label">JOUW PROFIEL</span>
+                <h2>@(string.IsNullOrWhiteSpace(naam) ? "Mijn account" : naam)</h2>
+                <p>Jouw plek bij PoolPulse.</p>
+            </div>
+            <div class="profiel-zijbalk-info">
+                <span class="profiel-zijbalk-icoon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <div><strong>Je account, jouw gegevens</strong><p>Houd je persoonlijke gegevens up-to-date.</p></div>
+            </div>
+            <a class="profiel-wachtwoord" asp-controller="Wachtwoord" asp-action="Vergeten">Wachtwoord opnieuw instellen <span aria-hidden="true">↗</span></a>
+        </aside>
+
+        <section class="profiel-kaart" aria-labelledby="profiel-gegevens-titel">
+            <div class="profiel-kaart-kop">
+                <div>
+                    <p class="profiel-kop-label">JOUW GEGEVENS</p>
+                    <h2 id="profiel-gegevens-titel">Mijn gegevens</h2>
+                    <p>Bekijk en wijzig je persoonlijke gegevens.</p>
+                </div>
+                <span class="profiel-kop-icoon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+                </span>
+            </div>
+
+            @if (TempData["Melding"] is string melding)
+            {
+                <div class="alert alert-success" role="status">@melding</div>
+            }
+
+            <form asp-action="Index" method="post" class="profiel-formulier">
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                <fieldset class="profiel-veldgroep">
+                    <legend>Persoonlijke gegevens</legend>
+                    <div class="profiel-velden">
+                        <div class="profiel-veld"><label asp-for="Voornaam"></label><input asp-for="Voornaam" autocomplete="given-name" /><span asp-validation-for="Voornaam" class="profiel-fout"></span></div>
+                        <div class="profiel-veld"><label asp-for="Naam"></label><input asp-for="Naam" autocomplete="family-name" /><span asp-validation-for="Naam" class="profiel-fout"></span></div>
+                        <div class="profiel-veld"><label asp-for="Geboortedatum"></label><input asp-for="Geboortedatum" type="date" autocomplete="bday" /><span asp-validation-for="Geboortedatum" class="profiel-fout"></span></div>
+                        <div class="profiel-veld"><label asp-for="GeslachtId"></label><select asp-for="GeslachtId" asp-items="ViewBag.Geslachten"><option value="">Selecteer een geslacht</option></select><span asp-validation-for="GeslachtId" class="profiel-fout"></span></div>
+                    </div>
+                </fieldset>
+                <fieldset class="profiel-veldgroep">
+                    <legend>Contactgegevens</legend>
+                    <div class="profiel-velden">
+                        <div class="profiel-veld"><label asp-for="Emailadres"></label><input asp-for="Emailadres" autocomplete="email" /><span asp-validation-for="Emailadres" class="profiel-fout"></span></div>
+                        <div class="profiel-veld"><label asp-for="Telefoonnummer"></label><input asp-for="Telefoonnummer" autocomplete="tel" /><span asp-validation-for="Telefoonnummer" class="profiel-fout"></span></div>
+                    </div>
+                </fieldset>
+                <div class="profiel-acties">
+                    <p>Vergeet je wijzigingen niet op te slaan.</p>
+                    <button type="submit">Wijzigingen opslaan <span aria-hidden="true">→</span></button>
+                </div>
+            </form>
+        </section>
+    </div>
 </div>
 
 @section Scripts {
