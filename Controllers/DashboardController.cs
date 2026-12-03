@@ -1,7 +1,7 @@
 ﻿namespace Zwemclub.Controllers
 {
     [Authorize]
-    public class DashboardController : Controller
+    public class DashboardController(IUnitOfWork unitOfWork, UserManager<Gebruiker> userManager) : Controller
     {
         public IActionResult Index()
         {
@@ -35,6 +35,15 @@
         public IActionResult Ouder() => View();
 
         [Authorize(Roles = "Zwemmer")]
-        public IActionResult Zwemmer() => View();
+        public async Task<IActionResult> Zwemmer()
+        {
+            string? zwemmerId = userManager.GetUserId(User);
+            if (zwemmerId == null)
+            {
+                return Unauthorized();
+            }
+
+            return View(await unitOfWork.InschrijvingWedstrijden.GetVoorZwemmerAsync(zwemmerId));
+        }
     }
 }

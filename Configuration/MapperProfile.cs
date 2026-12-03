@@ -67,6 +67,18 @@ public static class MapperProfile
         BehaaldePlaats = inschrijving.BehaaldePlaats
     };
 
+    public static readonly Expression<Func<InschrijvingWedstrijd, ZwemmerInschrijvingViewModel>> ZwemmerInschrijving = inschrijving => new ZwemmerInschrijvingViewModel
+    {
+        WedstrijdId = inschrijving.WedstrijdReeks.WedstrijdId,
+        WedstrijdNaam = inschrijving.WedstrijdReeks.Wedstrijd.Naam,
+        Datum = inschrijving.WedstrijdReeks.Wedstrijd.Datum,
+        Locatie = inschrijving.WedstrijdReeks.Wedstrijd.Plaats.Gemeente,
+        ReeksNaam = inschrijving.WedstrijdReeks.ReeksType.Naam,
+        Startuur = inschrijving.WedstrijdReeks.Startuur,
+        Status = inschrijving.DatumAnnulatie != null ? "Geannuleerd" :
+            inschrijving.DatumDefinitief != null ? "Bevestigd" : "Ingeschreven"
+    };
+
     public static Plaats NaarPlaats(WedstrijdToevoegenViewModel bron) => new()
     {
         Naam = bron.PlaatsNaam, Straat = bron.Straat, HuisNummer = bron.HuisNummer,

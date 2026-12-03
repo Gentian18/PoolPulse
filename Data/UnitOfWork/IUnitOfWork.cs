@@ -16,7 +16,7 @@ namespace Zwemclub.Data.UnitOfWork
 
         IGenericRepository<ReeksType> ReeksTypes { get; }
 
-        IGenericRepository<InschrijvingWedstrijd> InschrijvingWedstrijden { get; }
+        IInschrijvingWedstrijdRepository InschrijvingWedstrijden { get; }
 
         IGenericRepository<WedstrijdReeks> WedstrijdReeksen { get; }
 

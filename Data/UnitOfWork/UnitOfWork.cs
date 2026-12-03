@@ -17,7 +17,7 @@ namespace Zwemclub.Data.UnitOfWork
         private IGenericRepository<Parameter>? parameters;
         private IGenericRepository<TrainerGroep>? trainerGroepen;
         private IGenericRepository<ReeksType>? reeksTypes;
-        private IGenericRepository<InschrijvingWedstrijd>? inschrijvingWedstrijden;
+        private IInschrijvingWedstrijdRepository? inschrijvingWedstrijden;
         private IGenericRepository<WedstrijdReeks>? wedstrijdReeksen;
         private IGenericRepository<Carpool>? carpools;
         private IGenericRepository<Mail>? mails;
@@ -42,8 +42,8 @@ namespace Zwemclub.Data.UnitOfWork
         public IGenericRepository<ReeksType> ReeksTypes =>
             reeksTypes ??= new GenericRepository<ReeksType>(_context);
 
-        public IGenericRepository<InschrijvingWedstrijd> InschrijvingWedstrijden =>
-            inschrijvingWedstrijden ??= new GenericRepository<InschrijvingWedstrijd>(_context);
+        public IInschrijvingWedstrijdRepository InschrijvingWedstrijden =>
+            inschrijvingWedstrijden ??= new InschrijvingWedstrijdRepository(_context);
 
         public IGenericRepository<WedstrijdReeks> WedstrijdReeksen =>
             wedstrijdReeksen ??= new GenericRepository<WedstrijdReeks>(_context);
