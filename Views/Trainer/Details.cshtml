@@ -1,0 +1,281 @@
+﻿@using Zwemclub.ViewModels
+@model ZwemmerDetailsViewModel
+
+@{
+    ViewData["Title"] = "Zwemmerdetails";
+
+    DateOnly vandaag =
+        DateOnly.FromDateTime(DateTime.Today);
+}
+
+<div class="trainer-pagina">
+
+    <div class="trainer-hero">
+        <div>
+            <p class="trainer-label">
+                Trainer - Zwemmerdetails
+            </p>
+
+            <h1>@Model.Voornaam @Model.Naam</h1>
+
+            <p class="trainer-omschrijving">
+                Bekijk de gegevens en beheer
+                het groepslidmaatschap.
+            </p>
+        </div>
+
+        <a asp-controller="Trainer"
+           asp-action="Index"
+           class="trainer-knop trainer-knop-terug">
+            Terug naar overzicht
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="trainer-melding trainer-melding-succes"
+             role="status">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="trainer-melding trainer-melding-fout"
+             role="alert">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <!-- Persoonlijke gegevens -->
+
+    <div class="trainer-kaart">
+
+        <h2>Persoonlijke gegevens</h2>
+
+        <div class="trainer-gegevens">
+
+            <div class="trainer-gegeven">
+                <span>Voornaam</span>
+                <strong>@Model.Voornaam</strong>
+            </div>
+
+            <div class="trainer-gegeven">
+                <span>Naam</span>
+                <strong>@Model.Naam</strong>
+            </div>
+
+            <div class="trainer-gegeven">
+                <span>Geboortedatum</span>
+
+                <strong>
+                    @(Model.Geboortedatum?
+                        .ToString("dd/MM/yyyy")
+                        ?? "Niet opgegeven")
+                </strong>
+            </div>
+
+            <div class="trainer-gegeven">
+                <span>Federatienummer</span>
+
+                <strong>
+                    @(Model.FederatieNummer
+                        ?? "Niet opgegeven")
+                </strong>
+            </div>
+
+            <div class="trainer-gegeven">
+                <span>Status</span>
+
+                @if (Model.IsActief)
+                {
+                    <strong class="trainer-status trainer-status-actief">
+                        Actieve zwemmer
+                    </strong>
+                }
+                else
+                {
+                    <strong class="trainer-status trainer-status-inactief">
+                        Inactieve zwemmer
+                    </strong>
+                }
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Groepslidmaatschap -->
+
+    <div class="trainer-kaart">
+
+        <h2>Mijn trainingsgroep</h2>
+
+        @if (Model.ZitInMijnGroep)
+        {
+            <p>
+                Deze zwemmer behoort momenteel
+                tot jouw groep.
+            </p>
+
+            <form asp-controller="Trainer"
+                  asp-action="VerwijderenUitGroep"
+                  asp-route-id="@Model.Id"
+                  method="post"
+                  onsubmit="return confirm('Ben je zeker dat je deze zwemmer uit jouw groep wilt verwijderen?');">
+
+                <button type="submit"
+                        class="trainer-knop trainer-knop-rood">
+                    Verwijderen uit mijn groep
+                </button>
+
+            </form>
+        }
+        else if (Model.IsActief)
+        {
+            <p>
+                Deze zwemmer behoort momenteel
+                niet tot jouw groep.
+            </p>
+
+            <form asp-controller="Trainer"
+                  asp-action="ToevoegenAanGroep"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                <button type="submit"
+                        class="trainer-knop trainer-knop-primair">
+                    Toevoegen aan mijn groep
+                </button>
+
+            </form>
+        }
+        else
+        {
+            <p>
+                Deze zwemmer is inactief en kan
+                niet aan jouw groep worden toegevoegd.
+            </p>
+        }
+
+    </div>
+
+    <!-- Trainerhistoriek -->
+
+    <div class="trainer-kaart">
+
+        <h2>Trainerhistoriek</h2>
+
+        <p>
+            Overzicht van huidige en eerdere trainers
+            van deze zwemmer.
+        </p>
+
+        @if (!Model.Historiek.Any())
+        {
+            <div class="trainer-leeg">
+                <p>
+                    Deze zwemmer is nog niet
+                    gekoppeld geweest aan een trainer.
+                </p>
+            </div>
+        }
+        else
+        {
+            <div class="trainer-tabel-scroll">
+
+                <table class="trainer-tabel">
+
+                    <thead>
+                        <tr>
+                            <th>Trainer</th>
+                            <th>Datum vanaf</th>
+                            <th>Datum tot</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (TrainerHistoriekViewModel historiek
+                            in Model.Historiek)
+                        {
+                            <tr>
+                                <td>
+                                    @historiek.Voornaam
+                                    @historiek.Naam
+                                </td>
+
+                                <td>
+                                    @historiek.DatumVanaf.ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td>
+                                    @(historiek.DatumTot == DateOnly.MaxValue
+                                        ? "Geen einddatum"
+                                        : historiek.DatumTot.ToString("dd/MM/yyyy"))
+                                </td>
+
+                                <td>
+                                    @if (historiek.IsHuidigeKoppeling)
+                                    {
+                                        <span class="trainer-status trainer-status-actief">
+                                            Actief
+                                        </span>
+                                    }
+                                    else if (historiek.DatumVanaf > vandaag)
+                                    {
+                                        <span class="trainer-status trainer-status-neutraal">
+                                            Gepland
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="trainer-status trainer-status-neutraal">
+                                            Afgelopen
+                                        </span>
+                                    }
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+
+    </div>
+
+    <!-- Zwemmer inactief zetten -->
+    @if (Model.IsActief && Model.ZitInMijnGroep)
+    {
+        <div class="trainer-kaart trainer-kaart-waarschuwing">
+
+            <h2>Zwemmer inactief zetten</h2>
+
+            <p>
+                Deze actie geldt voor de volledige zwemclub
+                en niet enkel voor jouw trainingsgroep.
+                De bestaande historiek blijft behouden.
+            </p>
+
+            <form asp-controller="Trainer"
+                  asp-action="InactiefZetten"
+                  asp-route-id="@Model.Id"
+                  method="post"
+                  onsubmit="return confirm('Ben je zeker dat je deze zwemmer inactief wilt zetten voor de volledige zwemclub?');">
+
+                <button type="submit"
+                        class="trainer-knop trainer-knop-gevaar">
+                    Zwemmer inactief zetten
+                </button>
+
+            </form>
+
+        </div>
+    }
+
+</div>

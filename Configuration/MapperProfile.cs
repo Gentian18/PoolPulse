@@ -145,4 +145,36 @@ public static class MapperProfile
                     }).ToList()
             }).ToList()
     };
+
+    public static ZwemmerOverzichtViewModel NaarZwemmerOverzicht(Gebruiker bron, bool zitInMijnGroep) => new()
+    {
+        Id = bron.Id,
+        Voornaam = bron.Voornaam,
+        Naam = bron.Naam,
+        Geboortedatum = bron.Geboortedatum,
+        IsActief = bron.IsActief,
+        ZitInMijnGroep = zitInMijnGroep
+    };
+
+    public static ZwemmerDetailsViewModel NaarZwemmerDetails(Gebruiker bron, bool zitInMijnGroep) => new()
+    {
+        Id = bron.Id,
+        Voornaam = bron.Voornaam,
+        Naam = bron.Naam,
+        Geboortedatum = bron.Geboortedatum,
+        FederatieNummer = bron.FederatieNummer,
+        ProfielFoto = bron.ProfielFoto,
+        IsActief = bron.IsActief,
+        ZitInMijnGroep = zitInMijnGroep
+    };
+
+    public static TrainerHistoriekViewModel NaarTrainerHistoriek(TrainerGroep koppeling, Gebruiker? trainer, bool isHuidigeKoppeling) => new()
+    {
+        TrainerId = koppeling.TrainerId,
+        Voornaam = trainer?.Voornaam,
+        Naam = trainer?.Naam,
+        DatumVanaf = koppeling.DatumVanaf,
+        DatumTot = koppeling.DatumTot,
+        IsHuidigeKoppeling = isHuidigeKoppeling
+    };
 }
