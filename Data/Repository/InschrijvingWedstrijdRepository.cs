@@ -18,5 +18,41 @@ namespace Zwemclub.Data.Repository
                 .ThenBy(inschrijving => inschrijving.Id)
                 .Select(MapperProfile.ZwemmerInschrijving).ToListAsync();
         }
+
+        public Task<InschrijvingWedstrijd?> GetVoorAnnulerenAsync(int id, string zwemmerId)
+        {
+            return _context.InschrijvingWedstrijden.AsNoTracking()
+                .Include(inschrijving => inschrijving.WedstrijdReeks).ThenInclude(reeks => reeks.Wedstrijd)
+                .Include(inschrijving => inschrijving.WedstrijdReeks).ThenInclude(reeks => reeks.ReeksType)
+                .SingleOrDefaultAsync(inschrijving => inschrijving.Id == id && inschrijving.ZwemmerId == zwemmerId
+                    && !inschrijving.IsVerwijderd && !inschrijving.WedstrijdReeks.IsVerwijderd
+                    && !inschrijving.WedstrijdReeks.Wedstrijd.IsVerwijderd);
+        }
+
+        public async Task<bool> AnnuleerAsync(int id, string zwemmerId, string reden, DateTime datum)
+        {
+            var aantal = await _context.InschrijvingWedstrijden
+                .Where(inschrijving => inschrijving.Id == id && inschrijving.ZwemmerId == zwemmerId
+                    && !inschrijving.IsVerwijderd && inschrijving.DatumAnnulatie == null
+                    && inschrijving.DatumDefinitief == null && !inschrijving.WedstrijdReeks.IsVerwijderd
+                    && !inschrijving.WedstrijdReeks.Wedstrijd.IsVerwijderd)
+                .ExecuteUpdateAsync(wijziging => wijziging
+                    .SetProperty(inschrijving => inschrijving.DatumAnnulatie, datum)
+                    .SetProperty(inschrijving => inschrijving.RedenAnnulatie, reden));
+            return aantal == 1;
+        }
+
+        public async Task<List<string?>> GetAnnuleringOntvangersAsync(string zwemmerId, DateOnly datum)
+        {
+            var zwemmers = _context.Users.Where(gebruiker => gebruiker.Id == zwemmerId);
+            var ouders = _context.VoogdZwemmers.Where(koppeling => koppeling.ZwemmerId == zwemmerId)
+                .Select(koppeling => koppeling.Voogd);
+            var trainers = _context.TrainerGroepen.Where(groep => groep.ZwemmerId == zwemmerId
+                && groep.DatumVanaf <= datum && groep.DatumTot > datum).Select(groep => groep.Trainer);
+
+            return await zwemmers.Concat(ouders).Concat(trainers)
+                .Where(gebruiker => gebruiker.IsActief && gebruiker.IsVerwijderd != true)
+                .Select(gebruiker => gebruiker.Email).ToListAsync();
+        }
     }
 }

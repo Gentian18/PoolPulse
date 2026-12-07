@@ -1,0 +1,31 @@
+@model Zwemclub.ViewModels.AnnuleerInschrijvingViewModel
+@{
+    ViewData["Title"] = "Inschrijving annuleren";
+}
+
+<div class="annulering-pagina">
+    <a class="annulering-terug" asp-controller="Dashboard" asp-action="Zwemmer">← Terug naar mijn wedstrijden</a>
+    <header class="annulering-hero">
+        <p>Mijn wedstrijden</p>
+        <h1>Inschrijving annuleren</h1>
+        <p>Controleer je inschrijving en geef een reden op.</p>
+    </header>
+    <section class="annulering-kaart" aria-labelledby="annulering-titel">
+        <h2 id="annulering-titel">@Model.WedstrijdNaam</h2>
+        <p>@Model.Datum.ToString("dd/MM/yyyy") · @Model.ReeksNaam · @Model.Startuur</p>
+        <p>De annulering en je reden worden per e-mail gedeeld met jou, je gekoppelde ouders en je trainer.</p>
+        <form asp-action="Annuleren" asp-route-id="@Model.Id" method="post">
+            <label asp-for="Reden"></label>
+            <textarea asp-for="Reden" rows="4" maxlength="256"></textarea>
+            <span asp-validation-for="Reden" class="annulering-fout"></span>
+            <div class="annulering-acties">
+                <a asp-controller="Dashboard" asp-action="Zwemmer">Terug</a>
+                <button type="submit">Bevestig annulering</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

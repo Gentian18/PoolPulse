@@ -90,6 +90,7 @@ public static class MapperProfile
 
     public static readonly Expression<Func<InschrijvingWedstrijd, ZwemmerInschrijvingViewModel>> ZwemmerInschrijving = inschrijving => new ZwemmerInschrijvingViewModel
     {
+        InschrijvingId = inschrijving.Id,
         WedstrijdId = inschrijving.WedstrijdReeks.WedstrijdId,
         WedstrijdNaam = inschrijving.WedstrijdReeks.Wedstrijd.Naam,
         Datum = inschrijving.WedstrijdReeks.Wedstrijd.Datum,
@@ -98,6 +99,15 @@ public static class MapperProfile
         Startuur = inschrijving.WedstrijdReeks.Startuur,
         Status = inschrijving.DatumAnnulatie != null ? "Geannuleerd" :
             inschrijving.DatumDefinitief != null ? "Bevestigd" : "Ingeschreven"
+    };
+
+    public static AnnuleerInschrijvingViewModel NaarAnnuleerInschrijving(InschrijvingWedstrijd inschrijving) => new()
+    {
+        Id = inschrijving.Id,
+        WedstrijdNaam = inschrijving.WedstrijdReeks.Wedstrijd.Naam,
+        ReeksNaam = inschrijving.WedstrijdReeks.ReeksType.Naam,
+        Datum = inschrijving.WedstrijdReeks.Wedstrijd.Datum,
+        Startuur = inschrijving.WedstrijdReeks.Startuur
     };
 
     public static Plaats NaarPlaats(WedstrijdToevoegenViewModel bron) => new()
@@ -136,7 +146,7 @@ public static class MapperProfile
             {
                 Naam = reeks.ReeksType.Naam, Geslacht = reeks.Geslacht.Naam, Startuur = reeks.Startuur,
                 Deelnemers = reeks.Inschrijvingen
-                    .Where(inschrijving => inschrijving.DatumDefinitief != null && inschrijving.DatumAnnulatie == null && !inschrijving.IsVerwijderd && inschrijving.Zwemmer.IsVerwijderd != true)
+                    .Where(inschrijving => inschrijving.DatumDefinitief != null && inschrijving.DatumAnnulatie == null && !inschrijving.IsVerwijderd && inschrijving.Zwemmer.IsVerwijderd != true && inschrijving.Zwemmer.IsActief)
                     .OrderBy(inschrijving => inschrijving.Zwemmer.Naam).ThenBy(inschrijving => inschrijving.Zwemmer.Voornaam)
                     .Select(inschrijving => new DeelnemerViewModel
                     {

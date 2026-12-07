@@ -2,6 +2,7 @@ namespace Zwemclub.ViewModels
 {
     public class ZwemmerInschrijvingViewModel
     {
+        public int InschrijvingId { get; set; }
         public int WedstrijdId { get; set; }
         public string WedstrijdNaam { get; set; } = string.Empty;
         public DateOnly Datum { get; set; }
