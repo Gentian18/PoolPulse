@@ -2738,6 +2738,10 @@ body {
 .gebruiker-dashboard-wedstrijd-kop p, .gebruiker-dashboard-leeg p { margin: 0; color: #657f91; font-size: 13px; }
 .gebruiker-dashboard-reeksen { margin: 0 0 15px; padding: 0; list-style: none; }
 .gebruiker-dashboard-reeksen li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-top: 1px solid #e8f0f4; font-size: 13px; font-weight: 600; }
+.inschrijving-acties { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.inschrijving-annuleerknop { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 7px 12px; border: 1px solid #d5e0e6; border-radius: 9px; background: #f3f6f8; color: #40586a; font-size: 12px; font-weight: 700; text-decoration: none; transition: background-color .15s, border-color .15s; }
+.inschrijving-annuleerknop:hover { border-color: #b7c8d2; background: #e6edf1; color: #243f52; }
+@media (prefers-reduced-motion: reduce) { .inschrijving-annuleerknop { transition: none; } }
 .gebruiker-dashboard-status { padding: 4px 9px; border-radius: 20px; font-size: 11px; font-weight: 800; }
 .gebruiker-status-ingeschreven { background: #eaf3ff; color: #1754a4; }
 .gebruiker-status-bevestigd { background: #ddf5ed; color: #176d50; }
@@ -2828,3 +2832,22 @@ body:not(.auth-body) { background: #f2f7fa; }
     .landing-kaart, .pp-wedstrijd-rij, .pp-foto-kaart, .gebruiker-dashboard-wedstrijd { transition: none; }
     .landing-kaart:hover, .pp-wedstrijd-rij:hover, .pp-foto-kaart:hover, .gebruiker-dashboard-wedstrijd:hover { transform: none; }
 }
+
+/* Inschrijving annuleren */
+.annulering-pagina { max-width: 760px; margin: 35px auto 60px; color: #0b1f3b; }
+.annulering-terug { display: inline-block; margin-bottom: 18px; color: #1769e8; font-weight: 700; text-decoration: none; }
+.annulering-hero { padding: 36px; border-radius: 18px; background: linear-gradient(120deg, #0b1f3b, #10345c 65%, #14537a); color: #fff; }
+.annulering-hero h1 { margin: 0 0 12px; font-size: 32px; font-weight: 700; }
+.annulering-hero p { margin: 0 0 8px; color: #d4e4ee; }
+.annulering-kaart { margin-top: 20px; padding: 26px; border: 1px solid #dceaf2; border-radius: 16px; background: #fff; }
+.annulering-kaart h2 { font-size: 20px; font-weight: 700; }
+.annulering-kaart p { color: #60758a; }
+.annulering-kaart label { display: block; margin: 20px 0 8px; font-weight: 700; }
+.annulering-kaart textarea { width: 100%; padding: 12px; border: 1px solid #c7dae5; border-radius: 9px; }
+.annulering-kaart textarea:focus { outline: 2px solid #1769e8; outline-offset: 2px; }
+.annulering-fout { color: #b42318; font-size: 13px; }
+.annulering-acties { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px; margin-top: 20px; }
+.annulering-acties a { color: #1769e8; font-weight: 700; }
+.annulering-acties button { min-height: 44px; padding: 10px 18px; border: 0; border-radius: 9px; background: #1769e8; color: #fff; font-weight: 700; }
+.annulering-acties button:hover { background: #1059ca; }
+@media (max-width: 600px) { .annulering-pagina { margin: 20px auto 40px; } .annulering-hero, .annulering-kaart { padding: 22px; } .annulering-acties { align-items: stretch; flex-direction: column-reverse; } }

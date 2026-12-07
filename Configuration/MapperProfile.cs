@@ -90,6 +90,7 @@ public static class MapperProfile
 
     public static readonly Expression<Func<InschrijvingWedstrijd, ZwemmerInschrijvingViewModel>> ZwemmerInschrijving = inschrijving => new ZwemmerInschrijvingViewModel
     {
+        InschrijvingId = inschrijving.Id,
         WedstrijdId = inschrijving.WedstrijdReeks.WedstrijdId,
         WedstrijdNaam = inschrijving.WedstrijdReeks.Wedstrijd.Naam,
         Datum = inschrijving.WedstrijdReeks.Wedstrijd.Datum,
@@ -98,6 +99,15 @@ public static class MapperProfile
         Startuur = inschrijving.WedstrijdReeks.Startuur,
         Status = inschrijving.DatumAnnulatie != null ? "Geannuleerd" :
             inschrijving.DatumDefinitief != null ? "Bevestigd" : "Ingeschreven"
+    };
+
+    public static AnnuleerInschrijvingViewModel NaarAnnuleerInschrijving(InschrijvingWedstrijd inschrijving) => new()
+    {
+        Id = inschrijving.Id,
+        WedstrijdNaam = inschrijving.WedstrijdReeks.Wedstrijd.Naam,
+        ReeksNaam = inschrijving.WedstrijdReeks.ReeksType.Naam,
+        Datum = inschrijving.WedstrijdReeks.Wedstrijd.Datum,
+        Startuur = inschrijving.WedstrijdReeks.Startuur
     };
 
     public static Plaats NaarPlaats(WedstrijdToevoegenViewModel bron) => new()
