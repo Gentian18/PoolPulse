@@ -3,7 +3,7 @@
     ViewData["Title"] = "Dashboard zwemmer";
 }
 
-<section class="gebruiker-dashboard" aria-labelledby="zwemmer-dashboard-titel">
+<section class="gebruiker-dashboard zwemmer-dashboard" aria-labelledby="zwemmer-dashboard-titel">
     <header class="gebruiker-dashboard-hero">
         <div class="gebruiker-dashboard-hero-inhoud">
             <p class="gebruiker-dashboard-label"><span></span> DASHBOARD ZWEMMER</p>
@@ -71,8 +71,18 @@
         </div>
         <aside class="gebruiker-dashboard-snel" aria-label="Snelle links">
             <p class="gebruiker-dashboard-kicker">SNEL NAAR</p>
-            <a asp-controller="Wedstrijden" asp-action="Index"><span><strong>Alle wedstrijden</strong><small>Bekijk het wedstrijdoverzicht</small></span><span aria-hidden="true">↗</span></a>
-            <a asp-controller="MijnAccount" asp-action="Index"><span><strong>Mijn gegevens</strong><small>Bekijk en wijzig je profiel</small></span><span aria-hidden="true">↗</span></a>
+            <a asp-controller="Wedstrijden" asp-action="Index">
+                <span class="gebruiker-dashboard-snel-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h8"/></svg></span>
+                <span class="gebruiker-dashboard-snel-tekst"><strong>Alle wedstrijden</strong><small>Bekijk het wedstrijdoverzicht</small></span><span class="gebruiker-dashboard-snel-pijl" aria-hidden="true">↗</span>
+            </a>
+            <a asp-controller="Carpools" asp-action="Index">
+                <span class="gebruiker-dashboard-snel-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 1.5-4h11L19 11M5 11h14a2 2 0 0 1 2 2v4H3v-4a2 2 0 0 1 2-2ZM5 17v2M19 17v2M7 14h.01M17 14h.01"/></svg></span>
+                <span class="gebruiker-dashboard-snel-tekst"><strong>Carpoolen</strong><small>Bekijk ritten of maak een carpool aan</small></span><span class="gebruiker-dashboard-snel-pijl" aria-hidden="true">↗</span>
+            </a>
+            <a asp-controller="MijnAccount" asp-action="Index">
+                <span class="gebruiker-dashboard-snel-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg></span>
+                <span class="gebruiker-dashboard-snel-tekst"><strong>Mijn gegevens</strong><small>Bekijk en wijzig je profiel</small></span><span class="gebruiker-dashboard-snel-pijl" aria-hidden="true">↗</span>
+            </a>
         </aside>
     </div>
 

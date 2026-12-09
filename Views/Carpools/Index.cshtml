@@ -1,0 +1,62 @@
+@model Zwemclub.ViewModels.CarpoolLijstViewModel
+@{
+    ViewData["Title"] = "Carpools";
+}
+
+<div class="pp-page carpool-pagina">
+    <a asp-controller="Dashboard" asp-action="Index" class="pp-terug"><span aria-hidden="true">←</span> Terug naar dashboard</a>
+    <section class="pp-hero pp-hero-wedstrijden carpool-hero" aria-labelledby="carpool-titel">
+        <div class="pp-hero-inhoud">
+            <p class="pp-label"><span></span> SAMEN OP WEG</p>
+            <h1 id="carpool-titel">Samen naar de <em>wedstrijd.</em></h1>
+            <p>Bekijk de ritten van clubleden en maak het elkaar makkelijker om aan de start te verschijnen.</p>
+            @if (User.IsInRole("Ouder") || User.IsInRole("Zwemmer"))
+            {
+                <a class="pp-knop pp-knop-aqua" asp-action="Toevoegen" asp-route-wedstrijdId="@Model.WedstrijdId">Maak een carpool <span aria-hidden="true">→</span></a>
+            }
+        </div>
+        <div class="pp-hero-badge" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN OP WEG</small></span></div>
+    </section>
+
+    <section class="pp-sectie" aria-labelledby="ritten-titel">
+        <div class="pp-sectiekop">
+            <div><p class="pp-kicker">SAMEN ONDERWEG</p><h2 id="ritten-titel">Carpools<span>.</span></h2><p>Vind een rit voor jouw wedstrijd.</p></div>
+            <span class="pp-aantal">@Model.Carpools.Count @(Model.Carpools.Count == 1 ? "rit" : "ritten")</span>
+        </div>
+        @if (TempData["Melding"] is string melding)
+        {
+            <div class="alert alert-success" role="status">@melding</div>
+        }
+        <form asp-action="Index" method="get" class="carpool-filter">
+            <div class="carpool-veld">
+                <label for="wedstrijdId">Wedstrijd</label>
+                <select id="wedstrijdId" name="wedstrijdId">
+                    <option value="">Alle wedstrijden</option>
+                    @foreach (var wedstrijd in Model.Wedstrijden)
+                    {
+                        <option value="@wedstrijd.Id" selected="@(wedstrijd.Id == Model.WedstrijdId)">@wedstrijd.Naam · @wedstrijd.Datum.ToString("dd/MM/yyyy")</option>
+                    }
+                </select>
+            </div>
+            <button type="submit" class="pp-knop pp-knop-blauw">Bekijk ritten</button>
+        </form>
+        @if (Model.Carpools.Count == 0)
+        {
+            <div class="pp-leeg"><div><strong>Nog geen carpools</strong><p>Er zijn nog geen ritten voor deze selectie.</p></div></div>
+        }
+        else
+        {
+            <div class="carpool-ritten">
+                @foreach (var carpool in Model.Carpools)
+                {
+                    <article class="carpool-rit">
+                        <div class="carpool-rit-kop"><span class="carpool-avatar" aria-hidden="true">↗</span><div><h3>@carpool.Chauffeur</h3><span>Chauffeur</span></div><span class="carpool-plaatsen">@carpool.AantalBeschikbarePlaatsen @(carpool.AantalBeschikbarePlaatsen == 1 ? "plaats" : "plaatsen")</span></div>
+                        <h4>@carpool.WedstrijdNaam · @carpool.WedstrijdDatum.ToString("dd/MM/yyyy")</h4>
+                        <p><span aria-hidden="true">⌖</span> @carpool.VertrekPlaats</p>
+                        <p><span aria-hidden="true">◷</span> <time datetime="@carpool.VertrekUur.ToString("yyyy-MM-ddTHH:mm")">@carpool.VertrekUur.ToString("dd/MM/yyyy · HH:mm")</time></p>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+</div>

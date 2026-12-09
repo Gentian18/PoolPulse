@@ -20,7 +20,7 @@ namespace Zwemclub.Data.UnitOfWork
 
         IGenericRepository<WedstrijdReeks> WedstrijdReeksen { get; }
 
-        IGenericRepository<Carpool> Carpools { get; }
+        ICarpoolRepository Carpools { get; }
 
         IGenericRepository<Mail> Mails { get; }
 

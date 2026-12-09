@@ -1,0 +1,68 @@
+@model Zwemclub.ViewModels.CarpoolToevoegenViewModel
+@{
+    ViewData["Title"] = "Carpool aanmaken";
+}
+
+<div class="pp-page carpool-pagina">
+    <a asp-action="Index" asp-route-wedstrijdId="@Model.WedstrijdId" class="pp-terug"><span aria-hidden="true">←</span> Terug naar carpools</a>
+    <section class="pp-hero pp-hero-wedstrijden carpool-hero" aria-labelledby="carpool-titel">
+        <div class="pp-hero-inhoud">
+            <p class="pp-label"><span></span> SAMEN OP WEG</p>
+            <h1 id="carpool-titel">Samen naar de <em>wedstrijd.</em></h1>
+            <p>Een plaatsje over in de auto? Maak een carpool aan en help andere clubleden op weg.</p>
+        </div>
+        <div class="pp-hero-badge" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN OP WEG</small></span></div>
+    </section>
+
+    <div class="carpool-indeling">
+        <section class="carpool-paneel" aria-labelledby="formulier-titel">
+            <p class="pp-kicker">EEN RIT DELEN</p>
+            <h2 id="formulier-titel">Carpool aanmaken</h2>
+            <p class="carpool-intro">Vul de gegevens van je rit in. Zo weten anderen waar en wanneer je vertrekt.</p>
+            @if (Model.Wedstrijden.Count == 0)
+            {
+                <div class="pp-leeg"><div><strong>Nog geen wedstrijden</strong><p>Er zijn momenteel geen wedstrijden om een carpool voor aan te maken.</p></div></div>
+            }
+            else
+            {
+                <form asp-action="Toevoegen" method="post">
+                    <div class="carpool-veld">
+                        <label asp-for="WedstrijdId"></label>
+                        <select asp-for="WedstrijdId" required>
+                            <option value="">Kies een wedstrijd</option>
+                            @foreach (var wedstrijd in Model.Wedstrijden)
+                            {
+                                <option value="@wedstrijd.Id">@wedstrijd.Naam · @wedstrijd.Datum.ToString("dd/MM/yyyy") · @wedstrijd.Locatie</option>
+                            }
+                        </select>
+                        <span asp-validation-for="WedstrijdId" class="carpool-fout"></span>
+                    </div>
+                    <div class="carpool-veld">
+                        <label asp-for="VertrekPlaats"></label>
+                        <input asp-for="VertrekPlaats" placeholder="Bijv. parking van het zwembad" required />
+                        <span asp-validation-for="VertrekPlaats" class="carpool-fout"></span>
+                    </div>
+                    <div class="carpool-velden-rij">
+                        <div class="carpool-veld">
+                            <label asp-for="VertrekUur"></label>
+                            <input asp-for="VertrekUur" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" required />
+                            <span asp-validation-for="VertrekUur" class="carpool-fout"></span>
+                        </div>
+                        <div class="carpool-veld">
+                            <label asp-for="AantalBeschikbarePlaatsen"></label>
+                            <input asp-for="AantalBeschikbarePlaatsen" type="number" min="0" step="1" placeholder="Bijv. 3" required />
+                            <span asp-validation-for="AantalBeschikbarePlaatsen" class="carpool-fout"></span>
+                        </div>
+                    </div>
+                    <p class="carpool-formulier-hulp">Geef het aantal vrije plaatsen op, zonder jezelf mee te tellen.</p>
+                    <button class="pp-knop pp-knop-blauw carpool-submit" type="submit">Carpool aanmaken <span aria-hidden="true">→</span></button>
+                </form>
+            }
+        </section>
+        <aside class="carpool-uitleg">
+            <span class="carpool-icoon" aria-hidden="true">↗</span>
+            <h2>Samen onderweg</h2>
+            <p>Je kiest een wedstrijd en deelt je vertrekgegevens. Andere clubleden kunnen zien hoeveel plaatsen beschikbaar zijn.</p>
+        </aside>
+    </div>
+</div>

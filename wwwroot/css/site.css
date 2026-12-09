@@ -2751,17 +2751,30 @@ body {
 .gebruiker-dashboard-leeg { padding: 28px; }
 .gebruiker-dashboard-leeg-icoon { margin-bottom: 16px; background: #e2f8f5; color: #078e89; }
 .gebruiker-dashboard-leeg p { margin-bottom: 16px; }
-.gebruiker-dashboard-snel { padding: 22px; }
-.gebruiker-dashboard-snel .gebruiker-dashboard-kicker { margin-bottom: 12px; }
-.gebruiker-dashboard-snel a { display: flex; justify-content: space-between; gap: 10px; padding: 14px 0; border-top: 1px solid #e8f0f4; color: #1769dc; text-decoration: none; }
-.gebruiker-dashboard-snel a:hover strong { text-decoration: underline; }
+.gebruiker-dashboard-snel { padding: 20px 16px 16px; background: linear-gradient(155deg, #fff 60%, #f3fbfb); }
+.gebruiker-dashboard-snel .gebruiker-dashboard-kicker { margin: 0 6px 12px; }
+.gebruiker-dashboard-snel a { display: flex; align-items: center; gap: 10px; min-height: 70px; padding: 10px 8px; border: 1px solid transparent; border-radius: 12px; color: #1769dc; text-decoration: none; transition: background-color .18s, border-color .18s, transform .18s; }
+.gebruiker-dashboard-snel a:hover { transform: translateX(3px); border-color: #d7edf0; background: #edf8f8; }
+.gebruiker-dashboard-snel-icoon { display: grid; flex: 0 0 36px; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: #eaf3ff; color: #1769e8; transition: background-color .18s, color .18s; }
+.gebruiker-dashboard-snel-icoon svg { width: 19px; height: 19px; }
+.gebruiker-dashboard-snel a:nth-of-type(2) .gebruiker-dashboard-snel-icoon { background: #e2f8f5; color: #078e89; }
+.gebruiker-dashboard-snel a:hover .gebruiker-dashboard-snel-icoon { background: #d2f3ee; color: #087c79; }
+.gebruiker-dashboard-snel-tekst { flex: 1; min-width: 0; }
 .gebruiker-dashboard-snel strong { display: block; color: #0b1f3b; font-size: 13px; }
-.gebruiker-dashboard-snel small { display: block; margin-top: 4px; color: #657f91; font-size: 12px; line-height: 1.4; }
+.gebruiker-dashboard-snel small { display: block; margin-top: 4px; color: #587386; font-size: 12px; line-height: 1.4; }
+.gebruiker-dashboard-snel-pijl { display: grid; flex: 0 0 26px; place-items: center; width: 26px; height: 26px; border-radius: 9px; background: #eef5ff; color: #1769dc; font-size: 14px; transition: background-color .18s, transform .18s; }
+.gebruiker-dashboard-snel a:hover .gebruiker-dashboard-snel-pijl { transform: translate(2px, -2px); background: #dceeff; }
+.zwemmer-dashboard .gebruiker-dashboard-wedstrijd-link { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 8px 11px; border: 1px solid #d6e8f8; border-radius: 9px; background: #f0f7ff; transition: background-color .18s, border-color .18s; }
+.zwemmer-dashboard .gebruiker-dashboard-wedstrijd-link:hover { border-color: #b8d5f3; background: #e4f1ff; text-decoration: none; }
+.zwemmer-dashboard .gebruiker-dashboard-wedstrijd-link span { transition: transform .18s; }
+.zwemmer-dashboard .gebruiker-dashboard-wedstrijd-link:hover span { transform: translateX(3px); }
 .gebruiker-dashboard-afmelden { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 18px; padding: 18px 22px; border: 1px solid #dbeef1; border-radius: 16px; background: linear-gradient(110deg, #edf9f8, #f7fbfd); }
 .gebruiker-dashboard-afmelden strong { display: block; font-size: 13px; }
 .gebruiker-dashboard-afmelden p { margin: 3px 0 0; color: #627c8d; font-size: 12px; }
 .gebruiker-dashboard-afmelden button { min-height: 42px; padding: 9px 16px; border: 1px solid #c0d8e5; border-radius: 10px; background: #fff; color: #244e67; font-size: 12px; font-weight: 800; cursor: pointer; }
 .gebruiker-dashboard-afmelden button:hover { border-color: #1769e8; color: #1769e8; }
+.zwemmer-dashboard .gebruiker-dashboard-afmelden button { transition: background-color .18s, border-color .18s, box-shadow .18s; }
+.zwemmer-dashboard .gebruiker-dashboard-afmelden button:hover { border-color: #a9d8e6; background: #eaf8f8; box-shadow: 0 4px 12px rgba(20, 64, 91, .08); }
 .gebruiker-dashboard a:focus-visible, .gebruiker-dashboard button:focus-visible { outline: 3px solid #1769e8; outline-offset: 3px; }
 @media (max-width: 767px) {
     .gebruiker-dashboard { margin: 20px auto 38px; }
@@ -2782,6 +2795,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .gebruiker-dashboard-kaart, .gebruiker-dashboard-hero-knop { transition: none; }
     .gebruiker-dashboard-kaart:hover { transform: none; }
+    .gebruiker-dashboard-snel a, .gebruiker-dashboard-snel-icoon, .gebruiker-dashboard-snel-pijl, .zwemmer-dashboard .gebruiker-dashboard-wedstrijd-link, .zwemmer-dashboard .gebruiker-dashboard-wedstrijd-link span, .zwemmer-dashboard .gebruiker-dashboard-afmelden button { transition: none; }
+    .gebruiker-dashboard-snel a:hover, .gebruiker-dashboard-snel a:hover .gebruiker-dashboard-snel-pijl, .zwemmer-dashboard .gebruiker-dashboard-wedstrijd-link:hover span { transform: none; }
 }
 
 /* Hoofdnavigatie */
@@ -2851,3 +2866,49 @@ body:not(.auth-body) { background: #f2f7fa; }
 .annulering-acties button { min-height: 44px; padding: 10px 18px; border: 0; border-radius: 9px; background: #1769e8; color: #fff; font-weight: 700; }
 .annulering-acties button:hover { background: #1059ca; }
 @media (max-width: 600px) { .annulering-pagina { margin: 20px auto 40px; } .annulering-hero, .annulering-kaart { padding: 22px; } .annulering-acties { align-items: stretch; flex-direction: column-reverse; } }
+
+/* Carpools */
+.carpool-hero { min-height: 290px; }
+.carpool-indeling { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr); align-items: start; gap: 20px; margin-top: 24px; }
+.carpool-paneel { padding: 28px; border: 1px solid #dceaf2; border-radius: 18px; background: #fff; box-shadow: 0 10px 24px rgba(20, 64, 91, .06); }
+.carpool-paneel h2, .carpool-uitleg h2 { margin: 0 0 8px; color: #0b1f3b; font-size: 22px; font-weight: 800; letter-spacing: -.5px; }
+.carpool-intro { margin: 0 0 23px; color: #657f91; font-size: 13px; line-height: 1.6; }
+.carpool-veld { display: grid; gap: 7px; min-width: 0; margin-bottom: 19px; }
+.carpool-veld label { color: #173a53; font-size: 13px; font-weight: 700; }
+.carpool-veld input, .carpool-veld select { width: 100%; min-width: 0; min-height: 48px; padding: 11px 13px; border: 1px solid #cbdde7; border-radius: 9px; background: #fff; color: #173a53; font-size: 14px; }
+.carpool-veld input::placeholder { color: #8aa0af; }
+.carpool-veld input:focus, .carpool-veld select:focus { border-color: #1769e8; outline: 2px solid rgba(23, 105, 232, .2); outline-offset: 1px; }
+.carpool-fout { color: #b42318; font-size: 12px; }
+.carpool-fout:empty { display: none; }
+.carpool-velden-rij { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+.carpool-formulier-hulp { margin: -4px 0 22px; color: #718b9b; font-size: 12px; }
+.carpool-submit { width: 100%; cursor: pointer; }
+.carpool-uitleg { padding: 24px; border: 1px solid #ccece9; border-radius: 18px; background: linear-gradient(120deg, #e8f8f6, #f3fbfb); }
+.carpool-uitleg h2 { font-size: 18px; }
+.carpool-uitleg p { margin: 0; color: #527783; font-size: 13px; line-height: 1.7; }
+.carpool-icoon { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 16px; border-radius: 12px; background: #c9efeb; color: #087c79; font-size: 22px; font-weight: 700; }
+.carpool-filter { display: flex; align-items: end; gap: 12px; margin-bottom: 18px; }
+.carpool-filter .carpool-veld { flex: 1; margin: 0; }
+.carpool-filter button { min-height: 48px; }
+.carpool-ritten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.carpool-rit { padding: 20px; border: 1px solid #deebf1; border-radius: 13px; background: #fff; box-shadow: 0 10px 24px rgba(20, 64, 91, .06); }
+.carpool-rit-kop { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.carpool-avatar { display: grid; flex: 0 0 39px; place-items: center; height: 39px; border-radius: 12px; background: #e5f1ff; color: #1769e8; font-size: 11px; font-weight: 800; }
+.carpool-rit-kop h3 { margin: 0 0 2px; font-size: 13px; font-weight: 800; }
+.carpool-rit-kop div > span { color: #718a9a; font-size: 11px; }
+.carpool-plaatsen { margin-left: auto; padding: 5px 8px; border-radius: 20px; background: #dcf4ed; color: #176d50; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.carpool-rit h4 { margin: 0 0 9px; font-size: 13px; font-weight: 800; overflow-wrap: anywhere; }
+.carpool-rit p { margin: 6px 0 0; color: #5e788a; font-size: 12px; overflow-wrap: anywhere; }
+.carpool-rit p > span:first-child { display: inline-block; width: 20px; color: #168a90; font-size: 15px; }
+.carpool-wedstrijd-link { margin-top: 22px; }
+.carpool-pagina button:focus-visible { outline: 3px solid #1769e8; outline-offset: 3px; }
+@media (max-width: 767px) {
+    .carpool-indeling { grid-template-columns: 1fr; }
+    .carpool-hero { min-height: 260px; }
+    .carpool-paneel { padding: 22px; }
+}
+@media (max-width: 480px) {
+    .carpool-velden-rij { grid-template-columns: 1fr; gap: 0; }
+    .carpool-filter { align-items: stretch; flex-direction: column; }
+    .carpool-rit-kop { flex-wrap: wrap; }
+}
