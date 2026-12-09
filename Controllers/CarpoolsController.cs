@@ -32,7 +32,8 @@ namespace Zwemclub.Controllers
             {
                 WedstrijdId = wedstrijdId,
                 VertrekUur = new DateTime(nu.Year, nu.Month, nu.Day, nu.Hour, nu.Minute, 0).AddMinutes(1),
-                Wedstrijden = await unitOfWork.Wedstrijden.GetPubliekOverzichtAsync()
+                Wedstrijden = (await unitOfWork.Wedstrijden.GetPubliekOverzichtAsync())
+                    .Where(wedstrijd => wedstrijd.Datum >= DateOnly.FromDateTime(nu)).ToList()
             };
             return View(formulier);
         }
@@ -45,14 +46,22 @@ namespace Zwemclub.Controllers
             string? chauffeurId = userManager.GetUserId(User);
             if (chauffeurId == null) return Unauthorized();
 
-            formulier.Wedstrijden = await unitOfWork.Wedstrijden.GetPubliekOverzichtAsync();
-            if (formulier.WedstrijdId != null && !formulier.Wedstrijden.Any(wedstrijd => wedstrijd.Id == formulier.WedstrijdId))
+            var nu = DateTime.Now;
+            formulier.Wedstrijden = (await unitOfWork.Wedstrijden.GetPubliekOverzichtAsync())
+                .Where(wedstrijd => wedstrijd.Datum >= DateOnly.FromDateTime(nu)).ToList();
+            var wedstrijd = formulier.Wedstrijden.FirstOrDefault(wedstrijd => wedstrijd.Id == formulier.WedstrijdId);
+            if (formulier.WedstrijdId != null && wedstrijd == null)
             {
-                ModelState.AddModelError(nameof(formulier.WedstrijdId), "Kies een beschikbare wedstrijd.");
+                ModelState.AddModelError(nameof(formulier.WedstrijdId), "Kies een beschikbare wedstrijd die nog niet voorbij is.");
             }
-            if (formulier.VertrekUur != null && formulier.VertrekUur <= DateTime.Now)
+            if (formulier.VertrekUur != null && formulier.VertrekUur <= nu)
             {
                 ModelState.AddModelError(nameof(formulier.VertrekUur), "Kies een vertrekmoment in de toekomst.");
+            }
+            if (wedstrijd != null && formulier.VertrekUur != null
+                && DateOnly.FromDateTime(formulier.VertrekUur.Value) > wedstrijd.Datum)
+            {
+                ModelState.AddModelError(nameof(formulier.VertrekUur), "Het vertrek kan niet na de wedstrijddatum plaatsvinden.");
             }
 
             if (!ModelState.IsValid) return View(formulier);
