@@ -25,11 +25,14 @@
                 </p>
             </div>
 
+            @if (User.IsInRole("Voorzitter"))
+            {
             <a asp-controller="WedstrijdBeheer"
                asp-action="Toevoegen"
                class="wedstrijd-knop">
                 + Wedstrijd toevoegen
             </a>
+            }
         </div>
     </div>
     @if (TempData["Melding"] != null)

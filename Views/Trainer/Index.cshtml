@@ -97,12 +97,15 @@
                             @zwemmer.Voornaam @zwemmer.Naam
                         </h3>
 
+                        @if (zwemmer.ZitInMijnGroep || User.IsInRole("Voorzitter"))
+                        {
                         <p>
                             Geboortedatum:
                             @(zwemmer.Geboortedatum?
                                 .ToString("dd/MM/yyyy")
                                 ?? "Niet opgegeven")
                         </p>
+                        }
 
                         @if (zwemmer.ZitInMijnGroep)
                         {
@@ -119,12 +122,21 @@
 
                     </div>
 
+                    @if (zwemmer.ZitInMijnGroep || User.IsInRole("Voorzitter"))
+                    {
                     <a asp-controller="Trainer"
                        asp-action="Details"
                        asp-route-id="@zwemmer.Id"
                        class="trainer-knop trainer-knop-licht">
                         Details bekijken
                     </a>
+                    }
+                    else
+                    {
+                        <form asp-controller="Trainer" asp-action="ToevoegenAanGroep" asp-route-id="@zwemmer.Id" method="post">
+                            <button type="submit" class="trainer-knop trainer-knop-primair">Toevoegen aan mijn groep</button>
+                        </form>
+                    }
 
                 </div>
             }

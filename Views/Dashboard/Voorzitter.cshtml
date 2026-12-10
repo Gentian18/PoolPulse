@@ -28,6 +28,26 @@
     </div>
 
     <div class="voorzitter-dashboard-kaarten">
+        <a class="voorzitter-dashboard-kaart" asp-controller="Kinderen" asp-action="Index">
+            <span class="voorzitter-dashboard-titel">Gekoppelde kinderen</span>
+            <span class="voorzitter-dashboard-tekst">Bekijk de gekoppelde kinderen en hun wedstrijden.</span>
+            <span class="voorzitter-dashboard-link">Bekijk kinderen →</span>
+        </a>
+        <a class="voorzitter-dashboard-kaart" asp-controller="Gebruikersbeheer" asp-action="Index">
+            <span class="voorzitter-dashboard-titel">Gebruikersbeheer</span>
+            <span class="voorzitter-dashboard-tekst">Bekijk gebruikers en ken de trainerrol toe.</span>
+            <span class="voorzitter-dashboard-link">Beheer gebruikers →</span>
+        </a>
+        <a class="voorzitter-dashboard-kaart" asp-controller="TrainerInschrijvingen" asp-action="Index">
+            <span class="voorzitter-dashboard-titel">Zwemmers inschrijven</span>
+            <span class="voorzitter-dashboard-tekst">Schrijf zwemmers in voor wedstrijden.</span>
+            <span class="voorzitter-dashboard-link">Naar inschrijvingen →</span>
+        </a>
+        <a class="voorzitter-dashboard-kaart" asp-controller="Trainer" asp-action="Index">
+            <span class="voorzitter-dashboard-titel">Groepsleden</span>
+            <span class="voorzitter-dashboard-tekst">Bekijk de actieve zwemmers.</span>
+            <span class="voorzitter-dashboard-link">Bekijk zwemmers →</span>
+        </a>
         <a class="voorzitter-dashboard-kaart voorzitter-dashboard-kaart-wedstrijden" asp-controller="WedstrijdBeheer" asp-action="Index">
             <span class="voorzitter-dashboard-kaart-boven">
                 <span class="voorzitter-dashboard-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg></span>

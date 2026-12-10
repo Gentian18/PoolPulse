@@ -131,7 +131,7 @@
 
             </form>
         }
-        else if (Model.IsActief)
+        else if (Model.IsActief && !User.IsInRole("Voorzitter"))
         {
             <p>
                 Deze zwemmer behoort momenteel
@@ -150,7 +150,7 @@
 
             </form>
         }
-        else
+        else if (!Model.IsActief)
         {
             <p>
                 Deze zwemmer is inactief en kan
@@ -250,7 +250,7 @@
     </div>
 
     <!-- Zwemmer inactief zetten -->
-    @if (Model.IsActief && Model.ZitInMijnGroep)
+    @if (Model.IsActief && (Model.ZitInMijnGroep || User.IsInRole("Voorzitter")))
     {
         <div class="trainer-kaart trainer-kaart-waarschuwing">
 

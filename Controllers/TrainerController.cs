@@ -3,7 +3,7 @@ using Zwemclub.ViewModels;
 
 namespace Zwemclub.Controllers
 {
-    [Authorize(Roles = "Trainer")]
+    [Authorize(Roles = "Trainer,Voorzitter")]
     public class TrainerController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -99,6 +99,11 @@ k.DatumTot > vandaag);
                 k.DatumVanaf <= vandaag &&
                 k.DatumTot > vandaag);
 
+            if (!zitInMijnGroep && !User.IsInRole("Voorzitter"))
+            {
+                return Forbid();
+            }
+
             ZwemmerDetailsViewModel vm = MapperProfile.NaarZwemmerDetails(zwemmer, zitInMijnGroep);
 
             foreach (TrainerGroep koppeling in zwemmerKoppelingen)
@@ -149,7 +154,7 @@ k.DatumTot > vandaag);
             {
                 TempData["ErrorMessage"] = "Deze zwemmer is niet actief.";
 
-                return RedirectToAction(nameof(Details), new { id });
+                return RedirectToAction(nameof(Index));
             }
 
             DateOnly vandaag = DateOnly.FromDateTime(DateTime.Today);
@@ -165,7 +170,7 @@ k.DatumTot > vandaag);
             {
                 TempData["ErrorMessage"] = "Er bestaat al een huidige of toekomstige koppeling.";
 
-                return RedirectToAction(nameof(Details), new { id });
+                return RedirectToAction(nameof(Index));
             }
 
             TrainerGroep nieuweKoppeling = new TrainerGroep
@@ -217,9 +222,7 @@ k.DatumTot > vandaag);
 
             if (!actieveKoppelingen.Any())
             {
-                TempData["ErrorMessage"] = "Deze zwemmer behoort niet tot jouw groep.";
-
-                return RedirectToAction(nameof(Details), new { id });
+                return Forbid();
             }
 
             foreach (TrainerGroep koppeling in actieveKoppelingen)
@@ -233,7 +236,7 @@ k.DatumTot > vandaag);
 
             TempData["SuccessMessage"] = $"{zwemmer.Voornaam} is succesvol verwijderd uit je groep.";
 
-            return RedirectToAction(nameof(Details), new { id });
+            return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
@@ -273,7 +276,7 @@ k.DatumTot > vandaag);
                 k.DatumVanaf <= vandaag &&
                 k.DatumTot > vandaag);
 
-            if (!zitInMijnGroep)
+            if (!zitInMijnGroep && !User.IsInRole("Voorzitter"))
             {
                 return Forbid();
             }

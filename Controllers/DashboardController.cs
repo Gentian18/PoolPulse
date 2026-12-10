@@ -31,13 +31,13 @@
         [Authorize(Roles = "Voorzitter")]
         public IActionResult Voorzitter() => View();
 
-        [Authorize(Roles = "Trainer")]
+        [Authorize(Roles = "Trainer,Voorzitter")]
         public IActionResult Trainer() => View();
 
-        [Authorize(Roles = "Ouder")]
+        [Authorize(Roles = "Ouder,Voorzitter")]
         public IActionResult Ouder() => View();
 
-        [Authorize(Roles = "Zwemmer")]
+        [Authorize(Roles = "Zwemmer,Voorzitter")]
         public async Task<IActionResult> Zwemmer()
         {
             string? zwemmerId = userManager.GetUserId(User);

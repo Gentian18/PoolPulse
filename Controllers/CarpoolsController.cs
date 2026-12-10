@@ -24,7 +24,7 @@ namespace Zwemclub.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Ouder,Zwemmer")]
+        [Authorize(Roles = "Ouder,Zwemmer,Voorzitter")]
         public async Task<IActionResult> Toevoegen(int? wedstrijdId)
         {
             var nu = DateTime.Now;
@@ -39,7 +39,7 @@ namespace Zwemclub.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Ouder,Zwemmer")]
+        [Authorize(Roles = "Ouder,Zwemmer,Voorzitter")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Toevoegen(CarpoolToevoegenViewModel formulier)
         {
