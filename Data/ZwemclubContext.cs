@@ -704,6 +704,29 @@ namespace Zwemclub.Data
                 Naam = "Inschrijving bevestigd",
                 Onderwerp = "Je inschrijving bij Zwemclub",
                 Body = "Je inschrijving voor de wedstrijd is bevestigd."
+            },
+            new Mail
+            {
+                Id = MailSjablonen.NieuweWedstrijd,
+                Naam = "Nieuwe wedstrijd",
+                Onderwerp = "Nieuwe wedstrijd: {Wedstrijd}",
+                Body = "Hallo {Voornaam},\n\nEr is een nieuwe wedstrijd toegevoegd.\nWedstrijd: {Wedstrijd}\nDatum: {Datum}\n" +
+                    "Locatie: {Locatie}\nDeadline inschrijving: {Deadline}"
+            },
+            new Mail
+            {
+                Id = MailSjablonen.InschrijvingGeannuleerd,
+                Naam = "Inschrijving geannuleerd",
+                Onderwerp = "Inschrijving geannuleerd: {Wedstrijd}",
+                Body = "De inschrijving van {Zwemmer} is geannuleerd.\n\nWedstrijd: {Wedstrijd}\nReeks: {Reeks}\nDatum: {Datum}\n" +
+                    "Startuur: {Startuur}\nReden: {Reden}"
+            },
+            new Mail
+            {
+                Id = MailSjablonen.WachtwoordReset,
+                Naam = "Wachtwoord opnieuw instellen",
+                Onderwerp = "Wachtwoord opnieuw instellen",
+                Body = "Gebruik deze link om je wachtwoord opnieuw in te stellen. De link is één dag geldig.\n\n{ResetLink}"
             });
 
         }

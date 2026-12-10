@@ -1,0 +1,32 @@
+@model List<Zwemclub.ViewModels.EmailSjabloonOverzichtViewModel>
+@{ ViewData["Title"] = "E-mailbeheer"; }
+<div class="reeksen-beheer">
+    <div class="reeksen-beheer-kruimel"><a asp-controller="Dashboard" asp-action="Index">Dashboard</a> / <strong>E-mailbeheer</strong></div>
+    <header class="reeksen-beheer-hero">
+        <div><p class="reeksen-beheer-label">Beheer</p><h1>E-mailbeheer</h1><p>Pas de e-mails aan die de website automatisch verstuurt.</p></div>
+        <a class="reeksen-beheer-hero-terug" asp-controller="Dashboard" asp-action="Index">← Terug naar dashboard</a>
+    </header>
+    @if (TempData["EmailMelding"] is string melding) { <div class="alert alert-success mt-3" role="status">@melding</div> }
+    <section class="reeksen-beheer-paneel" aria-labelledby="sjablonen-titel">
+        <div class="reeksen-beheer-kop"><div><h2 id="sjablonen-titel">E-mailsjablonen</h2><p>Velden tussen accolades, zoals {Wedstrijd}, worden bij het versturen ingevuld.</p></div><span class="reeksen-beheer-aantal">@Model.Count @(Model.Count == 1 ? "sjabloon" : "sjablonen")</span></div>
+        @if (Model.Count == 0)
+        {
+            <div class="reeksen-beheer-leeg"><strong>Geen sjablonen gevonden</strong><p>Controleer of de database up-to-date is.</p></div>
+        }
+        @foreach (var sjabloon in Model)
+        {
+            <div class="reeksen-beheer-rij">
+                <div class="reeksen-beheer-info">
+                    <h3>@sjabloon.Naam</h3>
+                    <p>@sjabloon.Omschrijving</p>
+                    <p class="email-beheer-onderwerp">Onderwerp: @sjabloon.Onderwerp</p>
+                    @if (sjabloon.OntbrekendeVelden.Count > 0)
+                    {
+                        <p class="email-beheer-waarschuwing">Let op: verplichte velden ontbreken (@string.Join(", ", sjabloon.OntbrekendeVelden.Select(MailSjablonen.Veld))).</p>
+                    }
+                </div>
+                <a class="reeksen-beheer-secundair" asp-action="Aanpassen" asp-route-id="@sjabloon.Id" aria-label="Sjabloon @sjabloon.Naam aanpassen">Aanpassen →</a>
+            </div>
+        }
+    </section>
+</div>

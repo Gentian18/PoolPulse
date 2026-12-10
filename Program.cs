@@ -21,6 +21,7 @@ builder.Services.Configure<WachtwoordResetTokenOptions>(options =>
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IEmailService, EmailService>();
+builder.Services.AddScoped<IMailSjabloonService, MailSjabloonService>();
 
 builder.Services.ConfigureApplicationCookie(options =>
 {

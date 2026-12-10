@@ -2547,6 +2547,19 @@ body {
 .reeksen-beheer a:focus-visible,.reeksen-beheer button:focus-visible,.reeksen-beheer-actie a:focus-visible { outline: 3px solid #1769e8; outline-offset: 3px; }
 @media(max-width:600px) { .reeksen-beheer { margin: 20px auto 40px; padding: 16px; }.reeksen-beheer-hero,.reeksen-beheer-actie { align-items: flex-start; flex-direction: column; padding: 24px; }.reeksen-beheer-hero h1 { font-size: 30px; }.reeksen-beheer-rij { flex-wrap: wrap; padding: 18px; }.reeksen-beheer-rij .reeksen-beheer-secundair { margin-left: 78px; }.reeksen-beheer-formulier { padding: 22px; }.reeksen-beheer-grid { grid-template-columns: 1fr; }.reeks-breed { grid-column: auto; }.reeksen-beheer-acties { flex-direction: column-reverse; }.reeksen-beheer-acties > * { width: 100%; } }
 
+/* E-mailbeheer */
+.email-beheer-onderwerp { margin-top: 6px !important; color: #0b1f3b !important; }
+.email-beheer-waarschuwing { margin: 8px 0 0; padding: 10px 13px; border: 1px solid #f5c98b; border-radius: 9px; background: #fff7ea; color: #8a4b00 !important; font-size: 13px; font-weight: 700; }
+.email-beheer-waarschuwing[hidden] { display: none; }
+.reeksen-beheer-formulier .email-beheer-waarschuwing { margin-bottom: 18px; }
+.email-beheer-velden { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.email-beheer-veld { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #d3e7fa; border-radius: 20px; background: #eaf4ff; font-size: 13px; }
+.email-beheer-veld code { color: #1769e8; font-size: 13px; }
+.email-beheer-veld small { color: #60758a; font-weight: 700; }
+.email-beheer-veld-verplicht { border-color: #1769e8; }
+.reeksen-beheer-veld textarea { width: 100%; padding: 10px 13px; border: 1px solid #c7dae5; border-radius: 9px; background: white; color: #0b1f3b; font: inherit; resize: vertical; }
+.reeksen-beheer-veld textarea:focus { outline: 2px solid #a9caf9; border-color: #1769e8; }
+
 /* Dashboard voorzitter */
 .voorzitter-dashboard { max-width: 1050px; margin: 32px auto 52px; color: #0b1f3b; }
 .voorzitter-dashboard-hero { position: relative; display: flex; overflow: hidden; min-height: 250px; padding: 36px 40px; border-radius: 22px; background: #0b1f3b; box-shadow: 0 15px 32px rgba(11, 40, 70, .16); color: #fff; }
@@ -2570,7 +2583,8 @@ body {
 .voorzitter-dashboard-sectiekop p:last-child { margin: 0; color: #657f91; font-size: 13px; }
 .voorzitter-dashboard-sectiemarkering { color: #9ab2c0; font-size: 10px; font-weight: 800; letter-spacing: 1.3px; white-space: nowrap; }
 .voorzitter-dashboard-sectiemarkering span { padding-left: 4px; color: #24bcb1; }
-.voorzitter-dashboard-kaarten { display: grid; grid-template-columns: 1.12fr 1fr 1fr; gap: 16px; }
+.voorzitter-dashboard-kaarten { display: grid; grid-template-columns: 1.12fr 1fr 1fr 1fr; gap: 16px; }
+@media (max-width: 1000px) { .voorzitter-dashboard-kaarten { grid-template-columns: 1fr 1fr; } }
 .voorzitter-dashboard-kaart { position: relative; display: flex; overflow: hidden; flex-direction: column; min-height: 205px; padding: 22px; border: 1px solid #dceaf2; border-radius: 17px; background: #fff; box-shadow: 0 10px 24px rgba(20, 64, 91, .06); color: #0b1f3b; text-decoration: none; transition: transform .16s, border-color .16s, box-shadow .16s; }
 .voorzitter-dashboard-kaart:hover { transform: translateY(-3px); border-color: #a7d6e5; box-shadow: 0 14px 30px rgba(20, 64, 91, .11); color: #0b1f3b; }
 .voorzitter-dashboard-kaart-boven { display: flex; align-items: start; justify-content: space-between; margin-bottom: 18px; }
@@ -2584,6 +2598,7 @@ body {
 .voorzitter-dashboard-kaart-wedstrijden .voorzitter-dashboard-link { color: #81efe3; }
 .voorzitter-dashboard-kaart-toevoegen .voorzitter-dashboard-icoon { background: #e2f8f5; color: #078e89; }
 .voorzitter-dashboard-kaart-account .voorzitter-dashboard-icoon { background: #edf0fc; color: #6269c9; }
+.voorzitter-dashboard-kaart-email .voorzitter-dashboard-icoon { background: #fff3e2; color: #b4630a; }
 .voorzitter-dashboard-pijl { color: #a3b8c5; font-size: 20px; line-height: 1; }
 .voorzitter-dashboard-titel { margin-bottom: 7px; font-size: 16px; font-weight: 800; letter-spacing: -.2px; }
 .voorzitter-dashboard-tekst { color: #60798b; font-size: 13px; line-height: 1.5; }

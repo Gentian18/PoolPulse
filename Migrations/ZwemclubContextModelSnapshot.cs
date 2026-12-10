@@ -312,7 +312,7 @@ namespace Zwemclub.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Zwemclub.Models.CustomUser", b =>
+            modelBuilder.Entity("Zwemclub.Models.Gebruiker", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -1015,6 +1015,30 @@ namespace Zwemclub.Migrations
                             IsVerwijderd = false,
                             Naam = "Inschrijving bevestigd",
                             Onderwerp = "Je inschrijving bij Zwemclub"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Body = "Hallo {Voornaam},\n\nEr is een nieuwe wedstrijd toegevoegd.\nWedstrijd: {Wedstrijd}\nDatum: {Datum}\nLocatie: {Locatie}\nDeadline inschrijving: {Deadline}",
+                            IsVerwijderd = false,
+                            Naam = "Nieuwe wedstrijd",
+                            Onderwerp = "Nieuwe wedstrijd: {Wedstrijd}"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Body = "De inschrijving van {Zwemmer} is geannuleerd.\n\nWedstrijd: {Wedstrijd}\nReeks: {Reeks}\nDatum: {Datum}\nStartuur: {Startuur}\nReden: {Reden}",
+                            IsVerwijderd = false,
+                            Naam = "Inschrijving geannuleerd",
+                            Onderwerp = "Inschrijving geannuleerd: {Wedstrijd}"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Body = "Gebruik deze link om je wachtwoord opnieuw in te stellen. De link is één dag geldig.\n\n{ResetLink}",
+                            IsVerwijderd = false,
+                            Naam = "Wachtwoord opnieuw instellen",
+                            Onderwerp = "Wachtwoord opnieuw instellen"
                         });
                 });
 
@@ -1458,7 +1482,7 @@ namespace Zwemclub.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("Zwemclub.Models.CustomUser", null)
+                    b.HasOne("Zwemclub.Models.Gebruiker", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1467,7 +1491,7 @@ namespace Zwemclub.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("Zwemclub.Models.CustomUser", null)
+                    b.HasOne("Zwemclub.Models.Gebruiker", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1482,7 +1506,7 @@ namespace Zwemclub.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Zwemclub.Models.CustomUser", null)
+                    b.HasOne("Zwemclub.Models.Gebruiker", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1491,7 +1515,7 @@ namespace Zwemclub.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("Zwemclub.Models.CustomUser", null)
+                    b.HasOne("Zwemclub.Models.Gebruiker", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1500,7 +1524,7 @@ namespace Zwemclub.Migrations
 
             modelBuilder.Entity("Zwemclub.Models.Carpool", b =>
                 {
-                    b.HasOne("Zwemclub.Models.CustomUser", "Ouder")
+                    b.HasOne("Zwemclub.Models.Gebruiker", "Ouder")
                         .WithMany("AangemaakteCarpools")
                         .HasForeignKey("OuderId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1517,7 +1541,7 @@ namespace Zwemclub.Migrations
                     b.Navigation("Wedstrijd");
                 });
 
-            modelBuilder.Entity("Zwemclub.Models.CustomUser", b =>
+            modelBuilder.Entity("Zwemclub.Models.Gebruiker", b =>
                 {
                     b.HasOne("Zwemclub.Models.Geslacht", "Geslacht")
                         .WithMany("Gebruikers")
@@ -1535,7 +1559,7 @@ namespace Zwemclub.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Zwemclub.Models.CustomUser", "Gebruiker")
+                    b.HasOne("Zwemclub.Models.Gebruiker", "Gebruiker")
                         .WithMany("CarpoolDeelnames")
                         .HasForeignKey("GebruikerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1554,7 +1578,7 @@ namespace Zwemclub.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Zwemclub.Models.CustomUser", "Zwemmer")
+                    b.HasOne("Zwemclub.Models.Gebruiker", "Zwemmer")
                         .WithMany("WedstrijdInschrijvingen")
                         .HasForeignKey("ZwemmerId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1567,13 +1591,13 @@ namespace Zwemclub.Migrations
 
             modelBuilder.Entity("Zwemclub.Models.TrainerGroep", b =>
                 {
-                    b.HasOne("Zwemclub.Models.CustomUser", "Trainer")
+                    b.HasOne("Zwemclub.Models.Gebruiker", "Trainer")
                         .WithMany("ZwemmersAlsTrainer")
                         .HasForeignKey("TrainerId")
                         .OnDelete(DeleteBehavior.ClientCascade)
                         .IsRequired();
 
-                    b.HasOne("Zwemclub.Models.CustomUser", "Zwemmer")
+                    b.HasOne("Zwemclub.Models.Gebruiker", "Zwemmer")
                         .WithMany("TrainersAlsZwemmer")
                         .HasForeignKey("ZwemmerId")
                         .OnDelete(DeleteBehavior.ClientCascade)
@@ -1586,13 +1610,13 @@ namespace Zwemclub.Migrations
 
             modelBuilder.Entity("Zwemclub.Models.VoogdZwemmer", b =>
                 {
-                    b.HasOne("Zwemclub.Models.CustomUser", "Voogd")
+                    b.HasOne("Zwemclub.Models.Gebruiker", "Voogd")
                         .WithMany("ZwemmersAlsVoogd")
                         .HasForeignKey("VoogdId")
                         .OnDelete(DeleteBehavior.ClientCascade)
                         .IsRequired();
 
-                    b.HasOne("Zwemclub.Models.CustomUser", "Zwemmer")
+                    b.HasOne("Zwemclub.Models.Gebruiker", "Zwemmer")
                         .WithMany("VoogdenAlsZwemmer")
                         .HasForeignKey("ZwemmerId")
                         .OnDelete(DeleteBehavior.ClientCascade)
@@ -1646,7 +1670,7 @@ namespace Zwemclub.Migrations
                     b.Navigation("Deelnemers");
                 });
 
-            modelBuilder.Entity("Zwemclub.Models.CustomUser", b =>
+            modelBuilder.Entity("Zwemclub.Models.Gebruiker", b =>
                 {
                     b.Navigation("AangemaakteCarpools");
 

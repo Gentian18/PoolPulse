@@ -9,14 +9,16 @@ namespace Zwemclub.Controllers
     {
         private readonly UserManager<Gebruiker> _userManager;
         private readonly IEmailService _emailService;
+        private readonly IMailSjabloonService _mailSjabloonService;
         private readonly IConfiguration _configuratie;
         private readonly ILogger<WachtwoordController> _logger;
 
         public WachtwoordController(UserManager<Gebruiker> userManager, IEmailService emailService,
-            IConfiguration configuratie, ILogger<WachtwoordController> logger)
+            IMailSjabloonService mailSjabloonService, IConfiguration configuratie, ILogger<WachtwoordController> logger)
         {
             _userManager = userManager;
             _emailService = emailService;
+            _mailSjabloonService = mailSjabloonService;
             _configuratie = configuratie;
             _logger = logger;
         }
@@ -45,8 +47,9 @@ namespace Zwemclub.Controllers
                     var pad = Url.Action(nameof(Reset), "Wachtwoord", new { gebruikerId = gebruiker.Id, token = gecodeerdToken })
                         ?? throw new InvalidOperationException("De resetlink kon niet worden opgebouwd.");
                     var resetLink = new Uri(basisUrl, pad).AbsoluteUri;
-                    await _emailService.VerstuurAsync(gebruiker.Email!, "Wachtwoord opnieuw instellen",
-                        $"Gebruik deze link om je wachtwoord opnieuw in te stellen. De link is één dag geldig.\n\n{resetLink}");
+                    var (onderwerp, bericht) = await _mailSjabloonService.MaakMailAsync(MailSjablonen.WachtwoordReset,
+                        new Dictionary<string, string> { ["ResetLink"] = resetLink });
+                    await _emailService.VerstuurAsync(gebruiker.Email!, onderwerp, bericht);
                 }
                 catch (Exception ex)
                 {
