@@ -1,0 +1,135 @@
+﻿@using Zwemclub.ViewModels
+@model List<ZwemmerOverzichtViewModel>
+
+@{
+    ViewData["Title"] = "Groepsleden beheren";
+
+    int aantalZwemmers = Model.Count;
+
+    int aantalGroepsleden = Model.Count(z =>
+        z.ZitInMijnGroep);
+}
+
+<div class="trainer-pagina">
+
+    <div class="trainer-hero">
+        <div>
+            <p class="trainer-label">
+                Trainer - Groepsbeheer
+            </p>
+
+            <h1>Groepsleden beheren</h1>
+
+            <p class="trainer-omschrijving">
+                Bekijk actieve zwemmers en beheer
+                jouw trainingsgroep.
+            </p>
+        </div>
+
+        <a asp-controller="Dashboard"
+           asp-action="Trainer"
+           class="trainer-knop trainer-knop-terug">
+            Terug naar dashboard
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="trainer-melding trainer-melding-succes"
+             role="status">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="trainer-melding trainer-melding-fout"
+             role="alert">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="trainer-statistieken">
+
+        <div class="trainer-statistiek">
+            <span>Actieve zwemmers</span>
+            <strong>@aantalZwemmers</strong>
+        </div>
+
+        <div class="trainer-statistiek">
+            <span>Zwemmers in mijn groep</span>
+            <strong>@aantalGroepsleden</strong>
+        </div>
+
+    </div>
+
+    <div class="trainer-paneel">
+
+        <div class="trainer-paneel-header">
+            <h2>Overzicht actieve zwemmers</h2>
+
+            <p>
+                Selecteer een zwemmer om de gegevens
+                en trainerhistoriek te bekijken.
+            </p>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="trainer-leeg">
+                <h3>Geen actieve zwemmers</h3>
+
+                <p>
+                    Er zijn momenteel geen actieve
+                    zwemmers beschikbaar.
+                </p>
+            </div>
+        }
+        else
+        {
+            @foreach (ZwemmerOverzichtViewModel zwemmer in Model)
+            {
+                <div class="trainer-zwemmer-rij">
+
+                    <div class="trainer-zwemmer-info">
+
+                        <h3>
+                            @zwemmer.Voornaam @zwemmer.Naam
+                        </h3>
+
+                        <p>
+                            Geboortedatum:
+                            @(zwemmer.Geboortedatum?
+                                .ToString("dd/MM/yyyy")
+                                ?? "Niet opgegeven")
+                        </p>
+
+                        @if (zwemmer.ZitInMijnGroep)
+                        {
+                            <span class="trainer-status trainer-status-actief">
+                                In mijn groep
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="trainer-status trainer-status-neutraal">
+                                Niet in mijn groep
+                            </span>
+                        }
+
+                    </div>
+
+                    <a asp-controller="Trainer"
+                       asp-action="Details"
+                       asp-route-id="@zwemmer.Id"
+                       class="trainer-knop trainer-knop-licht">
+                        Details bekijken
+                    </a>
+
+                </div>
+            }
+        }
+
+    </div>
+
+</div>

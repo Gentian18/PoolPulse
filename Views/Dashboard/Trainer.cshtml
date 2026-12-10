@@ -8,7 +8,7 @@
     <div class="dashboard-hero">
         <p class="dashboard-label">Dashboard trainer</p>
         <h1>Welkom terug</h1>
-        <p class="dashboard-omschrijving">Bekijk de wedstrijden en voeg nieuwe wedstrijden toe.</p>
+        <p class="dashboard-omschrijving">Bekijk de wedstrijden, voeg nieuwe wedstrijden toe en beheer jouw trainingsgroep.</p>
     </div>
 
     <div class="dashboard-paneel">
@@ -23,6 +23,12 @@
                 <span class="dashboard-kaart-titel">Wedstrijd toevoegen</span>
                 <span class="dashboard-kaart-tekst">Voeg een nieuwe wedstrijd toe aan het overzicht.</span>
                 <span class="dashboard-kaart-actie">Toevoegen</span>
+            </a>
+
+            <a class="dashboard-kaart" asp-controller="Trainer" asp-action="Index">
+                <span class="dashboard-kaart-titel">Groepsleden beheren</span>
+                <span class="dashboard-kaart-tekst">Bekijk actieve zwemmers, beheer jouw groep en raadpleeg de trainerhistoriek.</span>
+                <span class="dashboard-kaart-actie">Groepsleden bekijken</span>
             </a>
         </div>
 

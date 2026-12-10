@@ -167,7 +167,7 @@ public static class MapperProfile
             {
                 Naam = reeks.ReeksType.Naam, Geslacht = reeks.Geslacht.Naam, Startuur = reeks.Startuur,
                 Deelnemers = reeks.Inschrijvingen
-                    .Where(inschrijving => inschrijving.DatumDefinitief != null && inschrijving.DatumAnnulatie == null && !inschrijving.IsVerwijderd && inschrijving.Zwemmer.IsVerwijderd != true)
+                    .Where(inschrijving => inschrijving.DatumDefinitief != null && inschrijving.DatumAnnulatie == null && !inschrijving.IsVerwijderd && inschrijving.Zwemmer.IsVerwijderd != true && inschrijving.Zwemmer.IsActief)
                     .OrderBy(inschrijving => inschrijving.Zwemmer.Naam).ThenBy(inschrijving => inschrijving.Zwemmer.Voornaam)
                     .Select(inschrijving => new DeelnemerViewModel
                     {
@@ -202,4 +202,36 @@ public static class MapperProfile
         doel.Onderwerp = bron.Onderwerp.Trim();
         doel.Body = bron.Body.Trim();
     }
+
+    public static ZwemmerOverzichtViewModel NaarZwemmerOverzicht(Gebruiker bron, bool zitInMijnGroep) => new()
+    {
+        Id = bron.Id,
+        Voornaam = bron.Voornaam,
+        Naam = bron.Naam,
+        Geboortedatum = bron.Geboortedatum,
+        IsActief = bron.IsActief,
+        ZitInMijnGroep = zitInMijnGroep
+    };
+
+    public static ZwemmerDetailsViewModel NaarZwemmerDetails(Gebruiker bron, bool zitInMijnGroep) => new()
+    {
+        Id = bron.Id,
+        Voornaam = bron.Voornaam,
+        Naam = bron.Naam,
+        Geboortedatum = bron.Geboortedatum,
+        FederatieNummer = bron.FederatieNummer,
+        ProfielFoto = bron.ProfielFoto,
+        IsActief = bron.IsActief,
+        ZitInMijnGroep = zitInMijnGroep
+    };
+
+    public static TrainerHistoriekViewModel NaarTrainerHistoriek(TrainerGroep koppeling, Gebruiker? trainer, bool isHuidigeKoppeling) => new()
+    {
+        TrainerId = koppeling.TrainerId,
+        Voornaam = trainer?.Voornaam,
+        Naam = trainer?.Naam,
+        DatumVanaf = koppeling.DatumVanaf,
+        DatumTot = koppeling.DatumTot,
+        IsHuidigeKoppeling = isHuidigeKoppeling
+    };
 }
