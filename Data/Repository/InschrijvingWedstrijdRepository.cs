@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Zwemclub.Configuration;
 using Zwemclub.Data.Repository.Interfaces;
 using Zwemclub.ViewModels;
@@ -48,7 +49,9 @@ namespace Zwemclub.Data.Repository
             var ouders = _context.VoogdZwemmers.Where(koppeling => koppeling.ZwemmerId == zwemmerId)
                 .Select(koppeling => koppeling.Voogd);
             var trainers = _context.TrainerGroepen.Where(groep => groep.ZwemmerId == zwemmerId
-                && groep.DatumVanaf <= datum && groep.DatumTot >= datum).Select(groep => groep.Trainer);
+                && groep.DatumVanaf <= datum &&
+                groep.DatumTot > datum)
+                .Select(groep => groep.Trainer);
 
             return await zwemmers.Concat(ouders).Concat(trainers)
                 .Where(gebruiker => gebruiker.IsActief && gebruiker.IsVerwijderd != true)
