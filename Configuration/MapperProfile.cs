@@ -177,6 +177,32 @@ public static class MapperProfile
             }).ToList()
     };
 
+    public static EmailSjabloonOverzichtViewModel NaarEmailSjabloonOverzicht(Mail mail, MailSjabloonDefinitie definitie) => new()
+    {
+        Id = mail.Id, Naam = mail.Naam, Omschrijving = definitie.Omschrijving, Onderwerp = mail.Onderwerp,
+        OntbrekendeVelden = MailSjablonen.OntbrekendeVelden(definitie, mail.Onderwerp, mail.Body)
+    };
+
+    public static EmailSjabloonFormulierViewModel NaarEmailSjabloonFormulier(Mail mail, MailSjabloonDefinitie definitie) => new EmailSjabloonFormulierViewModel
+    {
+        Id = mail.Id, Onderwerp = mail.Onderwerp, Body = mail.Body
+    }.MetDefinitie(mail, definitie);
+
+    public static EmailSjabloonFormulierViewModel MetDefinitie(this EmailSjabloonFormulierViewModel formulier, Mail mail, MailSjabloonDefinitie definitie)
+    {
+        formulier.Naam = mail.Naam;
+        formulier.Omschrijving = definitie.Omschrijving;
+        formulier.Velden = definitie.Velden;
+        formulier.VerplichteVelden = definitie.VerplichteVelden;
+        return formulier;
+    }
+
+    public static void WerkEmailSjabloonBij(EmailSjabloonFormulierViewModel bron, Mail doel)
+    {
+        doel.Onderwerp = bron.Onderwerp.Trim();
+        doel.Body = bron.Body.Trim();
+    }
+
     public static ZwemmerOverzichtViewModel NaarZwemmerOverzicht(Gebruiker bron, bool zitInMijnGroep) => new()
     {
         Id = bron.Id,

@@ -5,7 +5,8 @@ namespace Zwemclub.Controllers
 {
     [Authorize(Roles = "Zwemmer")]
     public class InschrijvingenController(IUnitOfWork unitOfWork, UserManager<Gebruiker> userManager,
-        IEmailService emailService, ILogger<InschrijvingenController> logger) : Controller
+        IEmailService emailService, IMailSjabloonService mailSjabloonService,
+        ILogger<InschrijvingenController> logger) : Controller
     {
         [HttpGet]
         public async Task<IActionResult> Annuleren(int id)
@@ -69,12 +70,16 @@ namespace Zwemclub.Controllers
                 var allesGelukt = adressen.Count > 0 && adressen.All(email => !string.IsNullOrWhiteSpace(email));
                 var ontvangers = adressen.Where(email => !string.IsNullOrWhiteSpace(email))
                     .Select(email => email!.Trim()).Distinct(StringComparer.OrdinalIgnoreCase);
-                var onderwerp = "Inschrijving geannuleerd: " + inschrijving.WedstrijdReeks.Wedstrijd.Naam;
-                var bericht = $"De inschrijving van {zwemmer?.Voornaam} {zwemmer?.Naam} is geannuleerd.\n\n" +
-                    $"Wedstrijd: {inschrijving.WedstrijdReeks.Wedstrijd.Naam}\n" +
-                    $"Reeks: {inschrijving.WedstrijdReeks.ReeksType.Naam}\n" +
-                    $"Datum: {inschrijving.WedstrijdReeks.Wedstrijd.Datum:dd/MM/yyyy}\n" +
-                    $"Startuur: {inschrijving.WedstrijdReeks.Startuur}\nReden: {reden}";
+                var (onderwerp, bericht) = await mailSjabloonService.MaakMailAsync(MailSjablonen.InschrijvingGeannuleerd,
+                    new Dictionary<string, string>
+                    {
+                        ["Zwemmer"] = $"{zwemmer?.Voornaam} {zwemmer?.Naam}".Trim(),
+                        ["Wedstrijd"] = inschrijving.WedstrijdReeks.Wedstrijd.Naam,
+                        ["Reeks"] = inschrijving.WedstrijdReeks.ReeksType.Naam,
+                        ["Datum"] = inschrijving.WedstrijdReeks.Wedstrijd.Datum.ToString("dd/MM/yyyy"),
+                        ["Startuur"] = inschrijving.WedstrijdReeks.Startuur,
+                        ["Reden"] = reden
+                    });
 
                 foreach (var ontvanger in ontvangers)
                 {

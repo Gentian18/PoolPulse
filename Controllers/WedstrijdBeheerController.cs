@@ -8,6 +8,7 @@ namespace Zwemclub.Controllers
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IEmailService _emailService;
+        private readonly IMailSjabloonService _mailSjabloonService;
         private readonly UserManager<Gebruiker> _userManager;
         private readonly ILogger<WedstrijdBeheerController> _logger;
         private readonly ZwemclubContext _context;
@@ -15,12 +16,14 @@ namespace Zwemclub.Controllers
         public WedstrijdBeheerController(
             IUnitOfWork unitOfWork,
             IEmailService emailService,
+            IMailSjabloonService mailSjabloonService,
             UserManager<Gebruiker> userManager,
             ILogger<WedstrijdBeheerController> logger,
             ZwemclubContext context)
         {
             _unitOfWork = unitOfWork;
             _emailService = emailService;
+            _mailSjabloonService = mailSjabloonService;
             _userManager = userManager;
             _logger = logger;
             _context = context;
@@ -141,24 +144,19 @@ namespace Zwemclub.Controllers
                         continue;
                     }
 
-                    var onderwerp = "Nieuwe wedstrijd: " + wedstrijd.Naam;
-
-                    var bericht =
-                        "Hallo " + trainer.Voornaam + "," +
-                        Environment.NewLine + Environment.NewLine +
-                        "Er is een nieuwe wedstrijd toegevoegd." +
-                        Environment.NewLine +
-                        "Wedstrijd: " + wedstrijd.Naam +
-                        Environment.NewLine +
-                        "Datum: " + wedstrijd.Datum.ToString("dd/MM/yyyy") +
-                        Environment.NewLine +
-                        "Locatie: " + plaats.Naam + ", " + plaats.Gemeente +
-                        Environment.NewLine +
-                        "Deadline inschrijving: " +
-                        wedstrijd.DeadlineInschrijven.ToString("dd/MM/yyyy HH:mm");
-
                     try
                     {
+                        var (onderwerp, bericht) = await _mailSjabloonService.MaakMailAsync(
+                            MailSjablonen.NieuweWedstrijd,
+                            new Dictionary<string, string>
+                            {
+                                ["Voornaam"] = trainer.Voornaam ?? string.Empty,
+                                ["Wedstrijd"] = wedstrijd.Naam,
+                                ["Datum"] = wedstrijd.Datum.ToString("dd/MM/yyyy"),
+                                ["Locatie"] = plaats.Naam + ", " + plaats.Gemeente,
+                                ["Deadline"] = wedstrijd.DeadlineInschrijven.ToString("dd/MM/yyyy HH:mm")
+                            });
+
                         await _emailService.VerstuurAsync(
                             trainer.Email,
                             onderwerp,
