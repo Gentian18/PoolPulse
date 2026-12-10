@@ -7,6 +7,28 @@ namespace Zwemclub.Configuration;
 // Alleen de gegevens die hier expliciet worden genoemd, worden overgenomen.
 public static class MapperProfile
 {
+    public static readonly Expression<Func<Wedstrijd, InschrijvingWedstrijdKeuze>> InschrijvingWedstrijd = wedstrijd => new()
+    {
+        Id = wedstrijd.Id, Naam = wedstrijd.Naam, Datum = wedstrijd.Datum, Deadline = wedstrijd.DeadlineInschrijven
+    };
+
+    public static readonly Expression<Func<WedstrijdReeks, InschrijvingReeksKeuze>> InschrijvingReeks = reeks => new()
+    {
+        Id = reeks.Id, Naam = reeks.ReeksType.Naam, Geslacht = reeks.Geslacht.Naam,
+        Startuur = reeks.Startuur, Capaciteit = reeks.MaxAantalInschrijvingen,
+        ActieveInschrijvingen = reeks.Inschrijvingen.Count(i => !i.IsVerwijderd && i.DatumAnnulatie == null && i.Zwemmer.IsVerwijderd != true)
+    };
+
+    public static readonly Expression<Func<Gebruiker, InschrijvingZwemmerKeuze>> InschrijvingZwemmer = zwemmer => new()
+    {
+        Id = zwemmer.Id, Naam = (zwemmer.Voornaam ?? "") + " " + (zwemmer.Naam ?? "")
+    };
+
+    public static InschrijvingWedstrijd NaarNieuweInschrijving(string zwemmerId, int reeksId, DateTime datum) => new()
+    {
+        ZwemmerId = zwemmerId, WedstrijdReeksId = reeksId, DatumInschrijving = datum
+    };
+
     public static readonly Expression<Func<WedstrijdReeks, WedstrijdReeksOverzichtViewModel>> ReeksBeheerOverzicht = reeks => new WedstrijdReeksOverzichtViewModel
     {
         Id = reeks.Id, Type = reeks.ReeksType.Naam, Geslacht = reeks.Geslacht.Naam,

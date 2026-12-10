@@ -34,6 +34,7 @@
     <form asp-controller="WedstrijdBeheer"
           asp-action="Toevoegen"
           method="post"
+          id="wedstrijd-toevoegen-formulier"
           class="toevoegen-formulier">
 
         <section class="toevoegen-sectie">
@@ -143,13 +144,15 @@
                 Annuleren
             </a>
 
-            <button type="submit" class="toevoegen-knop">
+            <button type="submit" class="toevoegen-knop" id="wedstrijd-toevoegen-knop">
                 Wedstrijd toevoegen
             </button>
         </div>
+        <p class="toevoegen-status" id="wedstrijd-toevoegen-status" role="status" aria-live="polite" hidden></p>
     </form>
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/wedstrijd-toevoegen.js" asp-append-version="true"></script>
 }
