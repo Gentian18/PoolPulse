@@ -43,10 +43,10 @@ namespace Zwemclub.Controllers
             foreach (Gebruiker zwemmer in actieveZwemmers)
             {
                 bool zitInMijnGroep = koppelingen.Any(k =>
-                    k.TrainerId == trainer.Id &&
-                    k.ZwemmerId == zwemmer.Id &&
-                    k.DatumVanaf <= vandaag &&
-                    k.DatumTot > vandaag);
+                k.TrainerId == trainer.Id &&
+                k.ZwemmerId == zwemmer.Id &&
+                k.DatumVanaf <= vandaag &&
+k.DatumTot > vandaag);
 
                 vm.Add(MapperProfile.NaarZwemmerOverzicht(zwemmer, zitInMijnGroep)
                 );
@@ -86,9 +86,13 @@ namespace Zwemclub.Controllers
             List<Gebruiker> gebruikers = await _unitOfWork.GebruikerRepository.GetAllAsync();
 
             List<TrainerGroep> zwemmerKoppelingen = koppelingen
-                    .Where(k => k.ZwemmerId == zwemmer.Id)
-                    .OrderByDescending(k => k.DatumVanaf)
-                    .ToList();
+                .Where(k => k.ZwemmerId == zwemmer.Id)
+                .OrderByDescending(k =>
+                k.DatumVanaf <= vandaag &
+                k.DatumTot > vandaag)
+                .ThenByDescending(k => k.DatumVanaf)
+                .ThenByDescending(k => k.Id)
+                .ToList();
 
             bool zitInMijnGroep = zwemmerKoppelingen.Any(k =>
                 k.TrainerId == trainer.Id &&
@@ -101,7 +105,10 @@ namespace Zwemclub.Controllers
             {
                 Gebruiker? gekoppeldeTrainer = gebruikers.FirstOrDefault(g => g.Id == koppeling.TrainerId);
 
-                bool isHuidigeKoppeling = koppeling.DatumVanaf <= vandaag && koppeling.DatumTot > vandaag;
+                bool isHuidigeKoppeling =
+                    koppeling.DatumVanaf <= vandaag &&
+                    koppeling.DatumTot >= vandaag &&
+                    koppeling.DatumVanaf < koppeling.DatumTot;
 
                 vm.Historiek.Add(
                     MapperProfile.NaarTrainerHistoriek(
@@ -274,9 +281,15 @@ namespace Zwemclub.Controllers
 
             zwemmer.IsActief = false;
 
-            _unitOfWork.GebruikerRepository.Update(zwemmer);
+            IdentityResult resultaat = await _userManager.UpdateSecurityStampAsync(zwemmer);
 
-            await _unitOfWork.SaveChangesAsync();
+            if (!resultaat.Succeeded)
+            {
+                TempData["ErrorMessage"] =
+                    "De zwemmer kon niet inactief gezet worden.";
+
+                return RedirectToAction(nameof(Details), new { id });
+            }
 
             TempData["SuccessMessage"] = $"{zwemmer.Voornaam} is succesvol inactief gezet.";
 
