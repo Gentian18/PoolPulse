@@ -107,8 +107,7 @@ k.DatumTot > vandaag);
 
                 bool isHuidigeKoppeling =
                     koppeling.DatumVanaf <= vandaag &&
-                    koppeling.DatumTot >= vandaag &&
-                    koppeling.DatumVanaf < koppeling.DatumTot;
+                    koppeling.DatumTot > vandaag;
 
                 vm.Historiek.Add(
                     MapperProfile.NaarTrainerHistoriek(
