@@ -1,0 +1,74 @@
+@model Zwemclub.ViewModels.TrainerInschrijvingViewModel
+@{
+    ViewData["Title"] = "Zwemmers inschrijven";
+}
+
+<div class="trainer-inschrijven">
+    <p class="ti-kruimel"><a asp-controller="Dashboard" asp-action="Trainer">Dashboard trainer</a><span> / </span> Zwemmers inschrijven</p>
+    <header class="ti-hero">
+        <div><p class="ti-label">Trainer · Wedstrijdinschrijvingen</p><h1>Klaar voor de start?</h1><p>Schrijf zwemmers uit jouw groep in voor een wedstrijdreeks.</p></div>
+        <span class="ti-hero-accent">↗ &nbsp; Samen gaan we ervoor</span>
+    </header>
+
+    @if (TempData["TrainerInschrijvingMelding"] is string melding)
+    {
+        <div class="ti-melding" role="status">@melding</div>
+    }
+    <div asp-validation-summary="All" class="ti-fouten" role="alert"></div>
+
+    <div class="ti-layout">
+        <section class="ti-paneel ti-hoofd" aria-label="Inschrijfformulier">
+            <div class="ti-sectiekop"><span class="ti-nummer">1</span><div><h2>Kies een wedstrijd en reeks</h2><p>Selecteer waar je zwemmers aan deelnemen.</p></div></div>
+            <form method="get" asp-action="Index" id="ti-keuzes">
+                <div class="ti-velden">
+                    <label>Wedstrijd
+                        <select asp-for="WedstrijdId" id="ti-wedstrijd">
+                            @if (Model.Wedstrijden.Count == 0) { <option value="">Geen open wedstrijden</option> }
+                            @foreach (var wedstrijd in Model.Wedstrijden) { <option value="@wedstrijd.Id">@wedstrijd.Naam · @wedstrijd.Datum.ToString("dd/MM/yyyy")</option> }
+                        </select>
+                    </label>
+                    <label>Wedstrijdreeks
+                        <select asp-for="ReeksId" id="ti-reeks">
+                            @if (Model.Reeksen.Count == 0) { <option value="">Geen reeksen beschikbaar</option> }
+                            @foreach (var reeks in Model.Reeksen) { <option value="@reeks.Id">@reeks.Naam · @reeks.Geslacht · @reeks.Startuur</option> }
+                        </select>
+                    </label>
+                </div>
+                <button class="ti-keuze-knop" type="submit">Toon selectie</button>
+            </form>
+            @if (Model.Reeks is not null && Model.Wedstrijd is not null)
+            {
+                <div class="ti-reeksinfo"><span>◷ &nbsp; Start om @Model.Reeks.Startuur · Inschrijven tot @Model.Wedstrijd.Deadline.ToString("dd/MM/yyyy HH:mm")</span><strong>@Model.Reeks.VrijePlaatsen plaatsen vrij</strong></div>
+            }
+            else { <div class="ti-leeg">Er zijn momenteel geen open wedstrijden met reeksen om voor in te schrijven.</div> }
+            <div class="ti-scheiding"></div>
+            <div class="ti-sectiekop"><span class="ti-nummer">2</span><div><h2>Selecteer je zwemmers</h2><p>Kies één of meerdere zwemmers uit jouw groep.</p></div></div>
+            <div class="ti-lijstkop"><span>Mijn zwemmers <strong>· @Model.Zwemmers.Count</strong></span><button type="button" class="ti-alles" id="ti-alles">Alles selecteren</button></div>
+            <form asp-action="Inschrijven" method="post" id="ti-inschrijving">
+                <input type="hidden" asp-for="WedstrijdId" /><input type="hidden" asp-for="ReeksId" />
+                @if (Model.Zwemmers.Count == 0) { <div class="ti-leeg">Er zijn geen actieve zwemmers aan jouw groep gekoppeld.</div> }
+                @foreach (var zwemmer in Model.Zwemmers)
+                {
+                    <label class="ti-zwemmer @(zwemmer.AlIngeschreven ? "ti-zwemmer-uit" : "")">
+                        <input type="checkbox" name="ZwemmerIds" value="@zwemmer.Id" data-naam="@zwemmer.Naam" checked="@(Model.ZwemmerIds.Contains(zwemmer.Id) && !zwemmer.AlIngeschreven)" disabled="@(zwemmer.AlIngeschreven || Model.Reeks == null)" />
+                        <span class="ti-avatar" aria-hidden="true">@(zwemmer.Naam.Trim().FirstOrDefault())</span>
+                        <span class="ti-zwemmer-naam"><strong>@zwemmer.Naam</strong><small>Mijn groep</small></span>
+                        <span class="ti-status">@(zwemmer.AlIngeschreven ? "Al ingeschreven" : "Beschikbaar")</span>
+                    </label>
+                }
+            </form>
+        </section>
+        <aside class="ti-paneel ti-overzicht">
+            <h2>Jouw inschrijving</h2><p>Controleer je selectie voordat je bevestigt.</p>
+            <div class="ti-overzicht-rij"><span>Wedstrijd</span><strong>@(Model.Wedstrijd?.Naam ?? "—")</strong></div>
+            <div class="ti-overzicht-rij"><span>Reeks</span><strong>@(Model.Reeks?.Naam ?? "—")</strong></div>
+            <div class="ti-overzicht-rij"><span>Deadline</span><strong>@(Model.Wedstrijd?.Deadline.ToString("dd/MM/yyyy HH:mm") ?? "—")</strong></div>
+            <div class="ti-overzicht-rij"><span>Zwemmers</span><strong id="ti-aantal">0 geselecteerd</strong></div>
+            <div class="ti-selectie"><strong>GESELECTEERDE ZWEMMERS</strong><p id="ti-namen">Je hebt nog niemand geselecteerd.</p></div>
+            <p class="ti-capaciteit-waarschuwing" id="ti-capaciteit" hidden>Er zijn niet genoeg vrije plaatsen voor deze selectie.</p>
+            <button type="submit" form="ti-inschrijving" class="ti-versturen" id="ti-versturen" data-plaatsen="@(Model.Reeks?.VrijePlaatsen ?? 0)">Zwemmers inschrijven →</button>
+            <p class="ti-mailhint">✉ &nbsp; Je zwemmers ontvangen een e-mail over hun inschrijving.</p>
+        </aside>
+    </div>
+</div>
+@section Scripts { <script src="~/js/trainer-inschrijven.js" asp-append-version="true"></script> }
