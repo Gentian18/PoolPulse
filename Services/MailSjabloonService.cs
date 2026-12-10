@@ -8,7 +8,12 @@ namespace Zwemclub.Services
             if (sjabloon == null || sjabloon.IsVerwijderd)
                 throw new InvalidOperationException($"Het e-mailsjabloon {sjabloonId} bestaat niet.");
 
-            return (MailSjablonen.VulIn(sjabloon.Onderwerp, waarden), MailSjablonen.VulIn(sjabloon.Body, waarden));
+            // Een onderwerp met regeleinden laat het versturen mislukken, dus vullen we het op één regel in.
+            var onderwerpWaarden = waarden.ToDictionary(waarde => waarde.Key, waarde => OpEenRegel(waarde.Value));
+            return (MailSjablonen.VulIn(sjabloon.Onderwerp, onderwerpWaarden), MailSjablonen.VulIn(sjabloon.Body, waarden));
         }
+
+        private static string OpEenRegel(string tekst) =>
+            string.Join(' ', tekst.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
     }
 }
