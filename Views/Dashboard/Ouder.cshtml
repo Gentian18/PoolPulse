@@ -42,6 +42,11 @@
     </div>
 
     <div class="gebruiker-dashboard-afmelden">
+        <div><strong>Samen naar de wedstrijd?</strong><p>Bekijk ritten of maak zelf een carpool aan.</p></div>
+        <a class="pp-knop pp-knop-blauw" asp-controller="Carpools" asp-action="Index">Bekijk carpools <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="gebruiker-dashboard-afmelden">
         <div><strong>Klaar voor vandaag?</strong><p>Je kunt je afmelden van je account.</p></div>
         <form asp-controller="Gebruiker" asp-action="Logout" method="post"><button type="submit">Afmelden <span aria-hidden="true">→</span></button></form>
     </div>

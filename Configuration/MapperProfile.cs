@@ -110,6 +110,26 @@ public static class MapperProfile
         Startuur = inschrijving.WedstrijdReeks.Startuur
     };
 
+    public static Carpool NaarCarpool(CarpoolToevoegenViewModel bron, string chauffeurId) => new()
+    {
+        // OuderId is de bestaande gebruikerssleutel en kan ook naar een zwemmer verwijzen.
+        OuderId = chauffeurId,
+        WedstrijdId = bron.WedstrijdId!.Value,
+        VertrekPlaats = bron.VertrekPlaats.Trim(),
+        VertrekUur = bron.VertrekUur!.Value,
+        AantalBeschikbarePlaatsen = bron.AantalBeschikbarePlaatsen!.Value
+    };
+
+    public static readonly Expression<Func<Carpool, CarpoolOverzichtViewModel>> CarpoolOverzicht = carpool => new CarpoolOverzichtViewModel
+    {
+        WedstrijdNaam = carpool.Wedstrijd.Naam,
+        WedstrijdDatum = carpool.Wedstrijd.Datum,
+        Chauffeur = (carpool.Ouder.Voornaam ?? "") + " " + (carpool.Ouder.Naam ?? ""),
+        VertrekPlaats = carpool.VertrekPlaats,
+        VertrekUur = carpool.VertrekUur,
+        AantalBeschikbarePlaatsen = carpool.AantalBeschikbarePlaatsen
+    };
+
     public static Plaats NaarPlaats(WedstrijdToevoegenViewModel bron) => new()
     {
         Naam = bron.PlaatsNaam, Straat = bron.Straat, HuisNummer = bron.HuisNummer,
@@ -136,6 +156,7 @@ public static class MapperProfile
 
     public static readonly Expression<Func<Wedstrijd, WedstrijdDetailsViewModel>> PubliekeDetails = wedstrijd => new WedstrijdDetailsViewModel
     {
+        Id = wedstrijd.Id,
         Naam = wedstrijd.Naam,
         Datum = wedstrijd.Datum,
         Locatie = wedstrijd.Plaats.Naam,

@@ -17,6 +17,14 @@
         <div class="pp-hero-badge" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN AAN DE START</small></span></div>
     </section>
 
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="gebruiker-dashboard-afmelden carpool-wedstrijd-link">
+            <div><strong>Samen naar deze wedstrijd?</strong><p>Bekijk de beschikbare carpools.</p></div>
+            <a class="pp-knop pp-knop-blauw" asp-controller="Carpools" asp-action="Index" asp-route-wedstrijdId="@Model.Id">Bekijk carpools <span aria-hidden="true">→</span></a>
+        </div>
+    }
+
     <section class="pp-sectie" aria-labelledby="reeksen-titel">
         <div class="pp-sectiekop">
             <div><p class="pp-kicker"><span></span> AAN DE START</p><h2 id="reeksen-titel">Reeksen en deelnemers<span>.</span></h2><p>Bekijk de definitief bevestigde deelnemers en hun resultaten zodra die beschikbaar zijn.</p></div>
