@@ -49,7 +49,7 @@ public class TrainerInschrijvingenController(
                 ModelState.AddModelError("", "Deze reeks bestaat niet meer of de inschrijfdeadline is verstreken.");
 
             zwemmers = await context.TrainerGroepen.Where(g => g.TrainerId == trainerId &&
-                    g.DatumVanaf <= vandaag && g.DatumTot >= vandaag && ids.Contains(g.ZwemmerId) &&
+                    g.DatumVanaf <= vandaag && g.DatumTot > vandaag && ids.Contains(g.ZwemmerId) &&
                     g.Zwemmer.IsActief && g.Zwemmer.IsVerwijderd != true)
                 .Select(g => g.Zwemmer).Distinct().ToListAsync();
             if (zwemmers.Count != ids.Count)
@@ -125,7 +125,7 @@ public class TrainerInschrijvingenController(
         ModelState.Remove(nameof(model.WedstrijdId));
         ModelState.Remove(nameof(model.ReeksId));
         model.Zwemmers = await context.TrainerGroepen.AsNoTracking()
-            .Where(g => g.TrainerId == trainerId && g.DatumVanaf <= vandaag && g.DatumTot >= vandaag &&
+            .Where(g => g.TrainerId == trainerId && g.DatumVanaf <= vandaag && g.DatumTot > vandaag &&
                 g.Zwemmer.IsActief && g.Zwemmer.IsVerwijderd != true)
             .Select(g => g.Zwemmer).Distinct().OrderBy(z => z.Naam).ThenBy(z => z.Voornaam)
             .Select(MapperProfile.InschrijvingZwemmer).ToListAsync();

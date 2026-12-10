@@ -1,0 +1,30 @@
+@model Zwemclub.ViewModels.EmailSjabloonFormulierViewModel
+@{ ViewData["Title"] = "Sjabloon aanpassen"; }
+<div class="reeksen-beheer">
+    <div class="reeksen-beheer-kruimel"><a asp-action="Index">E-mailbeheer</a> / <strong>@Model.Naam</strong></div>
+    <header class="reeksen-beheer-hero"><div><p class="reeksen-beheer-label">E-mailbeheer</p><h1>@Model.Naam</h1><p>@Model.Omschrijving</p></div><a class="reeksen-beheer-hero-terug" asp-action="Index">← Terug naar e-mailbeheer</a></header>
+    <section class="reeksen-beheer-formulier" aria-labelledby="formulier-titel">
+        <h2 id="formulier-titel">Inhoud van de e-mail</h2>
+        <p>Gebruik de velden hieronder om gegevens automatisch in te vullen. Verplichte velden moeten in het onderwerp of de inhoud staan.</p>
+        <div class="email-beheer-velden" aria-label="Beschikbare velden">
+            @foreach (var veld in Model.Velden)
+            {
+                var verplicht = Model.VerplichteVelden.Contains(veld);
+                <span class="email-beheer-veld @(verplicht ? "email-beheer-veld-verplicht" : "")"><code>@MailSjablonen.Veld(veld)</code>@if (verplicht) {<small>verplicht</small>}</span>
+            }
+        </div>
+        <form asp-action="Aanpassen" asp-route-id="@Model.Id" method="post" id="sjabloon-formulier" data-verplichte-velden="@string.Join(",", Model.VerplichteVelden)">
+            <div asp-validation-summary="ModelOnly" class="reeksen-beheer-fout" role="alert"></div>
+            <p id="sjabloon-waarschuwing" class="email-beheer-waarschuwing" aria-live="polite" hidden></p>
+            <div class="reeksen-beheer-grid">
+                <div class="reeksen-beheer-veld reeks-breed"><label asp-for="Onderwerp"></label><input asp-for="Onderwerp" /><span asp-validation-for="Onderwerp" class="reeksen-beheer-fout"></span></div>
+                <div class="reeksen-beheer-veld reeks-breed"><label asp-for="Body"></label><textarea asp-for="Body" rows="12"></textarea><span asp-validation-for="Body" class="reeksen-beheer-fout"></span></div>
+            </div>
+            <div class="reeksen-beheer-acties"><a class="reeksen-beheer-secundair" asp-action="Index">Annuleren</a><button class="reeksen-beheer-knop" type="submit">Sjabloon opslaan</button></div>
+        </form>
+    </section>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/email-beheer.js" asp-append-version="true"></script>
+}

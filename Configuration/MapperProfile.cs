@@ -189,7 +189,7 @@ public static class MapperProfile
             {
                 Naam = reeks.ReeksType.Naam, Geslacht = reeks.Geslacht.Naam, Startuur = reeks.Startuur,
                 Deelnemers = reeks.Inschrijvingen
-                    .Where(inschrijving => inschrijving.DatumDefinitief != null && inschrijving.DatumAnnulatie == null && !inschrijving.IsVerwijderd && inschrijving.Zwemmer.IsVerwijderd != true)
+                    .Where(inschrijving => inschrijving.DatumDefinitief != null && inschrijving.DatumAnnulatie == null && !inschrijving.IsVerwijderd && inschrijving.Zwemmer.IsVerwijderd != true && inschrijving.Zwemmer.IsActief)
                     .OrderBy(inschrijving => inschrijving.Zwemmer.Naam).ThenBy(inschrijving => inschrijving.Zwemmer.Voornaam)
                     .Select(inschrijving => new DeelnemerViewModel
                     {
@@ -197,5 +197,63 @@ public static class MapperProfile
                         BehaaldeTijd = inschrijving.BehaaldeTijd, BehaaldePlaats = inschrijving.BehaaldePlaats
                     }).ToList()
             }).ToList()
+    };
+
+    public static EmailSjabloonOverzichtViewModel NaarEmailSjabloonOverzicht(Mail mail, MailSjabloonDefinitie definitie) => new()
+    {
+        Id = mail.Id, Naam = mail.Naam, Omschrijving = definitie.Omschrijving, Onderwerp = mail.Onderwerp,
+        OntbrekendeVelden = MailSjablonen.OntbrekendeVelden(definitie, mail.Onderwerp, mail.Body)
+    };
+
+    public static EmailSjabloonFormulierViewModel NaarEmailSjabloonFormulier(Mail mail, MailSjabloonDefinitie definitie) => new EmailSjabloonFormulierViewModel
+    {
+        Id = mail.Id, Onderwerp = mail.Onderwerp, Body = mail.Body
+    }.MetDefinitie(mail, definitie);
+
+    public static EmailSjabloonFormulierViewModel MetDefinitie(this EmailSjabloonFormulierViewModel formulier, Mail mail, MailSjabloonDefinitie definitie)
+    {
+        formulier.Naam = mail.Naam;
+        formulier.Omschrijving = definitie.Omschrijving;
+        formulier.Velden = definitie.Velden;
+        formulier.VerplichteVelden = definitie.VerplichteVelden;
+        return formulier;
+    }
+
+    public static void WerkEmailSjabloonBij(EmailSjabloonFormulierViewModel bron, Mail doel)
+    {
+        doel.Onderwerp = bron.Onderwerp.Trim();
+        doel.Body = bron.Body.Trim();
+    }
+
+    public static ZwemmerOverzichtViewModel NaarZwemmerOverzicht(Gebruiker bron, bool zitInMijnGroep) => new()
+    {
+        Id = bron.Id,
+        Voornaam = bron.Voornaam,
+        Naam = bron.Naam,
+        Geboortedatum = bron.Geboortedatum,
+        IsActief = bron.IsActief,
+        ZitInMijnGroep = zitInMijnGroep
+    };
+
+    public static ZwemmerDetailsViewModel NaarZwemmerDetails(Gebruiker bron, bool zitInMijnGroep) => new()
+    {
+        Id = bron.Id,
+        Voornaam = bron.Voornaam,
+        Naam = bron.Naam,
+        Geboortedatum = bron.Geboortedatum,
+        FederatieNummer = bron.FederatieNummer,
+        ProfielFoto = bron.ProfielFoto,
+        IsActief = bron.IsActief,
+        ZitInMijnGroep = zitInMijnGroep
+    };
+
+    public static TrainerHistoriekViewModel NaarTrainerHistoriek(TrainerGroep koppeling, Gebruiker? trainer, bool isHuidigeKoppeling) => new()
+    {
+        TrainerId = koppeling.TrainerId,
+        Voornaam = trainer?.Voornaam,
+        Naam = trainer?.Naam,
+        DatumVanaf = koppeling.DatumVanaf,
+        DatumTot = koppeling.DatumTot,
+        IsHuidigeKoppeling = isHuidigeKoppeling
     };
 }

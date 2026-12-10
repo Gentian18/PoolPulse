@@ -21,6 +21,7 @@ builder.Services.Configure<WachtwoordResetTokenOptions>(options =>
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IEmailService, EmailService>();
+builder.Services.AddScoped<IMailSjabloonService, MailSjabloonService>();
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -28,6 +29,11 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Home/ToegangGeweigerd";
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
 });
+
+builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+    {
+        options.ValidationInterval = TimeSpan.Zero;
+    });
 
 var app = builder.Build();
 
