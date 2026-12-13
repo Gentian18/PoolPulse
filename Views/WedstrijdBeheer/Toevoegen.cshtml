@@ -1,154 +1,47 @@
 @model Zwemclub.ViewModels.WedstrijdToevoegenViewModel
-
 @{
     ViewData["Title"] = "Wedstrijd toevoegen";
 }
 
-<div class="toevoegen-pagina">
-    <div class="toevoegen-kruimelpad">
-        Beheer / Wedstrijden / <strong>Toevoegen</strong>
-    </div>
+<div class="wb-page wb-create-page">
+    <nav class="wb-breadcrumb" aria-label="Kruimelpad"><a asp-controller="Dashboard" asp-action="Index">Dashboard</a><span aria-hidden="true">/</span><a asp-action="Index">Wedstrijdbeheer</a><span aria-hidden="true">/</span><span>Wedstrijd toevoegen</span></nav>
+    <header class="wb-hero wb-hero-create">
+        <div class="wb-hero-content"><p class="wb-eyebrow"><span></span> WEDSTRIJDBEHEER</p><h1>Een nieuwe start <em>begint hier.</em></h1><p>Voeg een wedstrijd toe en breng je zwemclub samen aan de start.</p><a asp-action="Index" class="wb-button wb-button-outline"><span aria-hidden="true">←</span> Terug naar wedstrijden</a></div>
+        <div class="wb-hero-image" aria-hidden="true"></div><div class="wb-hero-badge" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN AAN DE START</small></span></div>
+    </header>
 
-    <div class="toevoegen-hero">
-        <div>
-            <div class="toevoegen-label">
-                Wedstrijdbeheer
-            </div>
-
-            <h1 class="toevoegen-titel">
-                Wedstrijd toevoegen
-            </h1>
-
-            <p class="toevoegen-ondertitel">
-                Vul de wedstrijdgegevens en de locatie in.
-            </p>
+    <div class="wb-section-heading"><div><p class="wb-kicker">NIEUWE WEDSTRIJD</p><h2>Wedstrijd toevoegen<span>.</span></h2><p>Vul de wedstrijdgegevens en de locatie in.</p></div></div>
+    <form asp-controller="WedstrijdBeheer" asp-action="Toevoegen" method="post" id="wedstrijd-toevoegen-formulier" class="wb-create-layout">
+        <div class="wb-create-main">
+            <section class="wb-card wb-form-card" aria-labelledby="wedstrijdgegevens-titel">
+                <div class="wb-card-heading"><span class="wb-step">01</span><div><p class="wb-kicker">DE BASIS</p><h3 id="wedstrijdgegevens-titel">Wedstrijdgegevens</h3><p>De belangrijkste informatie over de wedstrijd.</p></div></div>
+                <div class="wb-form-fields">
+                    <div class="wb-field wb-field-full"><label asp-for="Naam"></label><input asp-for="Naam" placeholder="Bijv. Zomermeeting" /><span asp-validation-for="Naam" class="wb-field-error"></span></div>
+                    <div class="wb-field"><label asp-for="Datum"></label><input asp-for="Datum" type="date" /><span asp-validation-for="Datum" class="wb-field-error"></span></div>
+                    <div class="wb-field"><label asp-for="DeadlineInschrijven"></label><input asp-for="DeadlineInschrijven" type="datetime-local" /><span asp-validation-for="DeadlineInschrijven" class="wb-field-error"></span></div>
+                    <div class="wb-field wb-field-full"><label asp-for="UrlWedstrijd"></label><input asp-for="UrlWedstrijd" type="url" placeholder="https://voorbeeld.be/wedstrijd" /><span asp-validation-for="UrlWedstrijd" class="wb-field-error"></span></div>
+                </div>
+            </section>
+            <section class="wb-card wb-form-card" aria-labelledby="locatie-titel">
+                <div class="wb-card-heading"><span class="wb-step wb-step-aqua">02</span><div><p class="wb-kicker">OP WEG NAAR DE START</p><h3 id="locatie-titel">Locatie</h3><p>Waar vindt de wedstrijd plaats?</p></div></div>
+                <div class="wb-form-fields">
+                    <div class="wb-field wb-field-full"><label asp-for="PlaatsNaam"></label><input asp-for="PlaatsNaam" placeholder="Bijv. Sportoase Leuven" /><span asp-validation-for="PlaatsNaam" class="wb-field-error"></span></div>
+                    <div class="wb-field"><label asp-for="Straat"></label><input asp-for="Straat" placeholder="Bijv. Philipssite" /><span asp-validation-for="Straat" class="wb-field-error"></span></div>
+                    <div class="wb-field"><label asp-for="HuisNummer"></label><input asp-for="HuisNummer" placeholder="Bijv. 6" /><span asp-validation-for="HuisNummer" class="wb-field-error"></span></div>
+                    <div class="wb-field"><label asp-for="Postcode"></label><input asp-for="Postcode" placeholder="Bijv. 3001" /><span asp-validation-for="Postcode" class="wb-field-error"></span></div>
+                    <div class="wb-field"><label asp-for="Gemeente"></label><input asp-for="Gemeente" placeholder="Bijv. Leuven" /><span asp-validation-for="Gemeente" class="wb-field-error"></span></div>
+                    <div class="wb-field wb-field-full"><label asp-for="Land"></label><input asp-for="Land" /><span asp-validation-for="Land" class="wb-field-error"></span></div>
+                </div>
+            </section>
         </div>
-
-        <a asp-controller="WedstrijdBeheer"
-           asp-action="Index"
-           class="toevoegen-terug">
-            ← Terug naar overzicht
-        </a>
-    </div>
-
-    <form asp-controller="WedstrijdBeheer"
-          asp-action="Toevoegen"
-          method="post"
-          id="wedstrijd-toevoegen-formulier"
-          class="toevoegen-formulier">
-
-        <section class="toevoegen-sectie">
-            <div class="toevoegen-sectie-header">
-                <div class="toevoegen-nummer">01</div>
-
-                <div>
-                    <h2>Wedstrijdgegevens</h2>
-                    <p>De belangrijkste informatie over de wedstrijd.</p>
-                </div>
-            </div>
-
-            <div class="toevoegen-veld">
-                <label asp-for="Naam"></label>
-                <input asp-for="Naam" placeholder="Bijv. Zomermeeting" />
-                <span asp-validation-for="Naam"
-                      class="toevoegen-fout"></span>
-            </div>
-
-            <div class="toevoegen-grid">
-                <div class="toevoegen-veld">
-                    <label asp-for="Datum"></label>
-                    <input asp-for="Datum" type="date" />
-                    <span asp-validation-for="Datum"
-                          class="toevoegen-fout"></span>
-                </div>
-
-                <div class="toevoegen-veld">
-                    <label asp-for="DeadlineInschrijven"></label>
-                    <input asp-for="DeadlineInschrijven" type="datetime-local" />
-                    <span asp-validation-for="DeadlineInschrijven"
-                          class="toevoegen-fout"></span>
-                </div>
-            </div>
-
-            <div class="toevoegen-veld">
-                <label asp-for="UrlWedstrijd"></label>
-                <input asp-for="UrlWedstrijd"
-                       type="url"
-                       placeholder="https://voorbeeld.be/wedstrijd" />
-                <span asp-validation-for="UrlWedstrijd"
-                      class="toevoegen-fout"></span>
-            </div>
-        </section>
-
-        <section class="toevoegen-sectie">
-            <div class="toevoegen-sectie-header">
-                <div class="toevoegen-nummer">02</div>
-
-                <div>
-                    <h2>Locatie</h2>
-                    <p>Waar vindt de wedstrijd plaats?</p>
-                </div>
-            </div>
-
-            <div class="toevoegen-veld">
-                <label asp-for="PlaatsNaam"></label>
-                <input asp-for="PlaatsNaam" placeholder="Bijv. Sportoase Leuven" />
-                <span asp-validation-for="PlaatsNaam"
-                      class="toevoegen-fout"></span>
-            </div>
-
-            <div class="toevoegen-grid">
-                <div class="toevoegen-veld">
-                    <label asp-for="Straat"></label>
-                    <input asp-for="Straat" placeholder="Bijv. Philipssite" />
-                    <span asp-validation-for="Straat"
-                          class="toevoegen-fout"></span>
-                </div>
-
-                <div class="toevoegen-veld">
-                    <label asp-for="HuisNummer"></label>
-                    <input asp-for="HuisNummer" placeholder="Bijv. 6" />
-                    <span asp-validation-for="HuisNummer"
-                          class="toevoegen-fout"></span>
-                </div>
-            </div>
-
-            <div class="toevoegen-grid">
-                <div class="toevoegen-veld">
-                    <label asp-for="Postcode"></label>
-                    <input asp-for="Postcode" placeholder="Bijv. 3001" />
-                    <span asp-validation-for="Postcode"
-                          class="toevoegen-fout"></span>
-                </div>
-
-                <div class="toevoegen-veld">
-                    <label asp-for="Gemeente"></label>
-                    <input asp-for="Gemeente" placeholder="Bijv. Leuven" />
-                    <span asp-validation-for="Gemeente"
-                          class="toevoegen-fout"></span>
-                </div>
-            </div>
-
-            <div class="toevoegen-veld">
-                <label asp-for="Land"></label>
-                <input asp-for="Land" />
-                <span asp-validation-for="Land"
-                      class="toevoegen-fout"></span>
-            </div>
-        </section>
-
-        <div class="toevoegen-acties">
-            <a asp-controller="WedstrijdBeheer"
-               asp-action="Index"
-               class="toevoegen-knop toevoegen-knop-licht">
-                Annuleren
-            </a>
-
-            <button type="submit" class="toevoegen-knop" id="wedstrijd-toevoegen-knop">
-                Wedstrijd toevoegen
-            </button>
-        </div>
-        <p class="toevoegen-status" id="wedstrijd-toevoegen-status" role="status" aria-live="polite" hidden></p>
+        <aside class="wb-card wb-create-aside" aria-labelledby="klaar-titel">
+            <span class="wb-aside-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v16H5zM8 3v4M16 3v4M8 12l2 2 5-5"/></svg></span>
+            <p class="wb-kicker">BIJNA KLAAR</p><h3 id="klaar-titel">Klaar voor de start?</h3><p>Controleer de wedstrijd- en locatiegegevens voordat je de wedstrijd toevoegt.</p>
+            <div class="wb-aside-note"><span aria-hidden="true">✦</span><p>Na het toevoegen kun je de wedstrijdreeksen beheren via de wedstrijddetails.</p></div>
+            <button type="submit" class="wb-button wb-button-blue wb-submit" id="wedstrijd-toevoegen-knop">Wedstrijd toevoegen <span aria-hidden="true">→</span></button>
+            <a asp-action="Index" class="wb-cancel">Annuleren</a>
+            <p class="wb-form-status" id="wedstrijd-toevoegen-status" role="status" aria-live="polite" hidden></p>
+        </aside>
     </form>
 </div>
 

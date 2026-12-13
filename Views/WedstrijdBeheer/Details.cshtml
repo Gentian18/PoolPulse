@@ -1,171 +1,52 @@
 @model Zwemclub.Models.Wedstrijd
-
 @{
     ViewData["Title"] = "Wedstrijddetails";
-
     var plaats = ViewData["Plaats"] as Zwemclub.Models.Plaats;
     var reeksen = ViewData["Reeksen"] as List<Zwemclub.ViewModels.WedstrijdReeksOverzichtViewModel> ?? [];
 }
 
-<div class="details-pagina">
-    <div class="details-kruimelpad">
-        Beheer / Wedstrijden / <strong>Details</strong>
-    </div>
-
-    <div class="details-hero">
-        <div class="details-hero-inhoud">
-            <div class="details-label">
-                Wedstrijddetails
-            </div>
-
-            <h1 class="details-titel">
-                @Model.Naam
-            </h1>
-
-            <p class="details-ondertitel">
-                Bekijk hier de wedstrijdgegevens en de locatie.
-            </p>
+<div class="wb-page wb-details-page">
+    <nav class="wb-breadcrumb" aria-label="Kruimelpad"><a asp-controller="Dashboard" asp-action="Index">Dashboard</a><span aria-hidden="true">/</span><a asp-action="Index">Wedstrijdbeheer</a><span aria-hidden="true">/</span><span>Details</span></nav>
+    <header class="wb-hero wb-hero-detail">
+        <div class="wb-hero-content">
+            <p class="wb-eyebrow"><span></span> WEDSTRIJDDETAILS</p>
+            <h1>@Model.Naam<span class="wb-hero-dot">.</span></h1>
+            <p class="wb-hero-meta"><span>◷ &nbsp; @Model.Datum.ToString("dd/MM/yyyy")</span>@if (plaats != null) { <span>⌖ &nbsp; @plaats.Gemeente</span> }</p>
+            <a asp-action="Index" class="wb-button wb-button-outline"><span aria-hidden="true">←</span> Terug naar wedstrijden</a>
         </div>
+        <div class="wb-hero-image" aria-hidden="true"></div>
+        <div class="wb-hero-badge" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN AAN DE START</small></span></div>
+    </header>
 
-        <a asp-controller="WedstrijdBeheer"
-           asp-action="Index"
-           class="details-terug">
-            ← Terug naar overzicht
-        </a>
-    </div>
-
-    <div class="details-inhoud">
-        <section class="details-paneel">
-            <div class="details-paneel-header">
-                <div class="details-nummer">01</div>
-
-                <div>
-                    <h2>Wedstrijdgegevens</h2>
-                    <p>Datum, deadline en wedstrijdlink</p>
-                </div>
-            </div>
-
-            <div class="details-datumkaart">
-                <div class="details-datumblok">
-                    <span class="details-dag">
-                        @Model.Datum.ToString("dd")
-                    </span>
-
-                    <span class="details-maand">
-                        @Model.Datum.ToString("MMM")
-                    </span>
-                </div>
-
-                <div class="details-datumtekst">
-                    <span>Datum wedstrijd</span>
-
-                    <strong>
-                        @Model.Datum.ToString("dd/MM/yyyy")
-                    </strong>
-                </div>
-            </div>
-
-            <div class="details-velden">
-                <div class="details-veld details-veld-breed">
-                    <span>Deadline inschrijving</span>
-
-                    <strong>
-                        @Model.DeadlineInschrijven.ToString("dd/MM/yyyy HH:mm")
-                    </strong>
-                </div>
-
-                <div class="details-veld details-veld-breed">
-                    <span>Wedstrijdlink</span>
-
-                    @if (string.IsNullOrWhiteSpace(Model.UrlWedstrijd))
-                    {
-                        <strong>Geen link beschikbaar</strong>
-                    }
-                    else
-                    {
-                        <strong>@Model.UrlWedstrijd</strong>
-                    }
-                </div>
-            </div>
+    <div class="wb-section-heading"><div><p class="wb-kicker">ALLES OP ÉÉN PLEK</p><h2>Wedstrijdinformatie<span>.</span></h2><p>Alle gegevens van deze wedstrijd op een rij.</p></div></div>
+    <div class="wb-detail-grid">
+        <section class="wb-card wb-detail-card" aria-labelledby="wedstrijdgegevens-titel">
+            <div class="wb-card-heading"><span class="wb-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h8"/></svg></span><div><p class="wb-kicker">OP DE PLANNING</p><h3 id="wedstrijdgegevens-titel">Wedstrijdgegevens</h3></div><span class="wb-card-number" aria-hidden="true">01</span></div>
+            <div class="wb-detail-date"><time class="wb-date wb-date-large" datetime="@Model.Datum.ToString("yyyy-MM-dd")"><strong>@Model.Datum.ToString("dd")</strong><span>@Model.Datum.ToString("MMM")</span></time><div><span>Datum wedstrijd</span><strong>@Model.Datum.ToString("dd/MM/yyyy")</strong></div></div>
+            <dl class="wb-facts"><div><dt>Deadline inschrijving</dt><dd>@Model.DeadlineInschrijven.ToString("dd/MM/yyyy HH:mm")</dd></div><div><dt>Wedstrijdlink</dt><dd class="wb-break">@(string.IsNullOrWhiteSpace(Model.UrlWedstrijd) ? "Geen link beschikbaar" : Model.UrlWedstrijd)</dd></div></dl>
         </section>
-
-        <section class="details-paneel">
-            <div class="details-paneel-header">
-                <div class="details-nummer">02</div>
-
-                <div>
-                    <h2>Locatie</h2>
-                    <p>Waar de wedstrijd plaatsvindt</p>
-                </div>
-            </div>
-
-            @if (plaats == null)
-            {
-                <p class="details-opmerking">
-                    Er is geen locatie gevonden voor deze wedstrijd.
-                </p>
-            }
+        <section class="wb-card wb-detail-card" aria-labelledby="locatie-titel">
+            <div class="wb-card-heading"><span class="wb-card-icon wb-card-icon-aqua" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><p class="wb-kicker">OP WEG NAAR DE START</p><h3 id="locatie-titel">Locatie</h3></div><span class="wb-card-number" aria-hidden="true">02</span></div>
+            @if (plaats == null) { <p class="wb-location-empty">Er is geen locatie gevonden voor deze wedstrijd.</p> }
             else
             {
-                <div class="details-veld">
-                    <span>Naam locatie</span>
-                    <strong>@plaats.Naam</strong>
-                </div>
-
-                <div class="details-scheiding"></div>
-
-                <div class="details-velden">
-                    <div class="details-veld details-veld-breed">
-                        <span>Adres</span>
-                        <strong>@plaats.Straat @plaats.HuisNummer</strong>
-                    </div>
-
-                    <div class="details-veld">
-                        <span>Gemeente</span>
-                        <strong>@plaats.Postcode @plaats.Gemeente</strong>
-                    </div>
-
-                    <div class="details-veld">
-                        <span>Land</span>
-
-                        @if (string.IsNullOrWhiteSpace(plaats.Land))
-                        {
-                            <strong>Niet opgegeven</strong>
-                        }
-                        else
-                        {
-                            <strong>@plaats.Land</strong>
-                        }
-                    </div>
-                </div>
+                <div class="wb-location-name"><span>NAAM LOCATIE</span><strong>@plaats.Naam</strong></div>
+                <dl class="wb-facts"><div><dt>Adres</dt><dd>@plaats.Straat @plaats.HuisNummer</dd></div><div><dt>Gemeente</dt><dd>@plaats.Postcode @plaats.Gemeente</dd></div><div><dt>Land</dt><dd>@(string.IsNullOrWhiteSpace(plaats.Land) ? "Niet opgegeven" : plaats.Land)</dd></div></dl>
             }
         </section>
     </div>
-    <section class="reeksen-beheer-paneel" aria-labelledby="reeksen-beheer-titel">
-        <div class="reeksen-beheer-kop">
-            <div><h2 id="reeksen-beheer-titel">Wedstrijdreeksen</h2><p>@reeksen.Count @(reeksen.Count == 1 ? "reeks" : "reeksen") bij deze wedstrijd</p></div>
-            @if (User.IsInRole("Voorzitter"))
-            {
-                <a class="reeksen-beheer-knop" asp-controller="WedstrijdReeksen" asp-action="Index" asp-route-wedstrijdId="@Model.Id">Reeksen beheren <span aria-hidden="true">→</span></a>
-            }
-        </div>
-        @if (!User.IsInRole("Voorzitter"))
-        {
-            <p class="reeksen-beheer-toegang">Alleen de voorzitter kan reeksen toevoegen of aanpassen. Meld je aan met een voorzitteraccount om reeksen te beheren.</p>
-        }
-        @if (reeksen.Count == 0)
-        {
-            <div class="reeksen-beheer-leeg">Er zijn nog geen reeksen toegevoegd.</div>
-        }
+
+    <section class="wb-series wb-card" aria-labelledby="reeksen-beheer-titel">
+        <div class="wb-series-heading"><div><p class="wb-kicker">KLAAR VOOR DE START</p><h2 id="reeksen-beheer-titel">Wedstrijdreeksen<span>.</span></h2><p>@reeksen.Count @(reeksen.Count == 1 ? "reeks" : "reeksen") bij deze wedstrijd</p></div>@if (User.IsInRole("Voorzitter")) { <a class="wb-button wb-button-blue" asp-controller="WedstrijdReeksen" asp-action="Index" asp-route-wedstrijdId="@Model.Id">Reeksen beheren <span aria-hidden="true">→</span></a> }</div>
+        @if (!User.IsInRole("Voorzitter")) { <p class="wb-series-notice">Alleen de voorzitter kan reeksen toevoegen of aanpassen. Meld je aan met een voorzitteraccount om reeksen te beheren.</p> }
+        @if (reeksen.Count == 0) { <div class="wb-series-empty">Er zijn nog geen reeksen toegevoegd.</div> }
         else
         {
-            @foreach (var reeks in reeksen)
-            {
-                <div class="reeksen-beheer-rij">
-                    <div class="reeksen-beheer-tijd">@reeks.Startuur</div>
-                    <div class="reeksen-beheer-info"><h3>@reeks.Type</h3><p>@reeks.Geslacht · maximaal @reeks.Capaciteit deelnemers</p></div>
-                </div>
-            }
+            <div class="wb-series-list">@foreach (var reeks in reeksen) { <div class="wb-series-row"><span class="wb-series-time">@reeks.Startuur</span><div><h3>@reeks.Type</h3><p>@reeks.Geslacht · maximaal @reeks.Capaciteit deelnemers</p></div><span class="wb-series-arrow" aria-hidden="true">↗</span></div> }</div>
         }
     </section>
+    @if (User.IsInRole("Voorzitter"))
+    {
+        <div class="wb-delete-action"><a asp-controller="WedstrijdVerwijderen" asp-action="Index" asp-route-id="@Model.Id" class="wb-button wb-button-danger-outline">Wedstrijd verwijderen</a></div>
+    }
 </div>

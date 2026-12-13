@@ -1,0 +1,32 @@
+@model Zwemclub.Models.Wedstrijd
+@{
+    ViewData["Title"] = "Wedstrijd verwijderen";
+    var inschrijvingen = (int)(ViewData["ActieveInschrijvingen"] ?? 0);
+    var carpools = (int)(ViewData["ActieveCarpools"] ?? 0);
+    var kanVerwijderen = inschrijvingen == 0 && carpools == 0;
+}
+
+<div class="wb-page">
+    <nav class="wb-breadcrumb" aria-label="Kruimelpad"><a asp-controller="Dashboard" asp-action="Index">Dashboard</a><span aria-hidden="true">/</span><a asp-controller="WedstrijdBeheer" asp-action="Index">Wedstrijdbeheer</a><span aria-hidden="true">/</span><a asp-controller="WedstrijdBeheer" asp-action="Details" asp-route-id="@Model.Id">Wedstrijddetails</a><span aria-hidden="true">/</span><span>Verwijderen</span></nav>
+    <header class="wb-hero wb-hero-detail">
+        <div class="wb-hero-content"><p class="wb-eyebrow"><span></span> WEDSTRIJDBEHEER</p><h1>Wedstrijd <em>verwijderen.</em></h1><p>Controleer de gegevens voordat je verdergaat.</p><a asp-controller="WedstrijdBeheer" asp-action="Details" asp-route-id="@Model.Id" class="wb-button wb-button-outline"><span aria-hidden="true">←</span> Terug naar wedstrijddetails</a></div>
+        <div class="wb-hero-image" aria-hidden="true"></div>
+    </header>
+
+    <section class="wb-card wb-delete-card" aria-labelledby="verwijderen-titel">
+        <p class="wb-kicker">CONTROLEER JE KEUZE</p>
+        <h2 id="verwijderen-titel">@Model.Naam</h2>
+        <p>Wedstrijddatum: <strong>@Model.Datum.ToString("dd/MM/yyyy")</strong></p>
+        @if (TempData["VerwijderFout"] is string fout) { <div class="alert alert-danger" role="alert">@fout</div> }
+        @if (!kanVerwijderen)
+        {
+            <div class="wb-delete-warning" role="status">Deze wedstrijd kan niet verwijderd worden: er zijn @inschrijvingen actieve inschrijving(en) en @carpools aankomende carpool(s) gekoppeld.</div>
+        }
+        else
+        {
+            <p>De wedstrijd en haar reeksen verdwijnen uit de overzichten. De gegevens blijven bewaard in de databank.</p>
+            <form asp-action="Bevestigen" asp-route-id="@Model.Id" method="post"><button type="submit" class="wb-button wb-button-danger">Ja, wedstrijd verwijderen</button></form>
+        }
+        <a asp-controller="WedstrijdBeheer" asp-action="Details" asp-route-id="@Model.Id" class="wb-button wb-button-light">Annuleren</a>
+    </section>
+</div>
