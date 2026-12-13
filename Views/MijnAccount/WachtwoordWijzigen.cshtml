@@ -1,0 +1,48 @@
+@model Zwemclub.ViewModels.WachtwoordWijzigenViewModel
+@{
+    ViewData["Title"] = "Wachtwoord wijzigen";
+}
+
+<div class="profiel-pagina wachtwoord-wijzigen">
+    <a class="profiel-terug" asp-action="Index"><span aria-hidden="true">←</span> Terug naar mijn gegevens</a>
+
+    <header class="profiel-hero">
+        <div class="profiel-hero-inhoud">
+            <p class="profiel-label"><span></span> MIJN ACCOUNT</p>
+            <h1>Jouw account, <em>veilig onderweg.</em></h1>
+            <p>Wijzig eenvoudig het wachtwoord van je PoolPulse-account.</p>
+        </div>
+        <div class="profiel-hero-golven" aria-hidden="true">
+            <svg viewBox="0 0 400 180" preserveAspectRatio="none"><path d="M-20 90 C60 30 110 150 200 90 S340 30 420 90"/><path d="M-20 110 C60 50 110 170 200 110 S340 50 420 110"/><path d="M-20 130 C60 70 110 190 200 130 S340 70 420 130"/></svg>
+        </div>
+    </header>
+
+    <div class="wachtwoord-wijzigen-indeling">
+        <section class="profiel-kaart" aria-labelledby="wachtwoord-titel">
+            <div class="profiel-kaart-kop">
+                <div><p class="profiel-kop-label">BEVEILIGING</p><h2 id="wachtwoord-titel">Wachtwoord wijzigen</h2><p>Vul je huidige wachtwoord in en kies een nieuw wachtwoord.</p></div>
+                <span class="profiel-kop-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span>
+            </div>
+            <form asp-action="WachtwoordWijzigen" method="post" class="profiel-formulier">
+                <div asp-validation-summary="ModelOnly" class="profiel-fout" role="alert"></div>
+                <fieldset class="profiel-veldgroep wachtwoord-velden">
+                    <legend>Wachtwoord</legend>
+                    <div class="profiel-veld"><label asp-for="HuidigWachtwoord"></label><div class="wachtwoord-invoer"><input asp-for="HuidigWachtwoord" autocomplete="current-password" /><button type="button" class="wachtwoord-tonen" data-password-toggle="HuidigWachtwoord" aria-controls="HuidigWachtwoord" aria-label="Wachtwoord tonen" aria-pressed="false" hidden>Tonen</button></div><span asp-validation-for="HuidigWachtwoord" class="profiel-fout"></span></div>
+                    <div class="profiel-veld"><label asp-for="NieuwWachtwoord"></label><div class="wachtwoord-invoer"><input asp-for="NieuwWachtwoord" autocomplete="new-password" /><button type="button" class="wachtwoord-tonen" data-password-toggle="NieuwWachtwoord" aria-controls="NieuwWachtwoord" aria-label="Wachtwoord tonen" aria-pressed="false" hidden>Tonen</button></div><span asp-validation-for="NieuwWachtwoord" class="profiel-fout"></span></div>
+                    <div class="profiel-veld"><label asp-for="BevestigWachtwoord"></label><div class="wachtwoord-invoer"><input asp-for="BevestigWachtwoord" autocomplete="new-password" /><button type="button" class="wachtwoord-tonen" data-password-toggle="BevestigWachtwoord" aria-controls="BevestigWachtwoord" aria-label="Wachtwoord tonen" aria-pressed="false" hidden>Tonen</button></div><span asp-validation-for="BevestigWachtwoord" class="profiel-fout"></span></div>
+                </fieldset>
+                <div class="profiel-acties"><a class="wachtwoord-annuleren" asp-action="Index">Annuleren</a><button type="submit">Wachtwoord opslaan <span aria-hidden="true">→</span></button></div>
+            </form>
+        </section>
+        <aside class="wachtwoord-tip">
+            <span class="profiel-zijbalk-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h2>Goed beveiligd</h2>
+            <p>Kies een wachtwoord dat je niet voor andere accounts gebruikt.</p>
+        </aside>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/auth.js" asp-append-version="true"></script>
+}

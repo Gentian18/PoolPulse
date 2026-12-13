@@ -62,6 +62,54 @@ namespace Zwemclub.Controllers
         }
 
         [HttpGet]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public IActionResult WachtwoordWijzigen() => View(new WachtwoordWijzigenViewModel());
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public async Task<IActionResult> WachtwoordWijzigen(WachtwoordWijzigenViewModel model)
+        {
+            var gebruiker = await _userManager.GetUserAsync(User);
+            if (gebruiker == null) return Challenge();
+            if (!ModelState.IsValid) return View(model);
+
+            var controle = await _signInManager.CheckPasswordSignInAsync(gebruiker, model.HuidigWachtwoord, lockoutOnFailure: true);
+            if (!controle.Succeeded)
+            {
+                ModelState.AddModelError(nameof(model.HuidigWachtwoord), controle.IsLockedOut
+                    ? "Dit account is tijdelijk geblokkeerd. Probeer later opnieuw."
+                    : "Het huidige wachtwoord is onjuist of het account is niet beschikbaar.");
+                return View(model);
+            }
+
+            var resultaat = await _userManager.ChangePasswordAsync(gebruiker, model.HuidigWachtwoord, model.NieuwWachtwoord);
+            if (!resultaat.Succeeded)
+            {
+                foreach (var fout in resultaat.Errors)
+                {
+                    var bericht = fout.Code switch
+                    {
+                        "PasswordMismatch" => "Het huidige wachtwoord is onjuist.",
+                        "PasswordTooShort" => $"Gebruik minstens {_userManager.Options.Password.RequiredLength} tekens.",
+                        "PasswordRequiresDigit" => "Gebruik minstens één cijfer.",
+                        "PasswordRequiresLower" => "Gebruik minstens één kleine letter.",
+                        "PasswordRequiresUpper" => "Gebruik minstens één hoofdletter.",
+                        "PasswordRequiresNonAlphanumeric" => "Gebruik minstens één speciaal teken.",
+                        "PasswordRequiresUniqueChars" => $"Gebruik minstens {_userManager.Options.Password.RequiredUniqueChars} verschillende tekens.",
+                        _ => fout.Description
+                    };
+                    ModelState.AddModelError(fout.Code == "PasswordMismatch" ? nameof(model.HuidigWachtwoord) : nameof(model.NieuwWachtwoord), bericht);
+                }
+                return View(model);
+            }
+
+            await _signInManager.RefreshSignInAsync(gebruiker);
+            TempData["Melding"] = "Je wachtwoord is gewijzigd.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
         public IActionResult Verwijderen() => View(new AccountVerwijderenViewModel());
 
         [HttpPost]
