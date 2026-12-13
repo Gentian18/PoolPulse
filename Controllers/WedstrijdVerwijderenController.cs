@@ -64,7 +64,7 @@ public class WedstrijdVerwijderenController(ZwemclubContext context, ILogger<Wed
             TempData["Melding"] = $"{wedstrijden.Count} {(wedstrijden.Count == 1 ? "wedstrijd is" : "wedstrijden zijn")} verwijderd uit het overzicht.";
             return RedirectToAction("Index", "WedstrijdBeheer");
         }
-        catch (Exception ex) when (ex is DbUpdateException or DbException)
+        catch (Exception ex) when (ex is DbUpdateException or DbException or InvalidOperationException { InnerException: DbException })
         {
             logger.LogWarning(ex, "Verwijderen van geselecteerde wedstrijden is mislukt.");
             TempData["Melding"] = "De wedstrijden konden niet worden verwijderd. Probeer opnieuw.";
@@ -106,7 +106,7 @@ public class WedstrijdVerwijderenController(ZwemclubContext context, ILogger<Wed
             TempData["Melding"] = "De wedstrijd is verwijderd uit het overzicht.";
             return RedirectToAction("Index", "WedstrijdBeheer");
         }
-        catch (Exception ex) when (ex is DbUpdateException or DbException)
+        catch (Exception ex) when (ex is DbUpdateException or DbException or InvalidOperationException { InnerException: DbException })
         {
             logger.LogWarning(ex, "Verwijderen van wedstrijd {WedstrijdId} is mislukt.", id);
             TempData["VerwijderFout"] = "De wedstrijd kon niet worden verwijderd. Probeer opnieuw.";

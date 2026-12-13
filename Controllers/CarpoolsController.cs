@@ -1,10 +1,12 @@
+using System.Data;
+using System.Data.Common;
 using Zwemclub.Configuration;
 using Zwemclub.ViewModels;
 
 namespace Zwemclub.Controllers
 {
     [Authorize]
-    public class CarpoolsController(IUnitOfWork unitOfWork, UserManager<Gebruiker> userManager) : Controller
+    public class CarpoolsController(IUnitOfWork unitOfWork, UserManager<Gebruiker> userManager, ZwemclubContext context, ILogger<CarpoolsController> logger) : Controller
     {
         [HttpGet]
         public async Task<IActionResult> Index(int? wedstrijdId)
@@ -66,8 +68,44 @@ namespace Zwemclub.Controllers
 
             if (!ModelState.IsValid) return View(formulier);
 
-            unitOfWork.Carpools.Add(MapperProfile.NaarCarpool(formulier, chauffeurId));
-            await unitOfWork.SaveChangesAsync();
+            try
+            {
+                // Houd de wedstrijd vast tot de carpool is opgeslagen. Verwijderen gebruikt
+                // dezelfde isolatie, zodat beide acties niet langs elkaar heen kunnen werken.
+                await using var transactie = await context.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+                var actueleWedstrijd = await context.Wedstrijden.AsNoTracking()
+                    .SingleOrDefaultAsync(w => w.Id == formulier.WedstrijdId && !w.IsVerwijderd);
+                var huidigMoment = DateTime.Now;
+                if (actueleWedstrijd == null || actueleWedstrijd.Datum < DateOnly.FromDateTime(huidigMoment))
+                {
+                    await transactie.RollbackAsync();
+                    ModelState.AddModelError("", "Deze wedstrijd is niet meer beschikbaar. Kies een andere wedstrijd.");
+                }
+                else if (formulier.VertrekUur <= huidigMoment || DateOnly.FromDateTime(formulier.VertrekUur!.Value) > actueleWedstrijd.Datum)
+                {
+                    await transactie.RollbackAsync();
+                    ModelState.AddModelError(nameof(formulier.VertrekUur), "Kies een vertrekmoment in de toekomst, uiterlijk op de wedstrijddatum.");
+                }
+                else
+                {
+                    unitOfWork.Carpools.Add(MapperProfile.NaarCarpool(formulier, chauffeurId));
+                    await unitOfWork.SaveChangesAsync();
+                    await transactie.CommitAsync();
+                }
+            }
+            catch (Exception ex) when (ex is DbUpdateException or DbException or InvalidOperationException { InnerException: DbException })
+            {
+                logger.LogWarning(ex, "Opslaan van een carpool is mislukt voor wedstrijd {WedstrijdId}.", formulier.WedstrijdId);
+                context.ChangeTracker.Clear();
+                ModelState.AddModelError("", "De carpool kon niet worden opgeslagen. Controleer of de wedstrijd nog beschikbaar is en probeer opnieuw.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                formulier.Wedstrijden = (await unitOfWork.Wedstrijden.GetPubliekOverzichtAsync())
+                    .Where(w => w.Datum >= DateOnly.FromDateTime(DateTime.Now)).ToList();
+                return View(formulier);
+            }
 
             TempData["Melding"] = "Je carpool is aangemaakt.";
             return RedirectToAction(nameof(Index), new { wedstrijdId = formulier.WedstrijdId });
