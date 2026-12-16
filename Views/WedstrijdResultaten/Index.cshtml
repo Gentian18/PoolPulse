@@ -1,0 +1,104 @@
+@model Zwemclub.ViewModels.WedstrijdResultatenViewModel
+@{
+    ViewData["Title"] = "Wedstrijdresultaten";
+    var waarschuwing = TempData["ResultaatWaarschuwing"] is bool waarde && waarde;
+}
+
+<div class="ib-page">
+    <nav class="ib-breadcrumb" aria-label="Kruimelpad"><a asp-controller="Dashboard" asp-action="Index">Dashboard</a><span aria-hidden="true">/</span><span>Wedstrijdresultaten</span></nav>
+    <header class="ib-hero">
+        <div><p class="ib-eyebrow"><span></span> WEDSTRIJDRESULTATEN</p><h1>Elke tijd telt, <em>elke plaats ook.</em></h1><p>Vul de tijden en plaatsen van je zwemmers in na een afgelopen wedstrijd.</p></div>
+        <div class="ib-hero-mark" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>NA DE FINISH</small></span></div>
+    </header>
+
+    @if (TempData["ResultaatMelding"] is string melding)
+    {
+        <div class="ib-notice @(waarschuwing ? "ib-notice-warning" : "ib-notice-success")" role="status">@melding</div>
+    }
+
+    <div class="ib-heading"><div><p class="ib-kicker">RESULTATEN INGEVEN</p><h2>Kies een wedstrijd en reeks<span>.</span></h2><p>Je ziet enkel definitief ingeschreven zwemmers uit jouw groep.</p></div></div>
+
+    <section class="ib-panel" aria-label="Resultaten ingeven">
+        @if (Model.Wedstrijden.Count == 0)
+        {
+            <div class="ib-empty"><span aria-hidden="true">✓</span><div><h3>Geen afgelopen wedstrijden</h3><p>Er zijn nog geen afgelopen wedstrijden met definitief ingeschreven zwemmers uit jouw groep.</p></div></div>
+        }
+        else
+        {
+            <form method="get" asp-action="Index" class="ib-filter">
+                <label for="wedstrijdId">Wedstrijd</label>
+                <div>
+                    <select id="wedstrijdId" name="wedstrijdId" required>
+                        <option value="">Kies een wedstrijd</option>
+                        @foreach (var wedstrijd in Model.Wedstrijden)
+                        {
+                            <option value="@wedstrijd.Id" selected="@(wedstrijd.Id == Model.WedstrijdId)">@wedstrijd.Naam · @wedstrijd.Datum?.ToString("dd/MM/yyyy")</option>
+                        }
+                    </select>
+                    <button type="submit" class="ib-button ib-button-light">Toon reeksen</button>
+                </div>
+            </form>
+
+            @if (Model.WedstrijdId != null)
+            {
+                <form method="get" asp-action="Index" class="ib-filter">
+                    <input type="hidden" name="wedstrijdId" value="@Model.WedstrijdId" />
+                    <label for="reeksId">Reeks</label>
+                    <div>
+                        <select id="reeksId" name="reeksId" required>
+                            <option value="">Kies een reeks</option>
+                            @foreach (var reeks in Model.Reeksen)
+                            {
+                                <option value="@reeks.Id" selected="@(reeks.Id == Model.ReeksId)">@reeks.Naam</option>
+                            }
+                        </select>
+                        <button type="submit" class="ib-button ib-button-light">Toon zwemmers</button>
+                    </div>
+                </form>
+            }
+
+            @if (Model.ReeksId != null)
+            {
+                <form method="post" asp-action="Opslaan" class="wr-form" novalidate>
+                    <input type="hidden" asp-for="WedstrijdId" />
+                    <input type="hidden" asp-for="ReeksId" />
+                    <p class="wr-uitleg">Noteer een tijd als <strong>32,45</strong> of <strong>1:05,32</strong>. Laat een veld leeg als er geen resultaat is.</p>
+                    <div class="pp-tabel-scroll">
+                        <table class="wr-tabel">
+                            <thead><tr><th scope="col">Zwemmer</th><th scope="col">Tijd</th><th scope="col">Plaats</th></tr></thead>
+                            <tbody>
+                            @for (var i = 0; i < Model.Zwemmers.Count; i++)
+                            {
+                                <tr>
+                                    <th scope="row">
+                                        <input type="hidden" asp-for="Zwemmers[i].InschrijvingId" />
+                                        @Model.Zwemmers[i].ZwemmerNaam
+                                    </th>
+                                    <td>
+                                        <label class="wr-verborgen" asp-for="Zwemmers[i].Tijd">Tijd van @Model.Zwemmers[i].ZwemmerNaam</label>
+                                        <input asp-for="Zwemmers[i].Tijd" inputmode="decimal" placeholder="mm:ss,hh" autocomplete="off" />
+                                        <span asp-validation-for="Zwemmers[i].Tijd" class="wr-veldfout"></span>
+                                    </td>
+                                    <td>
+                                        <label class="wr-verborgen" asp-for="Zwemmers[i].Plaats">Plaats van @Model.Zwemmers[i].ZwemmerNaam</label>
+                                        <input asp-for="Zwemmers[i].Plaats" type="number" min="1" max="999" step="1" inputmode="numeric" />
+                                        <span asp-validation-for="Zwemmers[i].Plaats" class="wr-veldfout"></span>
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="wr-acties">
+                        <a class="ib-button ib-button-light" asp-controller="Wedstrijden" asp-action="Details" asp-route-id="@Model.WedstrijdId">Bekijk publieke pagina</a>
+                        <button type="submit" class="ib-button ib-button-blue">Resultaten opslaan <span aria-hidden="true">→</span></button>
+                    </div>
+                </form>
+            }
+        }
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
