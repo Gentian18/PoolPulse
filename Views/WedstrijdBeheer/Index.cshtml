@@ -1,139 +1,74 @@
 @model List<Zwemclub.ViewModels.WedstrijdOverzichtViewModel>
-
 @{
     ViewData["Title"] = "Wedstrijden beheren";
+    var zoekterm = ViewData["Zoekterm"] as string;
 }
 
-<div class="wedstrijd-pagina">
-    <div class="wedstrijd-kruimelpad">
-        Beheer / <strong>Wedstrijden</strong>
-    </div>
+<div class="wb-page wb-overzicht">
+    <nav class="wb-breadcrumb" aria-label="Kruimelpad"><a asp-controller="Dashboard" asp-action="Index">Dashboard</a><span aria-hidden="true">/</span><span>Wedstrijdbeheer</span></nav>
 
-    <div class="wedstrijd-hero">
-        <div class="wedstrijd-hero-inhoud">
-            <div>
-                <div class="wedstrijd-label">
-                    Wedstrijdbeheer
-                </div>
-
-                <h1 class="wedstrijd-titel">
-                    Wedstrijden beheren
-                </h1>
-
-                <p class="wedstrijd-omschrijving">
-                    Bekijk en zoek de wedstrijden van je zwemclub.
-                </p>
-            </div>
-
+    <header class="wb-hero">
+        <div class="wb-hero-content">
+            <p class="wb-eyebrow"><span></span> WEDSTRIJDBEHEER</p>
+            <h1>Elke wedstrijd begint <em>hier.</em></h1>
+            <p>Van de eerste start tot het laatste keerpunt: houd alle wedstrijden van je club overzichtelijk bij elkaar.</p>
             @if (User.IsInRole("Voorzitter"))
             {
-            <a asp-controller="WedstrijdBeheer"
-               asp-action="Toevoegen"
-               class="wedstrijd-knop">
-                + Wedstrijd toevoegen
-            </a>
+                <a asp-action="Toevoegen" class="wb-button wb-button-aqua"><span aria-hidden="true">＋</span> Wedstrijd toevoegen <span aria-hidden="true">→</span></a>
             }
         </div>
-    </div>
-    @if (TempData["Melding"] != null)
+        <div class="wb-hero-image" aria-hidden="true"></div>
+        <div class="wb-hero-badge" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN AAN DE START</small></span></div>
+    </header>
+
+    @if (TempData["Melding"] is string melding)
     {
-        <div class="alert alert-info mt-3">
-            @TempData["Melding"]
-        </div>
+        <div class="alert alert-info mt-3" role="status">@melding</div>
     }
 
-    <div class="wedstrijd-paneel">
-        <div class="wedstrijd-zoekbalk">
-            <form asp-controller="WedstrijdBeheer"
-                  asp-action="Index"
-                  method="get"
-                  class="wedstrijd-zoekformulier">
+    <div class="wb-section-heading">
+        <div><p class="wb-kicker">JOUW OVERZICHT</p><h2>Wedstrijden<span>.</span></h2><p>Zoek een wedstrijd en bekijk alle details.</p></div>
+        <span class="wb-count">@Model.Count @(Model.Count == 1 ? "wedstrijd" : "wedstrijden")</span>
+    </div>
 
-                <div class="wedstrijd-zoekveld">
-                    <label for="zoekterm">
-                        Zoeken op naam
-                    </label>
-
-                    <input id="zoekterm"
-                           name="zoekterm"
-                           class="wedstrijd-input"
-                           value="@ViewData["Zoekterm"]"
-                           placeholder="Zoek een wedstrijd..." />
-                </div>
-
-                <button type="submit" class="wedstrijd-knop">
-                    Zoeken
-                </button>
-
-                <a asp-controller="WedstrijdBeheer"
-                   asp-action="Index"
-                   class="wedstrijd-knop wedstrijd-knop-licht">
-                    Alles tonen
-                </a>
-            </form>
-        </div>
-
-        <div class="wedstrijd-overzicht-header">
-            <div>
-                <h2>Alle wedstrijden</h2>
-                <p>Gesorteerd op datum</p>
+    <section class="wb-list-panel" aria-label="Wedstrijden zoeken en bekijken">
+        <form asp-action="Index" method="get" class="wb-search">
+            <div class="wb-search-field">
+                <label for="zoekterm">Zoeken op naam</label>
+                <div class="wb-input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="zoekterm" name="zoekterm" value="@zoekterm" placeholder="Zoek een wedstrijd..." /></div>
             </div>
+            <button type="submit" class="wb-button wb-button-blue">Zoeken <span aria-hidden="true">→</span></button>
+            <a asp-action="Index" class="wb-button wb-button-light">Alles tonen</a>
+        </form>
 
-            <span class="wedstrijd-aantal">
-                @Model.Count
-
-                @if (Model.Count == 1)
-                {
-                    <text>wedstrijd</text>
-                }
-                else
-                {
-                    <text>wedstrijden</text>
-                }
-            </span>
-        </div>
-
+        <div class="wb-list-heading"><div><h3>Alle wedstrijden</h3><p>Gesorteerd op datum</p></div><span class="wb-list-heading-mark" aria-hidden="true">POOLPULSE ✦</span></div>
         @if (Model.Count == 0)
         {
-            <div class="wedstrijd-leeg">
-                <strong>Geen wedstrijden gevonden</strong>
-                <span>Probeer een andere zoekterm.</span>
-            </div>
+            <div class="wb-empty"><span class="wb-empty-icon" aria-hidden="true">⌕</span><strong>Geen wedstrijden gevonden</strong><p>Probeer een andere zoekterm.</p></div>
         }
         else
         {
-            @foreach (var wedstrijd in Model)
+            @if (User.IsInRole("Voorzitter"))
             {
-                <div class="wedstrijd-rij">
-                    <div class="wedstrijd-datum">
-                        <span class="wedstrijd-dag">
-                            @wedstrijd.Datum.ToString("dd")
-                        </span>
-
-                        <span class="wedstrijd-maand">
-                            @wedstrijd.Datum.ToString("MMM")
-                        </span>
-                    </div>
-
-                    <div class="wedstrijd-info">
-                        <h3 class="wedstrijd-naam">
-                            @wedstrijd.Naam
-                        </h3>
-
-                        <p class="wedstrijd-details">
-                            @wedstrijd.Datum.ToString("dd/MM/yyyy")
-                            · @wedstrijd.Locatie
-                        </p>
-                    </div>
-
-                    <a asp-controller="WedstrijdBeheer"
-                       asp-action="Details"
-                       asp-route-id="@wedstrijd.Id"
-                       class="wedstrijd-bekijken">
-                        Bekijken →
-                    </a>
-                </div>
+                <form id="wb-meerdere-verwijderen" asp-controller="WedstrijdVerwijderen" asp-action="Meerdere" method="get" class="wb-bulk-actions">
+                    <span>Vink de wedstrijden aan die je wil verwijderen.</span>
+                    <button type="submit" class="wb-button wb-button-danger-outline">Geselecteerde wedstrijden verwijderen</button>
+                </form>
             }
+            <div class="wb-rows">
+                @foreach (var wedstrijd in Model)
+                {
+                    <article class="wb-row">
+                        @if (User.IsInRole("Voorzitter"))
+                        {
+                            <input class="wb-select-wedstrijd" type="checkbox" name="ids" value="@wedstrijd.Id" form="wb-meerdere-verwijderen" aria-label="Selecteer @wedstrijd.Naam op @wedstrijd.Datum.ToString("dd/MM/yyyy")" />
+                        }
+                        <time class="wb-date" datetime="@wedstrijd.Datum.ToString("yyyy-MM-dd")"><strong>@wedstrijd.Datum.ToString("dd")</strong><span>@wedstrijd.Datum.ToString("MMM")</span></time>
+                        <div class="wb-row-info"><p class="wb-row-label">WEDSTRIJD <span aria-hidden="true">•</span> @wedstrijd.Datum.ToString("yyyy")</p><h3>@wedstrijd.Naam</h3><p class="wb-row-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>@wedstrijd.Locatie <span aria-hidden="true">·</span> @wedstrijd.Datum.ToString("dd/MM/yyyy")</p></div>
+                        <a asp-action="Details" asp-route-id="@wedstrijd.Id" class="wb-row-link" aria-label="Bekijk wedstrijd: @wedstrijd.Naam">Bekijk details <span aria-hidden="true">↗</span></a>
+                    </article>
+                }
+            </div>
         }
-    </div>
+    </section>
 </div>

@@ -1,0 +1,39 @@
+@model List<Zwemclub.Models.Wedstrijd>
+@{
+    ViewData["Title"] = "Wedstrijden verwijderen";
+    var inschrijvingen = (Dictionary<int, int>)ViewData["InschrijvingenPerWedstrijd"]!;
+    var carpools = (Dictionary<int, int>)ViewData["CarpoolsPerWedstrijd"]!;
+    var kanVerwijderen = inschrijvingen.Count == 0 && carpools.Count == 0;
+}
+<div class="wb-page">
+    <nav class="wb-breadcrumb" aria-label="Kruimelpad"><a asp-controller="Dashboard" asp-action="Index">Dashboard</a><span aria-hidden="true">/</span><a asp-controller="WedstrijdBeheer" asp-action="Index">Wedstrijdbeheer</a><span aria-hidden="true">/</span><span>Verwijderen</span></nav>
+    <header class="wb-hero wb-hero-detail">
+        <div class="wb-hero-content"><p class="wb-eyebrow"><span></span> WEDSTRIJDBEHEER</p><h1>Wedstrijden <em>verwijderen.</em></h1><p>Controleer je selectie voordat je verdergaat.</p><a asp-controller="WedstrijdBeheer" asp-action="Index" class="wb-button wb-button-outline"><span aria-hidden="true">←</span> Terug naar wedstrijden</a></div>
+        <div class="wb-hero-image" aria-hidden="true"></div>
+    </header>
+    <section class="wb-card wb-delete-card" aria-labelledby="selectie-titel">
+        <p class="wb-kicker">CONTROLEER JE KEUZE</p>
+        <h2 id="selectie-titel">@Model.Count geselecteerde @(Model.Count == 1 ? "wedstrijd" : "wedstrijden")</h2>
+        <ul class="wb-delete-list">
+            @foreach (var wedstrijd in Model)
+            {
+                var aantalInschrijvingen = inschrijvingen.GetValueOrDefault(wedstrijd.Id);
+                var aantalCarpools = carpools.GetValueOrDefault(wedstrijd.Id);
+                <li><strong>@wedstrijd.Naam</strong><span>@wedstrijd.Datum.ToString("dd/MM/yyyy")</span>@if (aantalInschrijvingen > 0 || aantalCarpools > 0) { <span class="wb-delete-blocked">Niet verwijderbaar: @aantalInschrijvingen actieve inschrijving(en), @aantalCarpools aankomende carpool(s).</span> }</li>
+            }
+        </ul>
+        @if (!kanVerwijderen)
+        {
+            <div class="wb-delete-warning" role="status">Er wordt niets verwijderd omdat minstens één geselecteerde wedstrijd nog actieve inschrijvingen of aankomende carpools heeft. Ga terug en pas je selectie aan.</div>
+        }
+        else
+        {
+            <p>De geselecteerde wedstrijden en hun reeksen verdwijnen uit de overzichten. De gegevens blijven bewaard in de databank.</p>
+            <form asp-action="BevestigMeerdere" method="post">
+                @foreach (var wedstrijd in Model) { <input type="hidden" name="ids" value="@wedstrijd.Id" /> }
+                <button type="submit" class="wb-button wb-button-danger">Ja, selectie verwijderen</button>
+            </form>
+        }
+        <a asp-controller="WedstrijdBeheer" asp-action="Index" class="wb-button wb-button-light">Annuleren</a>
+    </section>
+</div>
