@@ -36,6 +36,24 @@ public static class MapperProfile
         };
     }
 
+    public static readonly Expression<Func<Wedstrijd, ResultaatKeuzeViewModel>> ResultaatWedstrijd = wedstrijd => new()
+    {
+        Id = wedstrijd.Id, Naam = wedstrijd.Naam, Datum = wedstrijd.Datum
+    };
+
+    public static readonly Expression<Func<WedstrijdReeks, ResultaatKeuzeViewModel>> ResultaatReeks = reeks => new()
+    {
+        Id = reeks.Id, Naam = reeks.ReeksType.Naam + " · " + reeks.Geslacht.Naam + " · " + reeks.Startuur
+    };
+
+    public static readonly Expression<Func<InschrijvingWedstrijd, ResultaatZwemmerViewModel>> ResultaatZwemmer = inschrijving => new()
+    {
+        InschrijvingId = inschrijving.Id,
+        ZwemmerNaam = (inschrijving.Zwemmer.Voornaam ?? "") + " " + (inschrijving.Zwemmer.Naam ?? ""),
+        Tijd = inschrijving.BehaaldeTijd,
+        Plaats = inschrijving.BehaaldePlaats
+    };
+
     public static readonly Expression<Func<Wedstrijd, InschrijvingWedstrijdKeuze>> InschrijvingWedstrijd = wedstrijd => new()
     {
         Id = wedstrijd.Id, Naam = wedstrijd.Naam, Datum = wedstrijd.Datum, Deadline = wedstrijd.DeadlineInschrijven
@@ -149,7 +167,9 @@ public static class MapperProfile
         ReeksNaam = inschrijving.WedstrijdReeks.ReeksType.Naam,
         Startuur = inschrijving.WedstrijdReeks.Startuur,
         Status = inschrijving.DatumAnnulatie != null ? "Geannuleerd" :
-            inschrijving.DatumDefinitief != null ? "Bevestigd" : "Ingeschreven"
+            inschrijving.DatumDefinitief != null ? "Bevestigd" : "Ingeschreven",
+        BehaaldeTijd = inschrijving.BehaaldeTijd,
+        BehaaldePlaats = inschrijving.BehaaldePlaats
     };
 
     public static AnnuleerInschrijvingViewModel NaarAnnuleerInschrijving(InschrijvingWedstrijd inschrijving) => new()

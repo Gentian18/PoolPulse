@@ -3618,3 +3618,21 @@ body:not(.auth-body) { background: #f2f7fa; }
 }
 @media (max-width: 420px) { .wb-form-fields { grid-template-columns: 1fr; }.wb-field-full { grid-column: auto; }.wb-facts > div { flex-direction: column; gap: 4px; }.wb-facts dd { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { .wb-button, .wb-row { transition: none; }.wb-button:hover { transform: none; } }
+
+/* Wedstrijdresultaten ingeven */
+.wr-form { padding: 22px 24px 24px; }
+.wr-uitleg { margin: 0 0 16px; color: #6c8497; font-size: 13px; }.wr-uitleg strong { color: #173a56; }
+.wr-tabel { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.wr-tabel th, .wr-tabel td { padding: 12px 14px; border-top: 1px solid #e8f0f4; vertical-align: top; }
+.wr-tabel thead th { color: #657f91; font-size: 11px; font-weight: 800; }
+.wr-tabel tbody th { padding-top: 22px; color: #102e4c; font-weight: 700; }
+.wr-tabel input { width: 100%; min-width: 110px; max-width: 180px; min-height: 44px; padding: 0 12px; border: 1px solid #dce8f1; border-radius: 10px; background: #f7fafc; color: #183853; }
+.wr-tabel input:focus-visible { outline: 3px solid #78b6ff; outline-offset: 2px; }
+.wr-tabel input.input-validation-error { border-color: #c2412d; background: #fff6f4; }
+.wr-veldfout { display: block; max-width: 220px; margin-top: 6px; color: #b3261e; font-size: 12px; font-weight: 650; }
+.wr-verborgen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wr-acties { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 22px; }
+@media (max-width: 700px) { .wr-form { padding: 18px; }.wr-tabel th, .wr-tabel td { padding: 10px 8px; } }
+.ib-dashboard-link > div { flex: 1; }
+.ib-dashboard-icoon { display: grid; flex: 0 0 44px; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #e8f4fc; color: #1769e8; }
+.ib-dashboard-icoon svg { width: 24px; height: 24px; }

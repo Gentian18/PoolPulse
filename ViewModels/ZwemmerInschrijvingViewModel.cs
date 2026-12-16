@@ -10,5 +10,7 @@ namespace Zwemclub.ViewModels
         public string ReeksNaam { get; set; } = string.Empty;
         public string Startuur { get; set; } = string.Empty;
         public string Status { get; set; } = string.Empty;
+        public string? BehaaldeTijd { get; set; }
+        public string? BehaaldePlaats { get; set; }
     }
 }
