@@ -16,14 +16,25 @@ namespace Zwemclub.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? trainerId)
         {
-            Gebruiker? trainer = await _userManager.GetUserAsync(User);
+            if (!User.IsInRole("Voorzitter") && !string.IsNullOrEmpty(trainerId) && trainerId != _userManager.GetUserId(User)) return Forbid();
+            if (User.IsInRole("Voorzitter"))
+            {
+                var trainers = (await _userManager.GetUsersInRoleAsync("Trainer"))
+                    .Where(t => t.IsActief && t.IsVerwijderd != true).OrderBy(t => t.Naam).ThenBy(t => t.Voornaam).ToList();
+                ViewBag.Trainers = trainers;
+                if (string.IsNullOrEmpty(trainerId)) return View(new List<ZwemmerOverzichtViewModel>());
+            }
+            Gebruiker? trainer = await BepaalTrainerAsync(trainerId);
 
             if (trainer == null)
             {
-                return Unauthorized();
+                return NotFound();
             }
+
+            ViewBag.TrainerId = trainer.Id;
+            ViewBag.TrainerNaam = $"{trainer.Voornaam} {trainer.Naam}".Trim();
 
             DateOnly vandaag = DateOnly.FromDateTime(DateTime.Today);
 
@@ -56,14 +67,17 @@ k.DatumTot > vandaag);
         }
 
         [HttpGet]
-        public async Task<IActionResult> Details(string id)
+        public async Task<IActionResult> Details(string id, string? trainerId)
         {
-            Gebruiker? trainer = await _userManager.GetUserAsync(User);
+            if (!User.IsInRole("Voorzitter") && !string.IsNullOrEmpty(trainerId) && trainerId != _userManager.GetUserId(User)) return Forbid();
+            Gebruiker? trainer = await BepaalTrainerAsync(trainerId);
 
             if (trainer == null)
             {
-                return Unauthorized();
+                return NotFound();
             }
+            ViewBag.TrainerId = trainer.Id;
+            ViewBag.TrainerNaam = $"{trainer.Voornaam} {trainer.Naam}".Trim();
 
             Gebruiker? zwemmer = await _unitOfWork.GebruikerRepository.GetByIdAsync(id);
 
@@ -127,13 +141,14 @@ k.DatumTot > vandaag);
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ToevoegenAanGroep(string id)
+        public async Task<IActionResult> ToevoegenAanGroep(string id, string? trainerId)
         {
-            Gebruiker? trainer = await _userManager.GetUserAsync(User);
+            if (!User.IsInRole("Voorzitter") && !string.IsNullOrEmpty(trainerId) && trainerId != _userManager.GetUserId(User)) return Forbid();
+            Gebruiker? trainer = await BepaalTrainerAsync(trainerId);
 
             if (trainer == null)
             {
-                return Unauthorized();
+                return NotFound();
             }
 
             Gebruiker? zwemmer = await _unitOfWork.GebruikerRepository.GetByIdAsync(id);
@@ -154,7 +169,7 @@ k.DatumTot > vandaag);
             {
                 TempData["ErrorMessage"] = "Deze zwemmer is niet actief.";
 
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Index), new { trainerId = trainer.Id });
             }
 
             DateOnly vandaag = DateOnly.FromDateTime(DateTime.Today);
@@ -170,7 +185,7 @@ k.DatumTot > vandaag);
             {
                 TempData["ErrorMessage"] = "Er bestaat al een huidige of toekomstige koppeling.";
 
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Index), new { trainerId = trainer.Id });
             }
 
             TrainerGroep nieuweKoppeling = new TrainerGroep
@@ -187,18 +202,19 @@ k.DatumTot > vandaag);
 
             TempData["SuccessMessage"] = $"{zwemmer.Voornaam} is succesvol toegevoegd aan je groep.";
 
-            return RedirectToAction(nameof(Details), new { id });
+            return RedirectToAction(nameof(Details), new { id, trainerId = trainer.Id });
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> VerwijderenUitGroep(string id)
+        public async Task<IActionResult> VerwijderenUitGroep(string id, string? trainerId)
         {
-            Gebruiker? trainer = await _userManager.GetUserAsync(User);
+            if (!User.IsInRole("Voorzitter") && !string.IsNullOrEmpty(trainerId) && trainerId != _userManager.GetUserId(User)) return Forbid();
+            Gebruiker? trainer = await BepaalTrainerAsync(trainerId);
 
             if (trainer == null)
             {
-                return Unauthorized();
+                return NotFound();
             }
 
             Gebruiker? zwemmer = await _unitOfWork.GebruikerRepository.GetByIdAsync(id);
@@ -236,18 +252,19 @@ k.DatumTot > vandaag);
 
             TempData["SuccessMessage"] = $"{zwemmer.Voornaam} is succesvol verwijderd uit je groep.";
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Index), new { trainerId = trainer.Id });
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> InactiefZetten(string id)
+        public async Task<IActionResult> InactiefZetten(string id, string? trainerId)
         {
-            Gebruiker? trainer = await _userManager.GetUserAsync(User);
+            if (!User.IsInRole("Voorzitter") && !string.IsNullOrEmpty(trainerId) && trainerId != _userManager.GetUserId(User)) return Forbid();
+            Gebruiker? trainer = await BepaalTrainerAsync(trainerId);
 
             if (trainer == null)
             {
-                return Unauthorized();
+                return NotFound();
             }
 
             Gebruiker? zwemmer = await _unitOfWork.GebruikerRepository.GetByIdAsync(id);
@@ -290,12 +307,21 @@ k.DatumTot > vandaag);
                 TempData["ErrorMessage"] =
                     "De zwemmer kon niet inactief gezet worden.";
 
-                return RedirectToAction(nameof(Details), new { id });
+                return RedirectToAction(nameof(Details), new { id, trainerId = trainer.Id });
             }
 
             TempData["SuccessMessage"] = $"{zwemmer.Voornaam} is succesvol inactief gezet.";
 
-            return RedirectToAction(nameof(Details), new { id });
+            return RedirectToAction(nameof(Details), new { id, trainerId = trainer.Id });
+        }
+
+        private async Task<Gebruiker?> BepaalTrainerAsync(string? trainerId)
+        {
+            var id = User.IsInRole("Voorzitter") ? trainerId : _userManager.GetUserId(User);
+            if (string.IsNullOrEmpty(id)) return null;
+            var trainer = await _userManager.FindByIdAsync(id);
+            return trainer != null && trainer.IsActief && trainer.IsVerwijderd != true &&
+                   await _userManager.IsInRoleAsync(trainer, "Trainer") ? trainer : null;
         }
 
     }

@@ -12,6 +12,25 @@
 
 <div class="trainer-pagina">
 
+    @if (User.IsInRole("Voorzitter"))
+    {
+        <form asp-action="Index" method="get" class="mb-4">
+            <label for="trainerId" class="form-label">Kies een trainer</label>
+            <select id="trainerId" name="trainerId" class="form-select" required>
+                <option value="">Selecteer een trainer</option>
+                @foreach (var trainer in (IEnumerable<Zwemclub.Models.Gebruiker>)ViewBag.Trainers)
+                {
+                    <option value="@trainer.Id" selected="@(trainer.Id == (string?)ViewBag.TrainerId)">@trainer.Voornaam @trainer.Naam</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-primary mt-2">Groep bekijken</button>
+        </form>
+        @if (ViewBag.TrainerId == null) { <p>Selecteer een trainer om de groep te beheren.</p> }
+    }
+
+    @if (!User.IsInRole("Voorzitter") || ViewBag.TrainerId != null)
+    {
+
     <div class="trainer-hero">
         <div>
             <p class="trainer-label">
@@ -22,7 +41,7 @@
 
             <p class="trainer-omschrijving">
                 Bekijk actieve zwemmers en beheer
-                jouw trainingsgroep.
+                de trainingsgroep van @ViewBag.TrainerNaam.
             </p>
         </div>
 
@@ -122,18 +141,19 @@
 
                     </div>
 
-                    @if (zwemmer.ZitInMijnGroep || User.IsInRole("Voorzitter"))
+                    @if (zwemmer.ZitInMijnGroep)
                     {
                     <a asp-controller="Trainer"
                        asp-action="Details"
                        asp-route-id="@zwemmer.Id"
+                       asp-route-trainerId="@ViewBag.TrainerId"
                        class="trainer-knop trainer-knop-licht">
                         Details bekijken
                     </a>
                     }
                     else
                     {
-                        <form asp-controller="Trainer" asp-action="ToevoegenAanGroep" asp-route-id="@zwemmer.Id" method="post">
+                        <form asp-controller="Trainer" asp-action="ToevoegenAanGroep" asp-route-id="@zwemmer.Id" asp-route-trainerId="@ViewBag.TrainerId" method="post">
                             <button type="submit" class="trainer-knop trainer-knop-primair">Toevoegen aan mijn groep</button>
                         </form>
                     }
@@ -144,4 +164,5 @@
 
     </div>
 
+    }
 </div>

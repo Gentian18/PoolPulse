@@ -26,6 +26,7 @@
 
         <a asp-controller="Trainer"
            asp-action="Index"
+           asp-route-trainerId="@ViewBag.TrainerId"
            class="trainer-knop trainer-knop-terug">
             Terug naar overzicht
         </a>
@@ -121,6 +122,7 @@
             <form asp-controller="Trainer"
                   asp-action="VerwijderenUitGroep"
                   asp-route-id="@Model.Id"
+                  asp-route-trainerId="@ViewBag.TrainerId"
                   method="post"
                   onsubmit="return confirm('Ben je zeker dat je deze zwemmer uit jouw groep wilt verwijderen?');">
 
@@ -131,7 +133,7 @@
 
             </form>
         }
-        else if (Model.IsActief && !User.IsInRole("Voorzitter"))
+        else if (Model.IsActief)
         {
             <p>
                 Deze zwemmer behoort momenteel
@@ -141,6 +143,7 @@
             <form asp-controller="Trainer"
                   asp-action="ToevoegenAanGroep"
                   asp-route-id="@Model.Id"
+                  asp-route-trainerId="@ViewBag.TrainerId"
                   method="post">
 
                 <button type="submit"
@@ -265,6 +268,7 @@
             <form asp-controller="Trainer"
                   asp-action="InactiefZetten"
                   asp-route-id="@Model.Id"
+                  asp-route-trainerId="@ViewBag.TrainerId"
                   method="post"
                   onsubmit="return confirm('Ben je zeker dat je deze zwemmer inactief wilt zetten voor de volledige zwemclub?');">
 
