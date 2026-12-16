@@ -7,12 +7,15 @@ namespace Zwemclub.Services
     // De Id's verwijzen naar de rijen die in ZwemclubContext als seed worden toegevoegd.
     public static partial class MailSjablonen
     {
+        public const int InschrijvingBevestigd = 1;
         public const int NieuweWedstrijd = 2;
         public const int InschrijvingGeannuleerd = 3;
         public const int WachtwoordReset = 4;
 
         public static readonly IReadOnlyList<MailSjabloonDefinitie> Alle =
         [
+            new(InschrijvingBevestigd, "Wordt naar de zwemmer en gekoppelde ouders gestuurd bij definitieve bevestiging. De wedstrijdgegevens worden automatisch toegevoegd.",
+                [], []),
             new(NieuweWedstrijd, "Wordt naar alle trainers gestuurd wanneer een nieuwe wedstrijd wordt toegevoegd.",
                 ["Voornaam", "Wedstrijd", "Datum", "Locatie", "Deadline"], ["Wedstrijd", "Datum"]),
             new(InschrijvingGeannuleerd, "Wordt naar de zwemmer, de voogden en de trainers gestuurd wanneer een inschrijving wordt geannuleerd.",
