@@ -1,0 +1,45 @@
+@model Zwemclub.ViewModels.InschrijvingBevestigenViewModel
+@{
+    ViewData["Title"] = "Inschrijvingen bevestigen";
+    var waarschuwing = TempData["BevestigingWaarschuwing"] is bool waarde && waarde;
+}
+
+<div class="ib-page">
+    <nav class="ib-breadcrumb" aria-label="Kruimelpad"><a asp-controller="Dashboard" asp-action="Index">Dashboard</a><span aria-hidden="true">/</span><span>Inschrijvingen bevestigen</span></nav>
+    <header class="ib-hero">
+        <div><p class="ib-eyebrow"><span></span> WEDSTRIJDINSCHRIJVINGEN</p><h1>Samen klaar voor <em>de start.</em></h1><p>Controleer de inschrijvingen en bevestig de deelname van je zwemmers.</p></div>
+        <div class="ib-hero-mark" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>OP NAAR DE START</small></span></div>
+    </header>
+
+    @if (TempData["BevestigingMelding"] is string melding)
+    {
+        <div class="ib-notice @(waarschuwing ? "ib-notice-warning" : "ib-notice-success")" role="status">@melding</div>
+    }
+
+    <div class="ib-heading"><div><p class="ib-kicker">OVERZICHT</p><h2>Te bevestigen inschrijvingen<span>.</span></h2><p>Een bevestigde deelname verschijnt bij de wedstrijd op de publieke website.</p></div><span class="ib-count">@Model.Inschrijvingen.Count @(Model.Inschrijvingen.Count == 1 ? "inschrijving" : "inschrijvingen")</span></div>
+
+    <section class="ib-panel" aria-label="Openstaande inschrijvingen">
+        @if (Model.Wedstrijden.Count > 0)
+        {
+            <form method="get" asp-action="Index" class="ib-filter">
+                <label for="wedstrijdId">Wedstrijd</label>
+                <div><select id="wedstrijdId" name="wedstrijdId"><option value="">Alle wedstrijden</option>@foreach (var wedstrijd in Model.Wedstrijden) { <option value="@wedstrijd.Id" selected="@(wedstrijd.Id == Model.WedstrijdId)">@wedstrijd.Naam · @wedstrijd.Datum.ToString("dd/MM/yyyy")</option> }</select><button type="submit" class="ib-button ib-button-light">Toon inschrijvingen</button></div>
+            </form>
+        }
+        @if (Model.Inschrijvingen.Count == 0)
+        {
+            <div class="ib-empty"><span aria-hidden="true">✓</span><div><h3>Alles is bijgewerkt</h3><p>Er zijn momenteel geen inschrijvingen om te bevestigen.</p></div></div>
+        }
+        else
+        {
+            <div class="ib-list">@foreach (var inschrijving in Model.Inschrijvingen)
+            {
+                <article class="ib-row">
+                    <div class="ib-avatar" aria-hidden="true">@(inschrijving.ZwemmerNaam.Trim().FirstOrDefault())</div>
+                    <div class="ib-row-content"><span class="ib-row-label">@inschrijving.WedstrijdNaam · @inschrijving.WedstrijdDatum.ToString("dd/MM/yyyy")</span><h3>@inschrijving.ZwemmerNaam</h3><p>@inschrijving.ReeksNaam · @inschrijving.Geslacht · @inschrijving.Startuur</p></div>
+                    <div class="ib-row-actions"><span class="ib-status">Te bevestigen</span><a class="ib-button ib-button-blue" asp-action="Bevestigen" asp-route-id="@inschrijving.Id" asp-route-wedstrijdId="@Model.WedstrijdId" aria-label="Bevestig inschrijving van @inschrijving.ZwemmerNaam voor @inschrijving.WedstrijdNaam">Bekijken <span aria-hidden="true">→</span></a></div>
+                </article>
+            }</div>
+        }
+    </section>
+</div>

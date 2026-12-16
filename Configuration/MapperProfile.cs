@@ -7,6 +7,35 @@ namespace Zwemclub.Configuration;
 // Alleen de gegevens die hier expliciet worden genoemd, worden overgenomen.
 public static class MapperProfile
 {
+    public static readonly Expression<Func<InschrijvingWedstrijd, InschrijvingBevestigenRegelViewModel>> InschrijvingTeBevestigen = inschrijving => new()
+    {
+        Id = inschrijving.Id,
+        WedstrijdId = inschrijving.WedstrijdReeks.WedstrijdId,
+        WedstrijdNaam = inschrijving.WedstrijdReeks.Wedstrijd.Naam,
+        WedstrijdDatum = inschrijving.WedstrijdReeks.Wedstrijd.Datum,
+        ZwemmerNaam = (inschrijving.Zwemmer.Voornaam ?? "") + " " + (inschrijving.Zwemmer.Naam ?? ""),
+        ReeksNaam = inschrijving.WedstrijdReeks.ReeksType.Naam,
+        Geslacht = inschrijving.WedstrijdReeks.Geslacht.Naam,
+        Startuur = inschrijving.WedstrijdReeks.Startuur,
+        IngeschrevenOp = inschrijving.DatumInschrijving
+    };
+
+    public static InschrijvingBevestigenViewModel NaarInschrijvingBevestigenOverzicht(
+        List<InschrijvingBevestigenRegelViewModel> inschrijvingen, int? wedstrijdId)
+    {
+        var selectie = inschrijvingen.Any(i => i.WedstrijdId == wedstrijdId) ? wedstrijdId : null;
+        return new InschrijvingBevestigenViewModel
+        {
+            WedstrijdId = selectie,
+            Wedstrijden = inschrijvingen.GroupBy(i => new { i.WedstrijdId, i.WedstrijdNaam, i.WedstrijdDatum })
+                .Select(groep => new InschrijvingBevestigenWedstrijdViewModel
+                {
+                    Id = groep.Key.WedstrijdId, Naam = groep.Key.WedstrijdNaam, Datum = groep.Key.WedstrijdDatum
+                }).OrderBy(wedstrijd => wedstrijd.Datum).ThenBy(wedstrijd => wedstrijd.Naam).ToList(),
+            Inschrijvingen = inschrijvingen.Where(i => !selectie.HasValue || i.WedstrijdId == selectie.Value).ToList()
+        };
+    }
+
     public static readonly Expression<Func<Wedstrijd, InschrijvingWedstrijdKeuze>> InschrijvingWedstrijd = wedstrijd => new()
     {
         Id = wedstrijd.Id, Naam = wedstrijd.Naam, Datum = wedstrijd.Datum, Deadline = wedstrijd.DeadlineInschrijven

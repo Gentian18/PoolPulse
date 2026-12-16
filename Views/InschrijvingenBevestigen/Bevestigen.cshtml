@@ -1,0 +1,17 @@
+@model Zwemclub.ViewModels.InschrijvingBevestigenRegelViewModel
+@{
+    ViewData["Title"] = "Deelname bevestigen";
+    var filterWedstrijdId = ViewData["FilterWedstrijdId"] as int?;
+}
+
+<div class="ib-page">
+    <nav class="ib-breadcrumb" aria-label="Kruimelpad"><a asp-controller="Dashboard" asp-action="Index">Dashboard</a><span aria-hidden="true">/</span><a asp-action="Index" asp-route-wedstrijdId="@filterWedstrijdId">Inschrijvingen bevestigen</a><span aria-hidden="true">/</span><span>Deelname bevestigen</span></nav>
+    <header class="ib-hero ib-hero-compact"><div><p class="ib-eyebrow"><span></span> DEELNAME BEVESTIGEN</p><h1>Bijna klaar voor <em>de start.</em></h1><p>Controleer de gegevens voordat je de deelname definitief bevestigt.</p></div><div class="ib-hero-mark" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN AAN DE START</small></span></div></header>
+
+    <section class="ib-confirm-card" aria-labelledby="ib-confirm-titel">
+        <div class="ib-confirm-heading"><span class="ib-confirm-icon" aria-hidden="true">✓</span><div><p class="ib-kicker">CONTROLEER DE GEGEVENS</p><h2 id="ib-confirm-titel">Deelname bevestigen</h2><p>Controleer of dit de juiste zwemmer en reeks zijn.</p></div></div>
+        <dl class="ib-facts"><div><dt>Zwemmer</dt><dd>@Model.ZwemmerNaam</dd></div><div><dt>Wedstrijd</dt><dd>@Model.WedstrijdNaam</dd></div><div><dt>Datum</dt><dd>@Model.WedstrijdDatum.ToString("dd/MM/yyyy")</dd></div><div><dt>Reeks</dt><dd>@Model.ReeksNaam · @Model.Geslacht</dd></div><div><dt>Startuur</dt><dd>@Model.Startuur</dd></div></dl>
+        <div class="ib-explanation"><strong>Wat gebeurt er na bevestiging?</strong><p>De deelname verschijnt op de publieke wedstrijdpagina. De zwemmer en gekoppelde ouders ontvangen een e-mail. De zwemmer kan de deelname daarna niet meer zelf annuleren.</p></div>
+        <div class="ib-confirm-actions"><a class="ib-button ib-button-light" asp-action="Index" asp-route-wedstrijdId="@filterWedstrijdId">Terug naar overzicht</a><form asp-action="Bevestigen" asp-route-id="@Model.Id" method="post"><input type="hidden" name="wedstrijdId" value="@filterWedstrijdId" /><input type="hidden" name="bevestigd" value="true" /><button type="submit" class="ib-button ib-button-blue">Definitief bevestigen <span aria-hidden="true">→</span></button></form></div>
+    </section>
+</div>
