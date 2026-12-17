@@ -1,0 +1,112 @@
+@model List<Zwemclub.ViewModels.FaqCategorieViewModel>
+@{
+    ViewData["Title"] = "Veelgestelde vragen";
+    var aantalVragen = Model.Sum(categorie => categorie.Vragen.Count);
+    var iconen = new Dictionary<string, string>
+    {
+        ["account"] = "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4.5 21a7.5 7.5 0 0 1 15 0\"/>",
+        ["wedstrijd"] = "<path d=\"M8 4h8v4a4 4 0 0 1-8 0V4ZM8 6H5v1a4 4 0 0 0 4 4M16 6h3v1a4 4 0 0 1-4 4M12 12v4M8 20h8M9 16h6v4\"/>",
+        ["ouders"] = "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1\"/>",
+        ["carpool"] = "<path d=\"M3 13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v4a1 1 0 0 1-1 1h-1.2M3 13v4a1 1 0 0 0 1 1h1.2M3 13h18M9.3 18h5.4\"/><circle cx=\"7.5\" cy=\"18\" r=\"1.8\"/><circle cx=\"16.5\" cy=\"18\" r=\"1.8\"/>",
+        ["privacy"] = "<path d=\"M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z\"/><path d=\"m9 12 2 2 4-4\"/>"
+    };
+    string Icoon(string sleutel) => iconen.TryGetValue(sleutel, out var pad) ? pad : iconen["account"];
+}
+
+<div class="pp-page faq-page">
+    <section class="pp-hero pp-hero-faq" aria-labelledby="faq-titel">
+        <div class="pp-hero-inhoud">
+            <p class="pp-label"><span></span> VEELGESTELDE VRAGEN</p>
+            <h1 id="faq-titel">Jouw vragen, <em>onze antwoorden.</em></h1>
+            <p>Over lid worden, wedstrijden, carpoolen en meer. Vind hier snel het antwoord dat je zoekt.</p>
+            <div class="faq-zoek" data-faq-zoek hidden>
+                <label for="faq-zoekveld">Zoek een vraag</label>
+                <div class="faq-zoek-veld">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input id="faq-zoekveld" type="search" placeholder="Bijvoorbeeld: wachtwoord, carpool of resultaten" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="pp-hero-badge" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>@aantalVragen ANTWOORDEN KLAAR</small></span></div>
+    </section>
+
+    <nav class="faq-snel" aria-label="Kies een onderwerp">
+        @foreach (var categorie in Model)
+        {
+            <a href="#@categorie.Id" class="faq-snel-link">
+                <span class="faq-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">@Html.Raw(Icoon(categorie.Icoon))</svg></span>
+                <span><strong>@categorie.Titel</strong><small>@categorie.Vragen.Count @(categorie.Vragen.Count == 1 ? "vraag" : "vragen")</small></span>
+            </a>
+        }
+    </nav>
+
+    <section class="faq-stappen" aria-labelledby="faq-stappen-titel">
+        <div class="faq-stappen-kop">
+            <p class="pp-kicker"><span></span> IN VIER SLAGEN</p>
+            <h2 id="faq-stappen-titel">Zo werkt een wedstrijd<span>.</span></h2>
+        </div>
+        <ol class="faq-stappen-lijst">
+            <li><span class="faq-stap-nummer">01</span><strong>Inschrijven</strong><p>Je trainer schrijft je in voor een reeks, vóór de inschrijfdeadline.</p></li>
+            <li><span class="faq-stap-nummer">02</span><strong>Bevestigen</strong><p>De trainer maakt je deelname definitief. Je krijgt een e-mail.</p></li>
+            <li><span class="faq-stap-nummer">03</span><strong>Samen op weg</strong><p>Vraag een plaats aan in een carpool. De chauffeur bevestigt.</p></li>
+            <li><span class="faq-stap-nummer">04</span><strong>Resultaten</strong><p>Je tijd en plaats verschijnen online na de wedstrijd.</p></li>
+        </ol>
+    </section>
+
+    <p class="faq-zoekstatus" data-faq-status aria-live="polite"></p>
+    <div class="pp-leeg faq-geen" data-faq-leeg hidden>
+        <span class="pp-leeg-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg></span>
+        <div><strong>Geen vragen gevonden</strong><p>Probeer een ander woord of <a asp-controller="Contact" asp-action="Index">stel je vraag rechtstreeks aan de club</a>.</p></div>
+    </div>
+
+    @for (var c = 0; c < Model.Count; c++)
+    {
+        var categorie = Model[c];
+        <section id="@categorie.Id" class="pp-sectie faq-categorie" data-faq-categorie aria-labelledby="@categorie.Id-titel">
+            <header class="faq-categorie-kop">
+                <span class="faq-icoon faq-icoon-groot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">@Html.Raw(Icoon(categorie.Icoon))</svg></span>
+                <p class="pp-kicker"><span></span> ONDERWERP @((c + 1).ToString("00")) / @Model.Count.ToString("00")</p>
+                <h2 id="@categorie.Id-titel">@categorie.Titel<span>.</span></h2>
+                <p>@categorie.Omschrijving</p>
+                <span class="pp-aantal">@categorie.Vragen.Count @(categorie.Vragen.Count == 1 ? "vraag" : "vragen")</span>
+            </header>
+            <div class="faq-lijst">
+                @for (var v = 0; v < categorie.Vragen.Count; v++)
+                {
+                    var vraag = categorie.Vragen[v];
+                    <details class="faq-vraag" id="@categorie.Id-@(v + 1)" data-faq-vraag>
+                        <summary>
+                            <span class="faq-nummer" aria-hidden="true">@((v + 1).ToString("00"))</span>
+                            <span class="faq-vraag-tekst">@vraag.Vraag</span>
+                            <span class="faq-plus" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-antwoord">
+                            <p>@vraag.Antwoord</p>
+                            @if (vraag.LinkTekst != null && vraag.LinkController != null)
+                            {
+                                <a asp-controller="@vraag.LinkController" asp-action="@(vraag.LinkActie ?? "Index")">@vraag.LinkTekst <span aria-hidden="true">→</span></a>
+                            }
+                        </div>
+                    </details>
+                }
+            </div>
+        </section>
+    }
+
+    <section class="faq-cta" aria-labelledby="faq-cta-titel">
+        <div class="faq-cta-golf" aria-hidden="true"><img src="~/images/golven.svg" alt="" /></div>
+        <div>
+            <p class="pp-label"><span></span> NOG EEN VRAAG?</p>
+            <h2 id="faq-cta-titel">Staat je vraag er <em>niet tussen?</em></h2>
+            <p>We helpen je graag verder. Neem contact op met de voorzitter van de club.</p>
+        </div>
+        <div class="faq-cta-acties">
+            <a class="pp-knop pp-knop-aqua" asp-controller="Contact" asp-action="Index">Neem contact op <span aria-hidden="true">→</span></a>
+            <a class="pp-knop faq-knop-licht" asp-controller="Wedstrijden" asp-action="Index">Bekijk wedstrijden <span aria-hidden="true">↗</span></a>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/js/faq.js" asp-append-version="true"></script>
+}
