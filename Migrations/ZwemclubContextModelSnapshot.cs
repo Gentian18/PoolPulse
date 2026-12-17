@@ -746,7 +746,7 @@ namespace Zwemclub.Migrations
                     b.Property<DateOnly>("DatumAanvraag")
                         .HasColumnType("date");
 
-                    b.Property<DateOnly>("DatumBevestigd")
+                    b.Property<DateOnly?>("DatumBevestigd")
                         .HasColumnType("date");
 
                     b.Property<string>("GebruikerId")
@@ -1039,6 +1039,22 @@ namespace Zwemclub.Migrations
                             IsVerwijderd = false,
                             Naam = "Wachtwoord opnieuw instellen",
                             Onderwerp = "Wachtwoord opnieuw instellen"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Body = "{Aanvrager} vraagt {AantalPersonen} plaats(en) aan voor je carpool.\n\nWedstrijd: {Wedstrijd}\nVertrekplaats: {Vertrekplaats}\nVertrek: {Vertrek}\n\nBekijk de aanvraag op PoolPulse.",
+                            IsVerwijderd = false,
+                            Naam = "Carpoolaanvraag ontvangen",
+                            Onderwerp = "Nieuwe carpoolaanvraag: {Wedstrijd}"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Body = "Je aanvraag voor {AantalPersonen} plaats(en) is bevestigd.\n\nChauffeur: {Chauffeur}\nWedstrijd: {Wedstrijd}\nVertrekplaats: {Vertrekplaats}\nVertrek: {Vertrek}",
+                            IsVerwijderd = false,
+                            Naam = "Carpoolaanvraag bevestigd",
+                            Onderwerp = "Je carpoolaanvraag is bevestigd: {Wedstrijd}"
                         });
                 });
 

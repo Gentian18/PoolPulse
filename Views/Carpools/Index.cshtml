@@ -1,6 +1,7 @@
 @model Zwemclub.ViewModels.CarpoolLijstViewModel
 @{
     ViewData["Title"] = "Carpools";
+    var gebruikerId = ViewData["GebruikerId"] as string;
 }
 
 <div class="pp-page carpool-pagina">
@@ -26,6 +27,10 @@
         @if (TempData["Melding"] is string melding)
         {
             <div class="alert alert-success" role="status">@melding</div>
+        }
+        @if (TempData["CarpoolMelding"] is string carpoolMelding)
+        {
+            <div class="alert @(TempData["CarpoolWaarschuwing"] is true ? "alert-warning" : "alert-success")" role="status">@carpoolMelding</div>
         }
         <form asp-action="Index" method="get" class="carpool-filter">
             <div class="carpool-veld">
@@ -54,6 +59,34 @@
                         <h4>@carpool.WedstrijdNaam · @carpool.WedstrijdDatum.ToString("dd/MM/yyyy")</h4>
                         <p><span aria-hidden="true">⌖</span> @carpool.VertrekPlaats</p>
                         <p><span aria-hidden="true">◷</span> <time datetime="@carpool.VertrekUur.ToString("yyyy-MM-ddTHH:mm")">@carpool.VertrekUur.ToString("dd/MM/yyyy · HH:mm")</time></p>
+                        @if (User.IsInRole("Ouder") || User.IsInRole("Zwemmer"))
+                        {
+                            <div class="carpool-rit-acties">
+                                @if (carpool.ChauffeurId == gebruikerId)
+                                {
+                                    <a class="pp-knop pp-knop-blauw" asp-controller="CarpoolAanvragen" asp-action="Index" asp-route-id="@carpool.Id">Bekijk aanvragen <span aria-hidden="true">→</span></a>
+                                }
+                                else if (carpool.HeeftAanvraag)
+                                {
+                                    <span class="carpool-aanvraag-status @(carpool.AanvraagBevestigd ? "carpool-aanvraag-bevestigd" : "")">@(carpool.AanvraagBevestigd ? "Bevestigd" : "Aanvraag in afwachting")</span>
+                                }
+                                else if (carpool.AantalBeschikbarePlaatsen > 0)
+                                {
+                                    <form asp-controller="CarpoolAanvragen" asp-action="Aanvragen" asp-route-id="@carpool.Id" method="post">
+                                        <label for="plaatsen-@carpool.Id">Aantal plaatsen</label>
+                                        <div class="carpool-aanvraag-rij">
+                                            <input id="plaatsen-@carpool.Id" name="aantalPersonen" type="number" min="1" max="@carpool.AantalBeschikbarePlaatsen" value="1" required />
+                                            <button class="pp-knop pp-knop-blauw" type="submit">Aanvragen <span aria-hidden="true">→</span></button>
+                                        </div>
+                                        <small>De chauffeur bevestigt je aanvraag.</small>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="carpool-aanvraag-status">Geen plaatsen beschikbaar</span>
+                                }
+                            </div>
+                        }
                     </article>
                 }
             </div>

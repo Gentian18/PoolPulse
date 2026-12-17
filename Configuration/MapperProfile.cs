@@ -191,14 +191,45 @@ public static class MapperProfile
         AantalBeschikbarePlaatsen = bron.AantalBeschikbarePlaatsen!.Value
     };
 
-    public static readonly Expression<Func<Carpool, CarpoolOverzichtViewModel>> CarpoolOverzicht = carpool => new CarpoolOverzichtViewModel
+    public static Expression<Func<Carpool, CarpoolOverzichtViewModel>> CarpoolOverzicht(string gebruikerId) => carpool => new CarpoolOverzichtViewModel
     {
+        Id = carpool.Id,
+        ChauffeurId = carpool.OuderId,
+        HeeftAanvraag = carpool.Deelnemers.Any(d => d.GebruikerId == gebruikerId),
+        AanvraagBevestigd = carpool.Deelnemers.Any(d => d.GebruikerId == gebruikerId && d.IsBevestigd),
         WedstrijdNaam = carpool.Wedstrijd.Naam,
         WedstrijdDatum = carpool.Wedstrijd.Datum,
         Chauffeur = (carpool.Ouder.Voornaam ?? "") + " " + (carpool.Ouder.Naam ?? ""),
         VertrekPlaats = carpool.VertrekPlaats,
         VertrekUur = carpool.VertrekUur,
         AantalBeschikbarePlaatsen = carpool.AantalBeschikbarePlaatsen
+    };
+
+    public static GebruikerCarpool NaarCarpoolAanvraag(int carpoolId, string gebruikerId, int aantalPersonen) => new()
+    {
+        CarpoolId = carpoolId,
+        GebruikerId = gebruikerId,
+        AantalPersonen = aantalPersonen,
+        DatumAanvraag = DateOnly.FromDateTime(DateTime.Today)
+    };
+
+    public static readonly Expression<Func<Carpool, CarpoolAanvragenViewModel>> CarpoolAanvragen = carpool => new CarpoolAanvragenViewModel
+    {
+        Id = carpool.Id,
+        WedstrijdNaam = carpool.Wedstrijd.Naam,
+        VertrekPlaats = carpool.VertrekPlaats,
+        VertrekUur = carpool.VertrekUur,
+        AantalBeschikbarePlaatsen = carpool.AantalBeschikbarePlaatsen,
+        Aanvragen = carpool.Deelnemers.Where(d => d.Gebruiker.IsActief && d.Gebruiker.IsVerwijderd != true)
+            .OrderBy(d => d.IsBevestigd).ThenBy(d => d.DatumAanvraag)
+            .Select(d => new CarpoolAanvraagViewModel
+            {
+                Id = d.Id,
+                Naam = (d.Gebruiker.Voornaam ?? "") + " " + (d.Gebruiker.Naam ?? ""),
+                AantalPersonen = d.AantalPersonen,
+                IsBevestigd = d.IsBevestigd,
+                DatumAanvraag = d.DatumAanvraag
+            }).ToList()
     };
 
     public static Plaats NaarPlaats(WedstrijdToevoegenViewModel bron) => new()
