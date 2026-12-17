@@ -23,6 +23,7 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddScoped<IMailSjabloonService, MailSjabloonService>();
 builder.Services.AddScoped<IInschrijvingBevestigingMailService, InschrijvingBevestigingMailService>();
+builder.Services.AddScoped<ICarpoolMailService, CarpoolMailService>();
 
 builder.Services.ConfigureApplicationCookie(options =>
 {

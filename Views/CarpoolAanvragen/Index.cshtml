@@ -1,0 +1,60 @@
+@model Zwemclub.ViewModels.CarpoolAanvragenViewModel
+@{
+    ViewData["Title"] = "Carpoolaanvragen";
+}
+
+<div class="pp-page carpool-pagina">
+    <a asp-controller="Carpools" asp-action="Index" class="pp-terug"><span aria-hidden="true">←</span> Terug naar carpools</a>
+    <section class="pp-hero pp-hero-wedstrijden carpool-hero" aria-labelledby="aanvragen-titel">
+        <div class="pp-hero-inhoud">
+            <p class="pp-label"><span></span> SAMEN OP WEG</p>
+            <h1 id="aanvragen-titel">Samen naar de <em>wedstrijd.</em></h1>
+            <p>Bekijk de aanvragen voor je rit en bevestig wie kan meerijden.</p>
+        </div>
+        <div class="pp-hero-badge" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN OP WEG</small></span></div>
+    </section>
+
+    <section class="pp-sectie">
+        <div class="pp-sectiekop">
+            <div><p class="pp-kicker">JOUW CARPOOL</p><h2>Aanvragen voor je rit<span>.</span></h2><p>@Model.WedstrijdNaam · @Model.VertrekPlaats · @Model.VertrekUur.ToString("dd/MM/yyyy · HH:mm")</p></div>
+            <span class="carpool-plaatsen">@Model.AantalBeschikbarePlaatsen @(Model.AantalBeschikbarePlaatsen == 1 ? "plaats vrij" : "plaatsen vrij")</span>
+        </div>
+        @if (TempData["CarpoolMelding"] is string melding)
+        {
+            <div class="alert @(TempData["CarpoolWaarschuwing"] is true ? "alert-warning" : "alert-success")" role="status">@melding</div>
+        }
+        <div class="carpool-aanvragen-paneel">
+            @if (Model.Aanvragen.Count == 0)
+            {
+                <div class="pp-leeg"><div><strong>Nog geen aanvragen</strong><p>Wanneer iemand wil meerijden, verschijnt de aanvraag hier.</p></div></div>
+            }
+            else
+            {
+                @foreach (var aanvraag in Model.Aanvragen)
+                {
+                    <article class="carpool-aanvraag">
+                        <div>
+                            <h3>@aanvraag.Naam</h3>
+                            <p>@aanvraag.AantalPersonen @(aanvraag.AantalPersonen == 1 ? "plaats" : "plaatsen") aangevraagd · @aanvraag.DatumAanvraag.ToString("dd/MM/yyyy")</p>
+                        </div>
+                        @if (aanvraag.IsBevestigd)
+                        {
+                            <span class="carpool-aanvraag-status carpool-aanvraag-bevestigd">Bevestigd</span>
+                        }
+                        else if (aanvraag.AantalPersonen > Model.AantalBeschikbarePlaatsen)
+                        {
+                            <span class="carpool-aanvraag-status">Onvoldoende plaatsen</span>
+                        }
+                        else
+                        {
+                            <form asp-action="Bevestigen" asp-route-id="@aanvraag.Id" method="post">
+                                <input type="hidden" name="carpoolId" value="@Model.Id" />
+                                <button type="submit" class="pp-knop pp-knop-blauw">Bevestigen <span aria-hidden="true">→</span></button>
+                            </form>
+                        }
+                    </article>
+                }
+            }
+        </div>
+    </section>
+</div>

@@ -28,12 +28,35 @@ namespace Zwemclub.ViewModels
 
     public class CarpoolOverzichtViewModel
     {
+        public int Id { get; set; }
+        public string ChauffeurId { get; set; } = string.Empty;
+        public bool HeeftAanvraag { get; set; }
+        public bool AanvraagBevestigd { get; set; }
         public string WedstrijdNaam { get; set; } = string.Empty;
         public DateOnly WedstrijdDatum { get; set; }
         public string Chauffeur { get; set; } = string.Empty;
         public string VertrekPlaats { get; set; } = string.Empty;
         public DateTime VertrekUur { get; set; }
         public int AantalBeschikbarePlaatsen { get; set; }
+    }
+
+    public class CarpoolAanvraagViewModel
+    {
+        public int Id { get; set; }
+        public string Naam { get; set; } = string.Empty;
+        public int AantalPersonen { get; set; }
+        public bool IsBevestigd { get; set; }
+        public DateOnly DatumAanvraag { get; set; }
+    }
+
+    public class CarpoolAanvragenViewModel
+    {
+        public int Id { get; set; }
+        public string WedstrijdNaam { get; set; } = string.Empty;
+        public DateTime VertrekUur { get; set; }
+        public string VertrekPlaats { get; set; } = string.Empty;
+        public int AantalBeschikbarePlaatsen { get; set; }
+        public List<CarpoolAanvraagViewModel> Aanvragen { get; set; } = [];
     }
 
     public class CarpoolLijstViewModel

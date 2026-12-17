@@ -727,6 +727,20 @@ namespace Zwemclub.Data
                 Naam = "Wachtwoord opnieuw instellen",
                 Onderwerp = "Wachtwoord opnieuw instellen",
                 Body = "Gebruik deze link om je wachtwoord opnieuw in te stellen. De link is één dag geldig.\n\n{ResetLink}"
+            },
+            new Mail
+            {
+                Id = MailSjablonen.CarpoolAanvraag,
+                Naam = "Carpoolaanvraag ontvangen",
+                Onderwerp = "Nieuwe carpoolaanvraag: {Wedstrijd}",
+                Body = "{Aanvrager} vraagt {AantalPersonen} plaats(en) aan voor je carpool.\n\nWedstrijd: {Wedstrijd}\nVertrekplaats: {Vertrekplaats}\nVertrek: {Vertrek}\n\nBekijk de aanvraag op PoolPulse."
+            },
+            new Mail
+            {
+                Id = MailSjablonen.CarpoolBevestigd,
+                Naam = "Carpoolaanvraag bevestigd",
+                Onderwerp = "Je carpoolaanvraag is bevestigd: {Wedstrijd}",
+                Body = "Je aanvraag voor {AantalPersonen} plaats(en) is bevestigd.\n\nChauffeur: {Chauffeur}\nWedstrijd: {Wedstrijd}\nVertrekplaats: {Vertrekplaats}\nVertrek: {Vertrek}"
             });
 
         }

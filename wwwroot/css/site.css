@@ -2959,6 +2959,22 @@ body:not(.auth-body) { background: #f2f7fa; }
 .carpool-rit p { margin: 6px 0 0; color: #5e788a; font-size: 12px; overflow-wrap: anywhere; }
 .carpool-rit p > span:first-child { display: inline-block; width: 20px; color: #168a90; font-size: 15px; }
 .carpool-wedstrijd-link { margin-top: 22px; }
+.carpool-rit-acties { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e3edf3; }
+.carpool-rit-acties form { display: grid; gap: 8px; }
+.carpool-rit-acties label { color: #173a53; font-size: 12px; font-weight: 700; }
+.carpool-aanvraag-rij { display: flex; align-items: stretch; gap: 9px; }
+.carpool-aanvraag-rij input { width: 75px; min-width: 0; padding: 9px; border: 1px solid #cbdde7; border-radius: 9px; color: #173a53; }
+.carpool-aanvraag-rij .pp-knop { flex: 1; justify-content: center; }
+.carpool-rit-acties small { color: #718b9b; font-size: 12px; }
+.carpool-aanvraag-status { display: inline-block; padding: 6px 10px; border-radius: 20px; background: #fff3d8; color: #805500; font-size: 12px; font-weight: 700; }
+.carpool-aanvraag-bevestigd { background: #dcf4ed; color: #176d50; }
+.carpool-aanvragen-paneel { padding: 8px 24px; border: 1px solid #dceaf2; border-radius: 18px; background: #fff; box-shadow: 0 10px 24px rgba(20, 64, 91, .06); }
+.carpool-aanvraag { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; }
+.carpool-aanvraag + .carpool-aanvraag { border-top: 1px solid #e3edf3; }
+.carpool-aanvraag h3 { margin: 0 0 5px; font-size: 15px; font-weight: 800; }
+.carpool-aanvraag p { margin: 0; color: #5e788a; font-size: 13px; }
+.carpool-aanvraag-rij input:focus-visible { outline: 2px solid #1769e8; outline-offset: 2px; }
+@media (max-width: 575px) { .carpool-aanvraag { align-items: flex-start; flex-direction: column; } }
 .carpool-pagina button:focus-visible { outline: 3px solid #1769e8; outline-offset: 3px; }
 @media (max-width: 767px) {
     .carpool-indeling { grid-template-columns: 1fr; }
