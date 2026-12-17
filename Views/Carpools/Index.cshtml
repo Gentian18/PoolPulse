@@ -2,6 +2,7 @@
 @{
     ViewData["Title"] = "Carpools";
     var gebruikerId = ViewData["GebruikerId"] as string;
+    var magCarpoolen = User.IsInRole("Ouder") || User.IsInRole("Zwemmer") || User.IsInRole("Voorzitter");
 }
 
 <div class="pp-page carpool-pagina">
@@ -11,7 +12,7 @@
             <p class="pp-label"><span></span> SAMEN OP WEG</p>
             <h1 id="carpool-titel">Samen naar de <em>wedstrijd.</em></h1>
             <p>Bekijk de ritten van clubleden en maak het elkaar makkelijker om aan de start te verschijnen.</p>
-            @if (User.IsInRole("Ouder") || User.IsInRole("Zwemmer"))
+            @if (magCarpoolen)
             {
                 <a class="pp-knop pp-knop-aqua" asp-action="Toevoegen" asp-route-wedstrijdId="@Model.WedstrijdId">Maak een carpool <span aria-hidden="true">→</span></a>
             }
@@ -59,7 +60,7 @@
                         <h4>@carpool.WedstrijdNaam · @carpool.WedstrijdDatum.ToString("dd/MM/yyyy")</h4>
                         <p><span aria-hidden="true">⌖</span> @carpool.VertrekPlaats</p>
                         <p><span aria-hidden="true">◷</span> <time datetime="@carpool.VertrekUur.ToString("yyyy-MM-ddTHH:mm")">@carpool.VertrekUur.ToString("dd/MM/yyyy · HH:mm")</time></p>
-                        @if (User.IsInRole("Ouder") || User.IsInRole("Zwemmer"))
+                        @if (magCarpoolen)
                         {
                             <div class="carpool-rit-acties">
                                 @if (carpool.ChauffeurId == gebruikerId)
