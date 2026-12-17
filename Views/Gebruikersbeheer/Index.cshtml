@@ -1,0 +1,34 @@
+@model List<Zwemclub.ViewModels.GebruikersbeheerViewModel>
+@{
+    ViewData["Title"] = "Gebruikersbeheer";
+}
+<div class="container py-4">
+    <h1>Gebruikersbeheer</h1>
+    <p>Ken de trainerrol toe aan een actieve gebruiker.</p>
+    @if (TempData["Melding"] is string melding) { <div class="alert alert-success" role="status">@melding</div> }
+    @if (TempData["Fout"] is string fout) { <div class="alert alert-danger" role="alert">@fout</div> }
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Naam</th><th>E-mailadres</th><th>Trainerrol</th></tr></thead>
+            <tbody>
+            @foreach (var gebruiker in Model)
+            {
+                <tr>
+                    <td>@gebruiker.Naam</td><td>@gebruiker.Email</td>
+                    <td>
+                    @if (gebruiker.IsTrainer) { <span>Trainer</span> }
+                    else
+                    {
+                        <form asp-action="TrainerToekennen" method="post">
+                            <input type="hidden" name="id" value="@gebruiker.Id" />
+                            <button type="submit" class="btn btn-primary">Trainerrol toekennen</button>
+                        </form>
+                    }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <a asp-controller="Dashboard" asp-action="Voorzitter">Terug naar dashboard</a>
+</div>

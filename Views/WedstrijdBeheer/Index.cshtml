@@ -12,7 +12,10 @@
             <p class="wb-eyebrow"><span></span> WEDSTRIJDBEHEER</p>
             <h1>Elke wedstrijd begint <em>hier.</em></h1>
             <p>Van de eerste start tot het laatste keerpunt: houd alle wedstrijden van je club overzichtelijk bij elkaar.</p>
-            <a asp-action="Toevoegen" class="wb-button wb-button-aqua"><span aria-hidden="true">＋</span> Wedstrijd toevoegen <span aria-hidden="true">→</span></a>
+            @if (User.IsInRole("Voorzitter"))
+            {
+                <a asp-action="Toevoegen" class="wb-button wb-button-aqua"><span aria-hidden="true">＋</span> Wedstrijd toevoegen <span aria-hidden="true">→</span></a>
+            }
         </div>
         <div class="wb-hero-image" aria-hidden="true"></div>
         <div class="wb-hero-badge" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN AAN DE START</small></span></div>

@@ -8,7 +8,7 @@ using Zwemclub.ViewModels.Kinderen;
 
 namespace Zwemclub.Controllers
 {
-    [Authorize(Roles = "Ouder")]
+    [Authorize(Roles = "Ouder,Voorzitter")]
     public class KinderenController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -50,7 +50,7 @@ namespace Zwemclub.Controllers
 
             IEnumerable<Gebruiker> kinderen = gebruikers.Where(g =>
                 gekoppeldeKinderen.Any(k =>
-                    k.VoogdId == ouder.Id &&
+                    (User.IsInRole("Voorzitter") || k.VoogdId == ouder.Id) &&
                     k.ZwemmerId == g.Id));
 
             KinderenViewModel vm = new KinderenViewModel
@@ -78,7 +78,7 @@ namespace Zwemclub.Controllers
                 k.VoogdId == ouder.Id &&
                 k.ZwemmerId == id);
 
-            if (!isGekoppeld)
+            if (!isGekoppeld && !User.IsInRole("Voorzitter"))
             {
                 return Forbid();
             }

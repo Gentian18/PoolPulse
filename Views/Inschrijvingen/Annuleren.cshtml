@@ -4,7 +4,14 @@
 }
 
 <div class="annulering-pagina">
-    <a class="annulering-terug" asp-controller="Dashboard" asp-action="Zwemmer">← Terug naar mijn wedstrijden</a>
+    @if (User.IsInRole("Voorzitter"))
+    {
+        <a class="annulering-terug" asp-action="Beheer" asp-route-zwemmerId="@ViewBag.ZwemmerId">← Terug naar inschrijvingen</a>
+    }
+    else
+    {
+        <a class="annulering-terug" asp-controller="Dashboard" asp-action="Zwemmer">← Terug naar mijn wedstrijden</a>
+    }
     <header class="annulering-hero">
         <p>Mijn wedstrijden</p>
         <h1>Inschrijving annuleren</h1>
@@ -14,12 +21,19 @@
         <h2 id="annulering-titel">@Model.WedstrijdNaam</h2>
         <p>@Model.Datum.ToString("dd/MM/yyyy") · @Model.ReeksNaam · @Model.Startuur</p>
         <p>De annulering en je reden worden per e-mail gedeeld met jou, je gekoppelde ouders en je trainer.</p>
-        <form asp-action="Annuleren" asp-route-id="@Model.Id" method="post">
+        <form asp-action="Annuleren" asp-route-id="@Model.Id" asp-route-zwemmerId="@ViewBag.ZwemmerId" method="post">
             <label asp-for="Reden"></label>
             <textarea asp-for="Reden" rows="4" maxlength="256"></textarea>
             <span asp-validation-for="Reden" class="annulering-fout"></span>
             <div class="annulering-acties">
-                <a asp-controller="Dashboard" asp-action="Zwemmer">Terug</a>
+                @if (User.IsInRole("Voorzitter"))
+                {
+                    <a asp-action="Beheer" asp-route-zwemmerId="@ViewBag.ZwemmerId">Terug</a>
+                }
+                else
+                {
+                    <a asp-controller="Dashboard" asp-action="Zwemmer">Terug</a>
+                }
                 <button type="submit">Bevestig annulering</button>
             </div>
         </form>

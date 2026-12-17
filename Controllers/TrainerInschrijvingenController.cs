@@ -5,7 +5,7 @@ using Zwemclub.ViewModels;
 
 namespace Zwemclub.Controllers;
 
-[Authorize(Roles = "Trainer")]
+[Authorize(Roles = "Trainer,Voorzitter")]
 public class TrainerInschrijvingenController(
     ZwemclubContext context, UserManager<Gebruiker> userManager, IEmailService emailService,
     ILogger<TrainerInschrijvingenController> logger) : Controller
@@ -25,6 +25,7 @@ public class TrainerInschrijvingenController(
     {
         var trainerId = userManager.GetUserId(User);
         if (trainerId == null) return Unauthorized();
+        bool isVoorzitter = User.IsInRole("Voorzitter");
         var ids = model.ZwemmerIds.Where(id => !string.IsNullOrWhiteSpace(id)).Distinct().ToList();
         if (!model.WedstrijdId.HasValue || !model.ReeksId.HasValue || ids.Count == 0)
             ModelState.AddModelError("", "Kies een wedstrijd, een reeks en minstens één zwemmer.");
@@ -48,7 +49,7 @@ public class TrainerInschrijvingenController(
             if (reeks == null || reeks.Wedstrijd.DeadlineInschrijven <= DateTime.Now)
                 ModelState.AddModelError("", "Deze reeks bestaat niet meer of de inschrijfdeadline is verstreken.");
 
-            zwemmers = await context.TrainerGroepen.Where(g => g.TrainerId == trainerId &&
+            zwemmers = await context.TrainerGroepen.Where(g => (isVoorzitter || g.TrainerId == trainerId) &&
                     g.DatumVanaf <= vandaag && g.DatumTot > vandaag && ids.Contains(g.ZwemmerId) &&
                     g.Zwemmer.IsActief && g.Zwemmer.IsVerwijderd != true)
                 .Select(g => g.Zwemmer).Distinct().ToListAsync();
@@ -113,6 +114,7 @@ public class TrainerInschrijvingenController(
     {
         var nu = DateTime.Now;
         var vandaag = DateOnly.FromDateTime(nu);
+        bool isVoorzitter = User.IsInRole("Voorzitter");
         model.Wedstrijden = await context.Wedstrijden.AsNoTracking()
             .Where(w => !w.IsVerwijderd && w.DeadlineInschrijven > nu)
             .OrderBy(w => w.Datum).ThenBy(w => w.Naam).Select(MapperProfile.InschrijvingWedstrijd).ToListAsync();
@@ -125,7 +127,7 @@ public class TrainerInschrijvingenController(
         ModelState.Remove(nameof(model.WedstrijdId));
         ModelState.Remove(nameof(model.ReeksId));
         model.Zwemmers = await context.TrainerGroepen.AsNoTracking()
-            .Where(g => g.TrainerId == trainerId && g.DatumVanaf <= vandaag && g.DatumTot > vandaag &&
+            .Where(g => (isVoorzitter || g.TrainerId == trainerId) && g.DatumVanaf <= vandaag && g.DatumTot > vandaag &&
                 g.Zwemmer.IsActief && g.Zwemmer.IsVerwijderd != true)
             .Select(g => g.Zwemmer).Distinct().OrderBy(z => z.Naam).ThenBy(z => z.Voornaam)
             .Select(MapperProfile.InschrijvingZwemmer).ToListAsync();
