@@ -56,7 +56,15 @@
                                     "Geannuleerd" => "gebruiker-status-geannuleerd",
                                     _ => "gebruiker-status-ingeschreven"
                                 };
-                                <li><span>@inschrijving.ReeksNaam · @inschrijving.Startuur</span><span class="inschrijving-acties"><span class="gebruiker-dashboard-status @statusClass">@inschrijving.Status</span>
+                                <li><span>@inschrijving.ReeksNaam · @inschrijving.Startuur</span><span class="inschrijving-acties">@if (!string.IsNullOrWhiteSpace(inschrijving.BehaaldeTijd))
+                                    {
+                                        <span>Tijd: @inschrijving.BehaaldeTijd</span>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(inschrijving.BehaaldePlaats))
+                                    {
+                                        <span>Plaats: @inschrijving.BehaaldePlaats</span>
+                                    }
+                                    <span class="gebruiker-dashboard-status @statusClass">@inschrijving.Status</span>
                                     @if (inschrijving.Status == "Ingeschreven")
                                     {
                                         <a class="inschrijving-annuleerknop" asp-controller="Inschrijvingen" asp-action="Annuleren" asp-route-id="@inschrijving.InschrijvingId" aria-label="Annuleer inschrijving voor @inschrijving.ReeksNaam om @inschrijving.Startuur">Annuleren</a>

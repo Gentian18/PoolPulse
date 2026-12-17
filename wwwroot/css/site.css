@@ -2959,6 +2959,22 @@ body:not(.auth-body) { background: #f2f7fa; }
 .carpool-rit p { margin: 6px 0 0; color: #5e788a; font-size: 12px; overflow-wrap: anywhere; }
 .carpool-rit p > span:first-child { display: inline-block; width: 20px; color: #168a90; font-size: 15px; }
 .carpool-wedstrijd-link { margin-top: 22px; }
+.carpool-rit-acties { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e3edf3; }
+.carpool-rit-acties form { display: grid; gap: 8px; }
+.carpool-rit-acties label { color: #173a53; font-size: 12px; font-weight: 700; }
+.carpool-aanvraag-rij { display: flex; align-items: stretch; gap: 9px; }
+.carpool-aanvraag-rij input { width: 75px; min-width: 0; padding: 9px; border: 1px solid #cbdde7; border-radius: 9px; color: #173a53; }
+.carpool-aanvraag-rij .pp-knop { flex: 1; justify-content: center; }
+.carpool-rit-acties small { color: #718b9b; font-size: 12px; }
+.carpool-aanvraag-status { display: inline-block; padding: 6px 10px; border-radius: 20px; background: #fff3d8; color: #805500; font-size: 12px; font-weight: 700; }
+.carpool-aanvraag-bevestigd { background: #dcf4ed; color: #176d50; }
+.carpool-aanvragen-paneel { padding: 8px 24px; border: 1px solid #dceaf2; border-radius: 18px; background: #fff; box-shadow: 0 10px 24px rgba(20, 64, 91, .06); }
+.carpool-aanvraag { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; }
+.carpool-aanvraag + .carpool-aanvraag { border-top: 1px solid #e3edf3; }
+.carpool-aanvraag h3 { margin: 0 0 5px; font-size: 15px; font-weight: 800; }
+.carpool-aanvraag p { margin: 0; color: #5e788a; font-size: 13px; }
+.carpool-aanvraag-rij input:focus-visible { outline: 2px solid #1769e8; outline-offset: 2px; }
+@media (max-width: 575px) { .carpool-aanvraag { align-items: flex-start; flex-direction: column; } }
 .carpool-pagina button:focus-visible { outline: 3px solid #1769e8; outline-offset: 3px; }
 @media (max-width: 767px) {
     .carpool-indeling { grid-template-columns: 1fr; }
@@ -3471,6 +3487,35 @@ body:not(.auth-body) { background: #f2f7fa; }
 .wb-button-outline { margin-top: 22px; border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.08); color: #fff; }
 .wb-button-outline:hover { border-color: #6ce7da; background: rgba(255,255,255,.15); color: #fff; }
 .wb-button:disabled { opacity: .65; cursor: wait; transform: none; }
+
+/* Inschrijvingen definitief bevestigen */
+.ib-page { max-width: 1180px; margin: 34px auto 70px; color: #102747; }
+.ib-breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; color: #6c8497; font-size: 13px; font-weight: 650; }
+.ib-breadcrumb a { color: #376a88; text-decoration: none; }
+.ib-breadcrumb a:hover { color: #1769e8; text-decoration: underline; }
+.ib-hero { position: relative; display: flex; overflow: hidden; min-height: 210px; justify-content: space-between; align-items: flex-end; gap: 20px; padding: 38px; border-radius: 24px; background: radial-gradient(circle at 90% 15%, #219ca74d, transparent 37%), linear-gradient(115deg, #0b203f, #123f67 75%, #155675); box-shadow: 0 15px 35px #0f375120; color: #fff; }
+.ib-hero::after { position: absolute; right: 12%; top: -150px; width: 310px; height: 310px; border: 1px solid #61e9e63d; border-radius: 50%; box-shadow: 0 0 0 36px #61e9e611, 0 0 0 75px #61e9e60d; content: ''; pointer-events: none; }
+.ib-hero > div { position: relative; z-index: 1; }
+.ib-eyebrow, .ib-kicker { margin: 0 0 9px; color: #168d95; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.ib-eyebrow { color: #6ce7da; }.ib-eyebrow span { display: inline-block; width: 24px; height: 2px; margin: 0 8px 3px 0; background: #6ce7da; }
+.ib-hero h1 { margin: 0 0 10px; color: #fff; font-size: clamp(29px, 4vw, 43px); font-weight: 800; letter-spacing: -1.4px; line-height: 1.12; }
+.ib-hero h1 em { color: #6ce7da; font-style: normal; }.ib-hero p:last-child { max-width: 550px; margin: 0; color: #c8ddeb; font-size: 14px; }
+.ib-hero-mark { display: flex; flex: none; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #ffffff24; border-radius: 12px; background: #09263eb8; font-size: 10px; font-weight: 800; letter-spacing: .06em; }.ib-hero-mark img { width: 24px; height: 24px; }.ib-hero-mark small { display: block; margin-top: 2px; color: #75ddd2; font-size: 8px; letter-spacing: .12em; }
+.ib-notice { margin-top: 20px; padding: 15px 18px; border: 1px solid; border-radius: 12px; font-size: 14px; }.ib-notice-success { border-color: #b6e8d8; background: #effcf6; color: #12654d; }.ib-notice-warning { border-color: #f0d7a4; background: #fff8e9; color: #72510e; }
+.ib-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin: 32px 0 18px; }.ib-heading h2 { margin: 0 0 5px; font-size: clamp(23px, 2.8vw, 30px); font-weight: 800; letter-spacing: -.8px; }.ib-heading h2 span { color: #23bdb2; }.ib-heading p:last-child { margin: 0; color: #6c8497; font-size: 13px; }
+.ib-count { flex: none; padding: 7px 12px; border: 1px solid #d5e9f2; border-radius: 30px; background: #edf7fb; color: #416d84; font-size: 12px; font-weight: 700; }
+.ib-panel, .ib-confirm-card { overflow: hidden; border: 1px solid #e0edf5; border-radius: 20px; background: #fff; box-shadow: 0 10px 30px #1b4e6d12; }
+.ib-filter { padding: 22px 24px; border-bottom: 1px solid #edf2f6; }.ib-filter label { display: block; margin-bottom: 7px; color: #31506d; font-size: 13px; font-weight: 750; }.ib-filter > div { display: flex; align-items: stretch; gap: 10px; }.ib-filter select { width: 100%; max-width: 430px; min-height: 44px; padding: 0 12px; border: 1px solid #dce8f1; border-radius: 10px; background: #f7fafc; color: #183853; }
+.ib-row { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-bottom: 1px solid #edf2f6; }.ib-row:last-child { border-bottom: 0; }.ib-avatar { display: grid; flex: none; width: 48px; height: 48px; place-items: center; border-radius: 15px; background: #e8f4fc; color: #1769e8; font-weight: 800; }.ib-row-content { flex: 1; min-width: 0; }.ib-row-label { display: block; margin-bottom: 5px; color: #5b7d92; font-size: 12px; }.ib-row h3 { margin: 0 0 4px; color: #102e4c; font-size: 16px; font-weight: 800; }.ib-row p { margin: 0; color: #6c8497; font-size: 13px; }.ib-row-actions { display: flex; align-items: center; gap: 14px; }.ib-status { white-space: nowrap; padding: 7px 10px; border-radius: 20px; background: #fff6df; color: #8d640e; font-size: 11px; font-weight: 750; }
+.ib-button { display: inline-flex; min-height: 44px; justify-content: center; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid transparent; border-radius: 10px; font-size: 13px; font-weight: 750; text-decoration: none; cursor: pointer; }.ib-button-blue { background: #1769e8; color: #fff; }.ib-button-blue:hover { background: #1056c4; color: #fff; }.ib-button-light { border-color: #dceaf2; background: #fff; color: #345b73; }.ib-button-light:hover { border-color: #a7d6e5; color: #1769e8; }
+.ib-empty { display: flex; align-items: center; gap: 16px; margin: 24px; padding: 22px; border: 1px dashed #cfe5ed; border-radius: 14px; background: #f7fbfc; }.ib-empty > span { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: #e1f8f2; color: #0c8b73; font-weight: 800; }.ib-empty h3 { margin: 0 0 5px; font-size: 16px; font-weight: 800; }.ib-empty p { margin: 0; color: #6c8497; font-size: 13px; }
+.ib-confirm-card { max-width: 760px; margin: 26px auto 0; padding: 30px; }.ib-confirm-heading { display: flex; align-items: flex-start; gap: 15px; }.ib-confirm-icon { display: grid; flex: none; width: 48px; height: 48px; place-items: center; border-radius: 15px; background: #e0f8f2; color: #078e79; font-size: 20px; font-weight: 800; }.ib-confirm-heading h2 { margin: 0 0 4px; font-size: 22px; font-weight: 800; }.ib-confirm-heading p:last-child { margin: 0; color: #6c8497; font-size: 13px; }
+.ib-facts { margin: 25px 0; }.ib-facts > div { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid #edf2f6; }.ib-facts dt { color: #70899b; font-size: 13px; font-weight: 500; }.ib-facts dd { margin: 0; color: #173a56; text-align: right; font-size: 13px; font-weight: 750; }
+.ib-explanation { padding: 16px 18px; border: 1px solid #cceee7; border-radius: 12px; background: #effbf8; color: #24655c; font-size: 13px; }.ib-explanation p { margin: 6px 0 0; line-height: 1.6; }.ib-confirm-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 24px; }.ib-confirm-actions form { margin: 0; }
+.ib-dashboard-link { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 20px; padding: 20px 22px; border: 1px solid #dceaf2; border-radius: 17px; background: #fff; box-shadow: 0 10px 24px #14405b0f; }.ib-dashboard-link strong { color: #113451; font-size: 15px; }.ib-dashboard-link p { margin: 4px 0 0; color: #71899b; font-size: 13px; }.ib-dashboard-link a, .ib-inline-link a { color: #1769e8; font-size: 13px; font-weight: 800; text-decoration: none; }.ib-dashboard-link a:hover, .ib-inline-link a:hover { text-decoration: underline; }.ib-inline-link { margin: 20px 0 -7px; }
+.ib-page a:focus-visible, .ib-page button:focus-visible, .ib-page select:focus-visible, .ib-dashboard-link a:focus-visible, .ib-inline-link a:focus-visible { outline: 3px solid #78b6ff; outline-offset: 3px; }
+@media (max-width: 700px) { .ib-page { margin: 22px auto 45px; }.ib-hero { min-height: 0; padding: 27px 23px; }.ib-hero-mark { display: none; }.ib-heading { align-items: flex-start; flex-direction: column; }.ib-row { flex-wrap: wrap; gap: 12px; padding: 17px 18px; }.ib-row-actions { width: 100%; justify-content: space-between; padding-left: 60px; }.ib-filter { padding: 18px; }.ib-filter > div { flex-wrap: wrap; }.ib-filter select { max-width: none; }.ib-confirm-card { padding: 22px; }.ib-dashboard-link { align-items: flex-start; flex-direction: column; } }
+@media (max-width: 420px) { .ib-row-actions { padding-left: 0; }.ib-confirm-actions, .ib-confirm-actions form, .ib-confirm-actions .ib-button { width: 100%; }.ib-facts > div { flex-direction: column; gap: 4px; }.ib-facts dd { text-align: left; } }
 .wb-button-danger { background: #ad2735; border-color: #ad2735; color: #fff; }
 .wb-button-danger:hover { background: #8f1d2a; color: #fff; }
 .wb-button-danger-outline { border-color: #efc8ca; background: #fff; color: #a22231; }
@@ -3589,3 +3634,21 @@ body:not(.auth-body) { background: #f2f7fa; }
 }
 @media (max-width: 420px) { .wb-form-fields { grid-template-columns: 1fr; }.wb-field-full { grid-column: auto; }.wb-facts > div { flex-direction: column; gap: 4px; }.wb-facts dd { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { .wb-button, .wb-row { transition: none; }.wb-button:hover { transform: none; } }
+
+/* Wedstrijdresultaten ingeven */
+.wr-form { padding: 22px 24px 24px; }
+.wr-uitleg { margin: 0 0 16px; color: #6c8497; font-size: 13px; }.wr-uitleg strong { color: #173a56; }
+.wr-tabel { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.wr-tabel th, .wr-tabel td { padding: 12px 14px; border-top: 1px solid #e8f0f4; vertical-align: top; }
+.wr-tabel thead th { color: #657f91; font-size: 11px; font-weight: 800; }
+.wr-tabel tbody th { padding-top: 22px; color: #102e4c; font-weight: 700; }
+.wr-tabel input { width: 100%; min-width: 110px; max-width: 180px; min-height: 44px; padding: 0 12px; border: 1px solid #dce8f1; border-radius: 10px; background: #f7fafc; color: #183853; }
+.wr-tabel input:focus-visible { outline: 3px solid #78b6ff; outline-offset: 2px; }
+.wr-tabel input.input-validation-error { border-color: #c2412d; background: #fff6f4; }
+.wr-veldfout { display: block; max-width: 220px; margin-top: 6px; color: #b3261e; font-size: 12px; font-weight: 650; }
+.wr-verborgen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wr-acties { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 22px; }
+@media (max-width: 700px) { .wr-form { padding: 18px; }.wr-tabel th, .wr-tabel td { padding: 10px 8px; } }
+.ib-dashboard-link > div { flex: 1; }
+.ib-dashboard-icoon { display: grid; flex: 0 0 44px; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #e8f4fc; color: #1769e8; }
+.ib-dashboard-icoon svg { width: 24px; height: 24px; }

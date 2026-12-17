@@ -7,6 +7,53 @@ namespace Zwemclub.Configuration;
 // Alleen de gegevens die hier expliciet worden genoemd, worden overgenomen.
 public static class MapperProfile
 {
+    public static readonly Expression<Func<InschrijvingWedstrijd, InschrijvingBevestigenRegelViewModel>> InschrijvingTeBevestigen = inschrijving => new()
+    {
+        Id = inschrijving.Id,
+        WedstrijdId = inschrijving.WedstrijdReeks.WedstrijdId,
+        WedstrijdNaam = inschrijving.WedstrijdReeks.Wedstrijd.Naam,
+        WedstrijdDatum = inschrijving.WedstrijdReeks.Wedstrijd.Datum,
+        ZwemmerNaam = (inschrijving.Zwemmer.Voornaam ?? "") + " " + (inschrijving.Zwemmer.Naam ?? ""),
+        ReeksNaam = inschrijving.WedstrijdReeks.ReeksType.Naam,
+        Geslacht = inschrijving.WedstrijdReeks.Geslacht.Naam,
+        Startuur = inschrijving.WedstrijdReeks.Startuur,
+        IngeschrevenOp = inschrijving.DatumInschrijving
+    };
+
+    public static InschrijvingBevestigenViewModel NaarInschrijvingBevestigenOverzicht(
+        List<InschrijvingBevestigenRegelViewModel> inschrijvingen, int? wedstrijdId)
+    {
+        var selectie = inschrijvingen.Any(i => i.WedstrijdId == wedstrijdId) ? wedstrijdId : null;
+        return new InschrijvingBevestigenViewModel
+        {
+            WedstrijdId = selectie,
+            Wedstrijden = inschrijvingen.GroupBy(i => new { i.WedstrijdId, i.WedstrijdNaam, i.WedstrijdDatum })
+                .Select(groep => new InschrijvingBevestigenWedstrijdViewModel
+                {
+                    Id = groep.Key.WedstrijdId, Naam = groep.Key.WedstrijdNaam, Datum = groep.Key.WedstrijdDatum
+                }).OrderBy(wedstrijd => wedstrijd.Datum).ThenBy(wedstrijd => wedstrijd.Naam).ToList(),
+            Inschrijvingen = inschrijvingen.Where(i => !selectie.HasValue || i.WedstrijdId == selectie.Value).ToList()
+        };
+    }
+
+    public static readonly Expression<Func<Wedstrijd, ResultaatKeuzeViewModel>> ResultaatWedstrijd = wedstrijd => new()
+    {
+        Id = wedstrijd.Id, Naam = wedstrijd.Naam, Datum = wedstrijd.Datum
+    };
+
+    public static readonly Expression<Func<WedstrijdReeks, ResultaatKeuzeViewModel>> ResultaatReeks = reeks => new()
+    {
+        Id = reeks.Id, Naam = reeks.ReeksType.Naam + " · " + reeks.Geslacht.Naam + " · " + reeks.Startuur
+    };
+
+    public static readonly Expression<Func<InschrijvingWedstrijd, ResultaatZwemmerViewModel>> ResultaatZwemmer = inschrijving => new()
+    {
+        InschrijvingId = inschrijving.Id,
+        ZwemmerNaam = (inschrijving.Zwemmer.Voornaam ?? "") + " " + (inschrijving.Zwemmer.Naam ?? ""),
+        Tijd = inschrijving.BehaaldeTijd,
+        Plaats = inschrijving.BehaaldePlaats
+    };
+
     public static readonly Expression<Func<Wedstrijd, InschrijvingWedstrijdKeuze>> InschrijvingWedstrijd = wedstrijd => new()
     {
         Id = wedstrijd.Id, Naam = wedstrijd.Naam, Datum = wedstrijd.Datum, Deadline = wedstrijd.DeadlineInschrijven
@@ -120,7 +167,9 @@ public static class MapperProfile
         ReeksNaam = inschrijving.WedstrijdReeks.ReeksType.Naam,
         Startuur = inschrijving.WedstrijdReeks.Startuur,
         Status = inschrijving.DatumAnnulatie != null ? "Geannuleerd" :
-            inschrijving.DatumDefinitief != null ? "Bevestigd" : "Ingeschreven"
+            inschrijving.DatumDefinitief != null ? "Bevestigd" : "Ingeschreven",
+        BehaaldeTijd = inschrijving.BehaaldeTijd,
+        BehaaldePlaats = inschrijving.BehaaldePlaats
     };
 
     public static AnnuleerInschrijvingViewModel NaarAnnuleerInschrijving(InschrijvingWedstrijd inschrijving) => new()
@@ -142,14 +191,45 @@ public static class MapperProfile
         AantalBeschikbarePlaatsen = bron.AantalBeschikbarePlaatsen!.Value
     };
 
-    public static readonly Expression<Func<Carpool, CarpoolOverzichtViewModel>> CarpoolOverzicht = carpool => new CarpoolOverzichtViewModel
+    public static Expression<Func<Carpool, CarpoolOverzichtViewModel>> CarpoolOverzicht(string gebruikerId) => carpool => new CarpoolOverzichtViewModel
     {
+        Id = carpool.Id,
+        ChauffeurId = carpool.OuderId,
+        HeeftAanvraag = carpool.Deelnemers.Any(d => d.GebruikerId == gebruikerId),
+        AanvraagBevestigd = carpool.Deelnemers.Any(d => d.GebruikerId == gebruikerId && d.IsBevestigd),
         WedstrijdNaam = carpool.Wedstrijd.Naam,
         WedstrijdDatum = carpool.Wedstrijd.Datum,
         Chauffeur = (carpool.Ouder.Voornaam ?? "") + " " + (carpool.Ouder.Naam ?? ""),
         VertrekPlaats = carpool.VertrekPlaats,
         VertrekUur = carpool.VertrekUur,
         AantalBeschikbarePlaatsen = carpool.AantalBeschikbarePlaatsen
+    };
+
+    public static GebruikerCarpool NaarCarpoolAanvraag(int carpoolId, string gebruikerId, int aantalPersonen) => new()
+    {
+        CarpoolId = carpoolId,
+        GebruikerId = gebruikerId,
+        AantalPersonen = aantalPersonen,
+        DatumAanvraag = DateOnly.FromDateTime(DateTime.Today)
+    };
+
+    public static readonly Expression<Func<Carpool, CarpoolAanvragenViewModel>> CarpoolAanvragen = carpool => new CarpoolAanvragenViewModel
+    {
+        Id = carpool.Id,
+        WedstrijdNaam = carpool.Wedstrijd.Naam,
+        VertrekPlaats = carpool.VertrekPlaats,
+        VertrekUur = carpool.VertrekUur,
+        AantalBeschikbarePlaatsen = carpool.AantalBeschikbarePlaatsen,
+        Aanvragen = carpool.Deelnemers.Where(d => d.Gebruiker.IsActief && d.Gebruiker.IsVerwijderd != true)
+            .OrderBy(d => d.IsBevestigd).ThenBy(d => d.DatumAanvraag)
+            .Select(d => new CarpoolAanvraagViewModel
+            {
+                Id = d.Id,
+                Naam = (d.Gebruiker.Voornaam ?? "") + " " + (d.Gebruiker.Naam ?? ""),
+                AantalPersonen = d.AantalPersonen,
+                IsBevestigd = d.IsBevestigd,
+                DatumAanvraag = d.DatumAanvraag
+            }).ToList()
     };
 
     public static Plaats NaarPlaats(WedstrijdToevoegenViewModel bron) => new()

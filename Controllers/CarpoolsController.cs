@@ -11,6 +11,9 @@ namespace Zwemclub.Controllers
         [HttpGet]
         public async Task<IActionResult> Index(int? wedstrijdId)
         {
+            var gebruikerId = userManager.GetUserId(User);
+            if (gebruikerId == null) return Unauthorized();
+            ViewData["GebruikerId"] = gebruikerId;
             var wedstrijden = await unitOfWork.Wedstrijden.GetPubliekOverzichtAsync();
             if (wedstrijdId != null && !wedstrijden.Any(wedstrijd => wedstrijd.Id == wedstrijdId))
             {
@@ -21,7 +24,7 @@ namespace Zwemclub.Controllers
             {
                 WedstrijdId = wedstrijdId,
                 Wedstrijden = wedstrijden,
-                Carpools = await unitOfWork.Carpools.GetOverzichtAsync(wedstrijdId)
+                Carpools = await unitOfWork.Carpools.GetOverzichtAsync(wedstrijdId, gebruikerId)
             });
         }
 

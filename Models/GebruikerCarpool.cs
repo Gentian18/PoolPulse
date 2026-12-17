@@ -14,7 +14,7 @@ namespace Zwemclub.Models
 
         public DateOnly DatumAanvraag { get; set; }
 
-        public DateOnly DatumBevestigd { get; set; }
+        public DateOnly? DatumBevestigd { get; set; }
 
         public int AantalPersonen { get; set; }
 
