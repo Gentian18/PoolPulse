@@ -8,6 +8,7 @@
     var isFotos = controller == "Fotos";
     var isInschrijven = controller == "AccountAanmaken" && action == "Index";
     var isContact = controller == "Contact";
+    var isFaq = controller == "Faq";
     var isAanmelden = controller == "Gebruiker" && action == "Login";
 
 }
@@ -49,6 +50,10 @@
                         <li class="nav-item">
                             <a class="nav-link @(isFotos ? "active" : "")" aria-current="@(isFotos ? "page" : null)"
                                asp-area="" asp-controller="Fotos" asp-action="Index">Foto’s</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(isFaq ? "active" : "")" aria-current="@(isFaq ? "page" : null)"
+                               asp-area="" asp-controller="Faq" asp-action="Index">FAQ</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link @(isContact ? "active" : "")" aria-current="@(isContact ? "page" : null)"
@@ -112,6 +117,7 @@
                         <li><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
                         <li><a asp-area="" asp-controller="Wedstrijden" asp-action="Index">Wedstrijden</a></li>
                         <li><a asp-area="" asp-controller="Fotos" asp-action="Index">Foto’s</a></li>
+                        <li><a asp-area="" asp-controller="Faq" asp-action="Index">Veelgestelde vragen</a></li>
                         <li><a asp-area="" asp-controller="Contact" asp-action="Index">Contact</a></li>
                     </ul>
                 </nav>

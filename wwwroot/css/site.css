@@ -3652,3 +3652,101 @@ body:not(.auth-body) { background: #f2f7fa; }
 .ib-dashboard-link > div { flex: 1; }
 .ib-dashboard-icoon { display: grid; flex: 0 0 44px; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #e8f4fc; color: #1769e8; }
 .ib-dashboard-icoon svg { width: 24px; height: 24px; }
+
+/* Veelgestelde vragen */
+.pp-hero-faq { min-height: 380px; background-image: linear-gradient(90deg, #0b1f3b 2%, rgba(11, 31, 59, .93) 36%, rgba(11, 39, 62, .52) 74%, rgba(7, 37, 59, .36) 100%), url("../images/fotos/podium.png"); background-position: center 60%; padding-bottom: 82px; }
+.pp-hero-faq .pp-hero-badge { bottom: 58px; }
+.faq-zoek { margin-top: 26px; max-width: 520px; }
+.faq-zoek label { display: block; margin-bottom: 8px; color: #bfe0ea; font-size: 12px; font-weight: 700; }
+.faq-zoek-veld { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 14px; background: rgba(255, 255, 255, .96); box-shadow: 0 10px 28px rgba(4, 25, 45, .25); color: #60758a; }
+.faq-zoek-veld:focus-within { outline: 3px solid #80eee3; outline-offset: 2px; }
+.faq-zoek-veld svg { flex: 0 0 20px; width: 20px; height: 20px; }
+.faq-zoek-veld input { flex: 1; min-width: 0; border: 0; background: transparent; color: #0b1f3b; font-size: 15px; outline: none; }
+.faq-zoek-veld input::placeholder { color: #8aa0b0; }
+
+.faq-snel { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: -34px; padding: 0 22px; position: relative; z-index: 2; }
+.faq-snel-link { display: flex; align-items: center; gap: 12px; padding: 15px; border: 1px solid #dceaf2; border-radius: 16px; background: #fff; box-shadow: 0 12px 26px rgba(20, 64, 91, .1); color: #0b1f3b; text-decoration: none; transition: transform .16s, border-color .16s; }
+.faq-snel-link:hover { transform: translateY(-3px); border-color: #a9d8df; color: #0b1f3b; }
+.faq-snel-link strong { display: block; font-size: 13px; font-weight: 800; line-height: 1.25; }
+.faq-snel-link small { display: block; margin-top: 3px; color: #60758a; font-size: 11px; }
+.faq-icoon { display: grid; flex: 0 0 40px; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #e2f8f5; color: #078e89; }
+.faq-icoon svg { width: 21px; height: 21px; }
+.faq-icoon-groot { width: 52px; height: 52px; flex-basis: 52px; border-radius: 16px; margin-bottom: 18px; background: linear-gradient(135deg, #176de8, #15b9be); color: #fff; box-shadow: 0 8px 18px rgba(21, 113, 174, .22); }
+.faq-icoon-groot svg { width: 25px; height: 25px; }
+
+.faq-stappen { margin-top: 42px; padding: 30px; border: 1px solid #d5eaf1; border-radius: 22px; background: linear-gradient(115deg, #edf9fb, #f9fcff); }
+.faq-stappen-kop h2 { margin: 0 0 22px; font-size: clamp(24px, 3vw, 30px); font-weight: 800; letter-spacing: -.8px; }
+.faq-stappen-kop h2 span { color: #138f99; }
+.faq-stappen-lijst { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.faq-stappen-lijst li { position: relative; padding: 20px; border: 1px solid #dcebed; border-radius: 16px; background: #fff; }
+.faq-stappen-lijst li:not(:last-child)::after { position: absolute; top: 34px; right: -12px; z-index: 1; width: 10px; height: 2px; background: #6be4db; content: ""; }
+.faq-stap-nummer { display: inline-block; margin-bottom: 12px; color: #1769e8; font-size: 26px; font-weight: 800; letter-spacing: -1px; }
+.faq-stappen-lijst strong { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 800; }
+.faq-stappen-lijst p { margin: 0; color: #60798b; font-size: 13px; line-height: 1.55; }
+
+.faq-zoekstatus { margin: 24px 2px 0; color: #138b91; font-size: 13px; font-weight: 700; }
+.faq-zoekstatus:empty { display: none; }
+.faq-geen { margin-top: 18px; }
+.faq-geen a { color: #1769e8; font-weight: 700; }
+
+.faq-categorie { display: grid; grid-template-columns: minmax(220px, 320px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.faq-categorie-kop { position: sticky; top: 20px; }
+.faq-categorie-kop h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 30px); font-weight: 800; letter-spacing: -.8px; line-height: 1.15; }
+.faq-categorie-kop h2 span { color: #138f99; }
+.faq-categorie-kop > p:not(.pp-kicker) { margin: 0 0 16px; color: #60798b; font-size: 13px; line-height: 1.6; }
+
+.faq-lijst { display: grid; gap: 10px; }
+.faq-vraag { border: 1px solid #dceaf2; border-radius: 16px; background: #fff; box-shadow: 0 8px 20px rgba(20, 64, 91, .05); transition: border-color .16s, box-shadow .16s; }
+.faq-vraag[open] { border-color: #a9d8df; box-shadow: 0 12px 26px rgba(20, 64, 91, .09); }
+.faq-vraag summary { display: flex; align-items: center; gap: 14px; padding: 18px 20px; cursor: pointer; list-style: none; border-radius: 16px; }
+.faq-vraag summary::-webkit-details-marker { display: none; }
+.faq-vraag summary:hover .faq-vraag-tekst { color: #1769e8; }
+.faq-vraag summary:focus-visible { outline: 3px solid #1769e8; outline-offset: 2px; }
+.faq-nummer { flex: 0 0 auto; color: #9ab2c0; font-size: 12px; font-weight: 800; letter-spacing: .5px; }
+.faq-vraag[open] .faq-nummer { color: #138b91; }
+.faq-vraag-tekst { flex: 1; min-width: 0; color: #0b1f3b; font-size: 15px; font-weight: 750; line-height: 1.4; }
+.faq-plus { position: relative; flex: 0 0 30px; width: 30px; height: 30px; border-radius: 10px; background: #eaf3ff; transition: background-color .16s, transform .2s; }
+.faq-plus::before, .faq-plus::after { position: absolute; top: 50%; left: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; border-radius: 2px; background: #1769e8; content: ""; transition: transform .2s; }
+.faq-plus::after { transform: rotate(90deg); }
+.faq-vraag[open] .faq-plus { background: #1769e8; }
+.faq-vraag[open] .faq-plus::before, .faq-vraag[open] .faq-plus::after { background: #fff; }
+.faq-vraag[open] .faq-plus::after { transform: rotate(0deg); }
+.faq-antwoord { padding: 0 20px 20px 52px; }
+.faq-antwoord p { margin: 0; color: #4f6a7d; font-size: 14px; line-height: 1.7; }
+.faq-antwoord a { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; color: #1769e8; font-size: 13px; font-weight: 800; text-decoration: none; }
+.faq-antwoord a:hover { text-decoration: underline; }
+
+.faq-cta { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; overflow: hidden; margin-top: 54px; padding: 40px 44px; border-radius: 24px; background: radial-gradient(circle at 88% 10%, rgba(33, 156, 167, .3), transparent 40%), linear-gradient(115deg, #0b203f, #123f67 75%, #155675); box-shadow: 0 18px 45px rgba(11, 40, 70, .16); color: #fff; }
+.faq-cta > div { position: relative; z-index: 1; }
+.faq-cta h2 { margin: 0 0 10px; font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; letter-spacing: -1px; line-height: 1.15; }
+.faq-cta h2 em { color: #72e9dd; font-style: normal; }
+.faq-cta p:not(.pp-label) { max-width: 480px; margin: 0; color: #c8ddeb; font-size: 14px; line-height: 1.6; }
+.faq-cta-golf { position: absolute; right: 30%; top: -60px; width: 220px; height: 220px; border: 1px solid rgba(97, 233, 230, .24); border-radius: 50%; box-shadow: 0 0 0 34px rgba(97, 233, 230, .07), 0 0 0 70px rgba(97, 233, 230, .05); opacity: .9; pointer-events: none; }
+.faq-cta-golf img { position: absolute; bottom: 38px; left: 50%; width: 30px; transform: translateX(-50%); opacity: .45; }
+.faq-cta-acties { display: flex; flex-wrap: wrap; gap: 10px; flex: 0 0 auto; }
+.faq-cta-acties .pp-knop-aqua { margin-top: 0; }
+.faq-knop-licht { border-color: rgba(255, 255, 255, .35); color: #fff; }
+.faq-knop-licht:hover { border-color: #fff; background: rgba(255, 255, 255, .08); color: #fff; }
+.faq-cta a:focus-visible { outline: 3px solid #80eee3; outline-offset: 3px; }
+.faq-snel-link:focus-visible { outline: 3px solid #1769e8; outline-offset: 3px; }
+
+@media (max-width: 991px) {
+    .faq-snel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .faq-stappen-lijst { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .faq-stappen-lijst li::after { display: none; }
+    .faq-categorie { grid-template-columns: 1fr; gap: 18px; }
+    .faq-categorie-kop { position: static; }
+    .faq-cta { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 767px) {
+    .pp-hero-faq { min-height: 0; background-image: linear-gradient(90deg, rgba(11, 31, 59, .97), rgba(11, 31, 59, .7)), url("../images/fotos/podium.png"); padding-bottom: 35px; }
+    .faq-snel { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; padding: 0; }
+    .faq-stappen { padding: 22px; }
+    .faq-cta { padding: 30px 26px; }
+}
+@media (max-width: 480px) {
+    .faq-snel, .faq-stappen-lijst { grid-template-columns: 1fr; }
+    .faq-vraag summary { padding: 16px; gap: 10px; }
+    .faq-antwoord { padding: 0 16px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .faq-snel-link, .faq-plus, .faq-plus::before, .faq-plus::after { transition: none; }.faq-snel-link:hover { transform: none; } }
