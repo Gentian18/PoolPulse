@@ -69,6 +69,22 @@
                                 <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Mijn account</button>
                                 <ul class="dropdown-menu dropdown-menu-end">
                                     <li><a class="dropdown-item" asp-controller="Dashboard" asp-action="Index">Mijn dashboard</a></li>
+                                    @if (User.IsInRole("Voorzitter"))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Dashboard" asp-action="Voorzitter">Dashboard voorzitter</a></li>
+                                    }
+                                    @if (User.IsInRole("Trainer"))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Dashboard" asp-action="Trainer">Dashboard trainer</a></li>
+                                    }
+                                    @if (User.IsInRole("Ouder"))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Dashboard" asp-action="Ouder">Dashboard ouder</a></li>
+                                    }
+                                    @if (User.IsInRole("Zwemmer"))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Dashboard" asp-action="Zwemmer">Dashboard zwemmer</a></li>
+                                    }
                                     <li><a class="dropdown-item" asp-controller="MijnAccount" asp-action="Index">Mijn gegevens</a></li>
                                     <li><a class="dropdown-item text-danger" asp-controller="MijnAccount" asp-action="Verwijderen">Account verwijderen</a></li>
                                     <li><hr class="dropdown-divider" /></li>

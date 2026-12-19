@@ -81,6 +81,7 @@ namespace Zwemclub.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Voorzitter")]
         public IActionResult Toevoegen()
         {
             var formulier = new WedstrijdToevoegenViewModel();
@@ -89,6 +90,7 @@ namespace Zwemclub.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Voorzitter")]
         public async Task<IActionResult> Toevoegen(
             WedstrijdToevoegenViewModel formulier)
         {

@@ -9,8 +9,8 @@
 
         <div class="kinderen-hero">
             <div>
-                <h1>Mijn kinderen</h1>
-                <p>Bekijk en beheer de kinderen die aan jouw account gekoppeld zijn.</p>
+                <h1>@(User.IsInRole("Voorzitter") ? "Gekoppelde kinderen" : "Mijn kinderen")</h1>
+                <p>@(User.IsInRole("Voorzitter") ? "Bekijk de gekoppelde kinderen en hun inschrijvingen." : "Bekijk en beheer de kinderen die aan jouw account gekoppeld zijn.")</p>
             </div>
 
             <div class="kinderen-acties">
@@ -73,12 +73,15 @@
                                 Bekijk inschrijvingen
                             </a>
 
+                            @if (!User.IsInRole("Voorzitter"))
+                            {
                             <a asp-controller="Kinderen"
                                asp-action="Ontkoppelen"
                                asp-route-id="@kind.Id"
                                class="btn-kinderen btn-kinderen-ontkoppelen">
                                 Ontkoppelen
                             </a>
+                            }
 
                         </div>
 

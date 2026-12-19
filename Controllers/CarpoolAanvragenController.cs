@@ -4,7 +4,7 @@ using Zwemclub.Configuration;
 
 namespace Zwemclub.Controllers;
 
-[Authorize(Roles = "Ouder,Zwemmer")]
+[Authorize(Roles = "Ouder,Zwemmer,Voorzitter")]
 public class CarpoolAanvragenController(
     ZwemclubContext context,
     UserManager<Gebruiker> userManager,

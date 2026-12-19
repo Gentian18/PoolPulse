@@ -3,23 +3,42 @@ using Zwemclub.ViewModels;
 
 namespace Zwemclub.Controllers
 {
-    [Authorize(Roles = "Zwemmer")]
+    [Authorize(Roles = "Zwemmer,Voorzitter")]
     public class InschrijvingenController(IUnitOfWork unitOfWork, UserManager<Gebruiker> userManager,
         IEmailService emailService, IMailSjabloonService mailSjabloonService,
         ILogger<InschrijvingenController> logger) : Controller
     {
         [HttpGet]
-        public async Task<IActionResult> Annuleren(int id)
+        [Authorize(Roles = "Voorzitter")]
+        public async Task<IActionResult> Beheer(string? zwemmerId)
         {
-            var zwemmerId = userManager.GetUserId(User);
-            if (zwemmerId == null) return Unauthorized();
+            var zwemmers = (await userManager.GetUsersInRoleAsync("Zwemmer"))
+                .Where(z => z.IsVerwijderd != true)
+                .OrderBy(z => z.Naam).ThenBy(z => z.Voornaam).ToList();
+            ViewBag.Zwemmers = zwemmers;
+            if (string.IsNullOrEmpty(zwemmerId))
+                return View(new List<ZwemmerInschrijvingViewModel>());
+
+            var zwemmer = zwemmers.FirstOrDefault(z => z.Id == zwemmerId);
+            if (zwemmer == null) return NotFound();
+            ViewBag.ZwemmerId = zwemmer.Id;
+            ViewBag.ZwemmerNaam = $"{zwemmer.Voornaam} {zwemmer.Naam}".Trim();
+            return View(await unitOfWork.InschrijvingWedstrijden.GetVoorZwemmerAsync(zwemmer.Id));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Annuleren(int id, string? zwemmerId)
+        {
+            zwemmerId = BepaalZwemmerId(zwemmerId);
+            if (zwemmerId == null) return NotFound();
+            ViewBag.ZwemmerId = User.IsInRole("Voorzitter") ? zwemmerId : null;
 
             var inschrijving = await unitOfWork.InschrijvingWedstrijden.GetVoorAnnulerenAsync(id, zwemmerId);
             if (inschrijving == null) return NotFound();
             if (inschrijving.DatumAnnulatie != null || inschrijving.DatumDefinitief != null)
             {
                 TempData["AnnuleringMelding"] = "Deze inschrijving kan niet meer worden geannuleerd.";
-                return RedirectToAction("Zwemmer", "Dashboard");
+                return TerugNaarOverzicht(zwemmerId);
             }
 
             return View(MapperProfile.NaarAnnuleerInschrijving(inschrijving));
@@ -27,17 +46,18 @@ namespace Zwemclub.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Annuleren(int id, AnnuleerInschrijvingViewModel model)
+        public async Task<IActionResult> Annuleren(int id, AnnuleerInschrijvingViewModel model, string? zwemmerId)
         {
-            var zwemmerId = userManager.GetUserId(User);
-            if (zwemmerId == null) return Unauthorized();
+            zwemmerId = BepaalZwemmerId(zwemmerId);
+            if (zwemmerId == null) return NotFound();
+            ViewBag.ZwemmerId = User.IsInRole("Voorzitter") ? zwemmerId : null;
 
             var inschrijving = await unitOfWork.InschrijvingWedstrijden.GetVoorAnnulerenAsync(id, zwemmerId);
             if (inschrijving == null) return NotFound();
             if (inschrijving.DatumAnnulatie != null || inschrijving.DatumDefinitief != null)
             {
                 TempData["AnnuleringMelding"] = "Deze inschrijving kan niet meer worden geannuleerd.";
-                return RedirectToAction("Zwemmer", "Dashboard");
+                return TerugNaarOverzicht(zwemmerId);
             }
 
             if (!ModelState.IsValid)
@@ -51,15 +71,23 @@ namespace Zwemclub.Controllers
             if (!geannuleerd)
             {
                 TempData["AnnuleringMelding"] = "Deze inschrijving kan niet meer worden geannuleerd.";
-                return RedirectToAction("Zwemmer", "Dashboard");
+                return TerugNaarOverzicht(zwemmerId);
             }
 
             var mailsGelukt = await VerstuurAnnuleringAsync(inschrijving, zwemmerId, model.Reden.Trim());
             TempData["AnnuleringMelding"] = mailsGelukt
-                ? "Je inschrijving is geannuleerd."
-                : "Je inschrijving is geannuleerd, maar een of meerdere e-mails konden niet worden verstuurd.";
-            return RedirectToAction("Zwemmer", "Dashboard");
+                ? "De inschrijving is geannuleerd."
+                : "De inschrijving is geannuleerd, maar een of meerdere e-mails konden niet worden verstuurd.";
+            return TerugNaarOverzicht(zwemmerId);
         }
+
+        private string? BepaalZwemmerId(string? zwemmerId) => User.IsInRole("Voorzitter")
+            ? (string.IsNullOrWhiteSpace(zwemmerId) ? null : zwemmerId)
+            : userManager.GetUserId(User);
+
+        private IActionResult TerugNaarOverzicht(string zwemmerId) => User.IsInRole("Voorzitter")
+            ? RedirectToAction(nameof(Beheer), new { zwemmerId })
+            : RedirectToAction("Zwemmer", "Dashboard");
 
         private async Task<bool> VerstuurAnnuleringAsync(InschrijvingWedstrijd inschrijving, string zwemmerId, string reden)
         {

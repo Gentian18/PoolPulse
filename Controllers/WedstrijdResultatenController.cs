@@ -5,7 +5,7 @@ using Zwemclub.ViewModels;
 
 namespace Zwemclub.Controllers;
 
-[Authorize(Roles = "Trainer")]
+[Authorize(Roles = "Trainer,Voorzitter")]
 public class WedstrijdResultatenController(
     ZwemclubContext context,
     UserManager<Gebruiker> userManager,
@@ -117,19 +117,20 @@ public class WedstrijdResultatenController(
         return overzicht;
     }
 
-    private static IQueryable<InschrijvingWedstrijd> Resultaatbaar(IQueryable<InschrijvingWedstrijd> bron, string trainerId)
+    private IQueryable<InschrijvingWedstrijd> Resultaatbaar(IQueryable<InschrijvingWedstrijd> bron, string trainerId)
     {
         var nu = DateTime.Now;
         var vandaag = DateOnly.FromDateTime(nu);
         // Startuur wordt als "HH:mm" bewaard, dus een tekstvergelijking volgt de volgorde van de tijd.
         var huidigUur = nu.ToString("HH:mm");
+        bool isVoorzitter = User.IsInRole("Voorzitter");
         return bron.Where(i =>
             !i.IsVerwijderd && i.DatumAnnulatie == null && i.DatumDefinitief != null &&
             !i.WedstrijdReeks.IsVerwijderd && !i.WedstrijdReeks.Wedstrijd.IsVerwijderd &&
             (i.WedstrijdReeks.Wedstrijd.Datum < vandaag ||
                 (i.WedstrijdReeks.Wedstrijd.Datum == vandaag && string.Compare(i.WedstrijdReeks.Startuur, huidigUur) <= 0)) &&
             i.Zwemmer.IsActief && i.Zwemmer.IsVerwijderd != true &&
-            i.Zwemmer.TrainersAlsZwemmer.Any(g => g.TrainerId == trainerId && g.DatumVanaf <= vandaag && g.DatumTot > vandaag));
+            (isVoorzitter || i.Zwemmer.TrainersAlsZwemmer.Any(g => g.TrainerId == trainerId && g.DatumVanaf <= vandaag && g.DatumTot > vandaag)));
     }
 
     private void ZetMelding(string melding, bool isWaarschuwing)

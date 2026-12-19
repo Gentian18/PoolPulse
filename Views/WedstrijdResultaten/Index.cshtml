@@ -16,12 +16,12 @@
         <div class="ib-notice @(waarschuwing ? "ib-notice-warning" : "ib-notice-success")" role="status">@melding</div>
     }
 
-    <div class="ib-heading"><div><p class="ib-kicker">RESULTATEN INGEVEN</p><h2>Kies een wedstrijd en reeks<span>.</span></h2><p>Je ziet enkel definitief ingeschreven zwemmers uit jouw groep.</p></div></div>
+    <div class="ib-heading"><div><p class="ib-kicker">RESULTATEN INGEVEN</p><h2>Kies een wedstrijd en reeks<span>.</span></h2><p>@(User.IsInRole("Voorzitter") ? "Je ziet alle definitief ingeschreven zwemmers." : "Je ziet enkel definitief ingeschreven zwemmers uit jouw groep.")</p></div></div>
 
     <section class="ib-panel" aria-label="Resultaten ingeven">
         @if (Model.Wedstrijden.Count == 0)
         {
-            <div class="ib-empty"><span aria-hidden="true">✓</span><div><h3>Geen afgelopen wedstrijden</h3><p>Er zijn nog geen afgelopen wedstrijden met definitief ingeschreven zwemmers uit jouw groep.</p></div></div>
+            <div class="ib-empty"><span aria-hidden="true">✓</span><div><h3>Geen afgelopen wedstrijden</h3><p>@(User.IsInRole("Voorzitter") ? "Er zijn nog geen afgelopen wedstrijden met definitief ingeschreven zwemmers." : "Er zijn nog geen afgelopen wedstrijden met definitief ingeschreven zwemmers uit jouw groep.")</p></div></div>
         }
         else
         {

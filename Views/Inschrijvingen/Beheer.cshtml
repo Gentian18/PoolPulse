@@ -1,0 +1,46 @@
+@model List<Zwemclub.ViewModels.ZwemmerInschrijvingViewModel>
+@{
+    ViewData["Title"] = "Inschrijvingen beheren";
+}
+<div class="container py-4">
+    <h1>Inschrijvingen beheren</h1>
+    <form asp-action="Beheer" method="get" class="mb-4">
+        <label for="zwemmerId" class="form-label">Kies een zwemmer</label>
+        <select id="zwemmerId" name="zwemmerId" class="form-select" required>
+            <option value="">Selecteer een zwemmer</option>
+            @foreach (var zwemmer in (IEnumerable<Zwemclub.Models.Gebruiker>)ViewBag.Zwemmers)
+            {
+                <option value="@zwemmer.Id" selected="@(zwemmer.Id == (string?)ViewBag.ZwemmerId)">@zwemmer.Voornaam @zwemmer.Naam</option>
+            }
+        </select>
+        <button type="submit" class="btn btn-primary mt-2">Inschrijvingen bekijken</button>
+    </form>
+    @if (TempData["AnnuleringMelding"] is string melding)
+    {
+        <div class="alert alert-info" role="status">@melding</div>
+    }
+    @if (ViewBag.ZwemmerId != null)
+    {
+        <h2>Inschrijvingen van @ViewBag.ZwemmerNaam</h2>
+        @if (Model.Count == 0) { <p>Deze zwemmer heeft geen inschrijvingen.</p> }
+        else
+        {
+            <div class="table-responsive"><table class="table">
+                <thead><tr><th>Wedstrijd</th><th>Datum</th><th>Reeks</th><th>Status</th><th>Actie</th></tr></thead>
+                <tbody>
+                @foreach (var inschrijving in Model)
+                {
+                    <tr><td>@inschrijving.WedstrijdNaam</td><td>@inschrijving.Datum.ToString("dd/MM/yyyy")</td>
+                        <td>@inschrijving.ReeksNaam · @inschrijving.Startuur</td><td>@inschrijving.Status</td><td>
+                        @if (inschrijving.Status == "Ingeschreven")
+                        {
+                            <a asp-action="Annuleren" asp-route-id="@inschrijving.InschrijvingId" asp-route-zwemmerId="@ViewBag.ZwemmerId">Annuleren</a>
+                        }
+                    </td></tr>
+                }
+                </tbody>
+            </table></div>
+        }
+    }
+    <a asp-controller="Dashboard" asp-action="Voorzitter">Terug naar dashboard</a>
+</div>
