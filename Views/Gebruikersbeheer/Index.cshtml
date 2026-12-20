@@ -1,0 +1,48 @@
+@model Zwemclub.ViewModels.GebruikersbeheerOverzichtViewModel
+@{
+    ViewData["Title"] = "Gebruikers beheren";
+}
+
+<div class="pp-page gb-pagina">
+    <a class="pp-terug" asp-controller="Dashboard" asp-action="Voorzitter">← Terug naar dashboard</a>
+    <section class="pp-hero pp-hero-wedstrijden gb-hero">
+        <div class="pp-hero-inhoud">
+            <p class="pp-label"><span></span> GEBRUIKERSBEHEER</p>
+            <h1>De mensen achter <em>de club.</em></h1>
+            <p>Vind leden en beheer hun rollen op één plek.</p>
+        </div>
+        <div class="pp-hero-badge" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN IN BEWEGING</small></span></div>
+    </section>
+
+    <section class="pp-sectie">
+        <div class="pp-sectiekop">
+            <div><p class="pp-kicker">JOUW OVERZICHT</p><h2>Gebruikers<span>.</span></h2><p>Zoek een gebruiker en bekijk de gegevens of rollen.</p></div>
+            <span class="pp-aantal">@Model.Gebruikers.Count @(Model.Gebruikers.Count == 1 ? "gebruiker" : "gebruikers")</span>
+        </div>
+        <form class="gb-filter" method="get" asp-action="Index">
+            <div class="carpool-veld"><label for="zoekterm">Zoeken op naam</label><input id="zoekterm" name="zoekterm" value="@Model.Zoekterm" placeholder="Voornaam of achternaam" /></div>
+            <div class="carpool-veld"><label for="rol">Rol</label><select id="rol" name="rol"><option value="">Alle rollen</option>@foreach (var rol in Model.BeschikbareRollen) { <option value="@rol" selected="@(rol == Model.Rol)">@rol</option> }</select></div>
+            <button type="submit" class="pp-knop pp-knop-blauw">Zoeken <span aria-hidden="true">→</span></button>
+            @if (!string.IsNullOrEmpty(Model.Zoekterm) || !string.IsNullOrEmpty(Model.Rol)) { <a class="gb-wis" asp-action="Index">Filters wissen</a> }
+        </form>
+        @if (Model.Gebruikers.Count == 0)
+        {
+            <div class="pp-leeg"><div><strong>Geen gebruikers gevonden</strong><p>Probeer een andere naam of rol.</p></div></div>
+        }
+        else
+        {
+            <div class="gb-lijst">
+                @foreach (var gebruiker in Model.Gebruikers)
+                {
+                    <a class="gb-rij" asp-action="Details" asp-route-id="@gebruiker.Id" asp-route-zoekterm="@Model.Zoekterm" asp-route-filterRol="@Model.Rol">
+                        <span class="gb-avatar" aria-hidden="true">@(string.IsNullOrWhiteSpace(gebruiker.Naam) ? "?" : gebruiker.Naam.Substring(0, 1).ToUpper())</span>
+                        <span class="gb-persoon"><strong>@gebruiker.Naam</strong><small>@gebruiker.Email</small></span>
+                        <span class="gb-rollen">@if (gebruiker.Rollen.Count == 0) { <span class="gb-rol">Geen rol</span> } else { @foreach (var rol in gebruiker.Rollen) { <span class="gb-rol">@rol</span> } }</span>
+                        <span class="gb-status @(gebruiker.IsActief ? "" : "gb-status-inactief")">@(gebruiker.IsActief ? "Actief" : "Inactief")</span>
+                        <span class="gb-pijl" aria-hidden="true">→</span>
+                    </a>
+                }
+            </div>
+        }
+    </section>
+</div>

@@ -7,6 +7,28 @@ namespace Zwemclub.Configuration;
 // Alleen de gegevens die hier expliciet worden genoemd, worden overgenomen.
 public static class MapperProfile
 {
+    public static GebruikersbeheerRegelViewModel NaarGebruikersbeheerRegel(Gebruiker gebruiker, IList<string> rollen) => new()
+    {
+        Id = gebruiker.Id,
+        Naam = $"{gebruiker.Voornaam} {gebruiker.Naam}".Trim(),
+        Email = gebruiker.Email ?? string.Empty,
+        IsActief = gebruiker.IsActief,
+        Rollen = rollen.OrderBy(rol => rol).ToList()
+    };
+
+    public static GebruikersbeheerDetailsViewModel NaarGebruikersbeheerDetails(Gebruiker gebruiker, IList<string> rollen) => new()
+    {
+        Id = gebruiker.Id,
+        Naam = $"{gebruiker.Voornaam} {gebruiker.Naam}".Trim(),
+        Email = gebruiker.Email ?? string.Empty,
+        Telefoonnummer = gebruiker.PhoneNumber,
+        Geboortedatum = gebruiker.Geboortedatum,
+        Geslacht = gebruiker.Geslacht?.Naam,
+        UniekNummer = gebruiker.UniekNummer,
+        IsActief = gebruiker.IsActief,
+        ConcurrencyStamp = gebruiker.ConcurrencyStamp,
+        GeselecteerdeRollen = rollen.ToList()
+    };
     public static readonly Expression<Func<InschrijvingWedstrijd, InschrijvingBevestigenRegelViewModel>> InschrijvingTeBevestigen = inschrijving => new()
     {
         Id = inschrijving.Id,
