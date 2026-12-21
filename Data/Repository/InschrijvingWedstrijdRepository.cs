@@ -46,11 +46,15 @@ namespace Zwemclub.Data.Repository
         public async Task<List<string?>> GetAnnuleringOntvangersAsync(string zwemmerId, DateOnly datum)
         {
             var zwemmers = _context.Users.Where(gebruiker => gebruiker.Id == zwemmerId);
-            var ouders = _context.VoogdZwemmers.Where(koppeling => koppeling.ZwemmerId == zwemmerId)
+            var ouders = _context.VoogdZwemmers.Where(koppeling => koppeling.ZwemmerId == zwemmerId &&
+                _context.UserRoles.Any(gebruikersRol => gebruikersRol.UserId == koppeling.VoogdId &&
+                    _context.Roles.Any(rol => rol.Id == gebruikersRol.RoleId && rol.NormalizedName == "OUDER")))
                 .Select(koppeling => koppeling.Voogd);
             var trainers = _context.TrainerGroepen.Where(groep => groep.ZwemmerId == zwemmerId
                 && groep.DatumVanaf <= datum &&
-                groep.DatumTot > datum)
+                groep.DatumTot > datum &&
+                _context.UserRoles.Any(gebruikersRol => gebruikersRol.UserId == groep.TrainerId &&
+                    _context.Roles.Any(rol => rol.Id == gebruikersRol.RoleId && rol.NormalizedName == "TRAINER")))
                 .Select(groep => groep.Trainer);
 
             return await zwemmers.Concat(ouders).Concat(trainers)
