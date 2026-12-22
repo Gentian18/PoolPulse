@@ -89,13 +89,29 @@ public class TrainerInschrijvingenController(
         var mailGelukt = true;
         foreach (var zwemmer in zwemmers)
         {
-            if (string.IsNullOrWhiteSpace(zwemmer.Email)) { mailGelukt = false; continue; }
             try
             {
-                await emailService.VerstuurAsync(zwemmer.Email, $"Inschrijving voor {reeks!.Wedstrijd.Naam}",
-                    $"Dag {zwemmer.Voornaam},\n\nJe trainer heeft je ingeschreven voor een wedstrijdreeks.\n\n" +
-                    $"Wedstrijd: {reeks.Wedstrijd.Naam}\nDatum: {reeks.Wedstrijd.Datum:dd/MM/yyyy}\n" +
-                    $"Reeks: {reeks.ReeksType.Naam}\nStartuur: {reeks.Startuur}\n\nSportieve groeten,\nPoolPulse");
+                var ouders = await context.VoogdZwemmers.AsNoTracking()
+                    .Where(k => k.ZwemmerId == zwemmer.Id && k.Voogd.IsActief && k.Voogd.IsVerwijderd != true &&
+                        context.UserRoles.Any(ur => ur.UserId == k.VoogdId &&
+                            context.Roles.Any(r => r.Id == ur.RoleId && r.NormalizedName == "OUDER")))
+                    .Select(k => k.Voogd.Email).ToListAsync();
+                var ontvangers = ouders.Prepend(zwemmer.Email)
+                    .Where(email => !string.IsNullOrWhiteSpace(email))
+                    .Select(email => email!.Trim()).Distinct(StringComparer.OrdinalIgnoreCase);
+                var bericht = $"Een trainer heeft een zwemmer ingeschreven voor een wedstrijdreeks.\n\n" +
+                    $"Zwemmer: {zwemmer.Voornaam} {zwemmer.Naam}\n" +
+                    $"Wedstrijd: {reeks!.Wedstrijd.Naam}\nDatum: {reeks.Wedstrijd.Datum:dd/MM/yyyy}\n" +
+                    $"Reeks: {reeks.ReeksType.Naam}\nStartuur: {reeks.Startuur}\n\nSportieve groeten,\nPoolPulse";
+                foreach (var ontvanger in ontvangers)
+                {
+                    try { await emailService.VerstuurAsync(ontvanger, $"Inschrijving voor {reeks.Wedstrijd.Naam}", bericht); }
+                    catch (Exception ex)
+                    {
+                        logger.LogError(ex, "Een mail voor een wedstrijdinschrijving kon niet worden verstuurd.");
+                        mailGelukt = false;
+                    }
+                }
             }
             catch (Exception ex)
             {
