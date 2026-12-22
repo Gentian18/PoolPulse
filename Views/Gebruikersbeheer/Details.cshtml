@@ -1,0 +1,48 @@
+@model Zwemclub.ViewModels.GebruikersbeheerDetailsViewModel
+@{
+    ViewData["Title"] = "Gebruiker bekijken";
+}
+
+<div class="pp-page gb-pagina">
+    <a class="pp-terug" asp-action="Index" asp-route-zoekterm="@Model.Zoekterm" asp-route-rol="@Model.FilterRol">← Terug naar gebruikers</a>
+    <section class="pp-hero pp-hero-wedstrijden gb-hero">
+        <div class="pp-hero-inhoud"><p class="pp-label"><span></span> GEBRUIKERSBEHEER</p><h1>@Model.Naam<span class="gb-hero-punt">.</span></h1><p>Bekijk de gegevens en beheer de rollen van deze gebruiker.</p></div>
+        <div class="pp-hero-badge" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN IN BEWEGING</small></span></div>
+    </section>
+
+    @if (TempData["GebruikersbeheerMelding"] is string melding)
+    {
+        <div class="alert @(TempData["GebruikersbeheerFout"] is true ? "alert-warning" : "alert-success") gb-melding" role="status">@melding</div>
+    }
+    <div class="gb-details">
+        <section class="gb-paneel" aria-labelledby="gegevens-titel">
+            <p class="pp-kicker">PROFIEL</p><h2 id="gegevens-titel">Gegevens</h2>
+            <dl class="gb-gegevens">
+                <div><dt>Naam</dt><dd>@Model.Naam</dd></div>
+                <div><dt>E-mailadres</dt><dd>@(string.IsNullOrWhiteSpace(Model.Email) ? "Niet ingevuld" : Model.Email)</dd></div>
+                <div><dt>Telefoonnummer</dt><dd>@(string.IsNullOrWhiteSpace(Model.Telefoonnummer) ? "Niet ingevuld" : Model.Telefoonnummer)</dd></div>
+                <div><dt>Geboortedatum</dt><dd>@(Model.Geboortedatum?.ToString("dd/MM/yyyy") ?? "Niet ingevuld")</dd></div>
+                <div><dt>Geslacht</dt><dd>@(Model.Geslacht ?? "Niet ingevuld")</dd></div>
+                <div><dt>Uniek nummer</dt><dd>@Model.UniekNummer</dd></div>
+                <div><dt>Status</dt><dd>@(Model.IsActief ? "Actief" : "Inactief")</dd></div>
+            </dl>
+        </section>
+        <section class="gb-paneel" aria-labelledby="rollen-titel">
+            <p class="pp-kicker">TOEGANG</p><h2 id="rollen-titel">Rollen beheren</h2>
+            <p class="gb-uitleg">Een gebruiker kan meerdere rollen hebben. Selecteer minstens één rol.</p>
+            <form method="post" asp-action="RollenOpslaan">
+                <input type="hidden" name="Id" value="@Model.Id" />
+                <input type="hidden" name="ConcurrencyStamp" value="@Model.ConcurrencyStamp" />
+                <input type="hidden" name="Zoekterm" value="@Model.Zoekterm" />
+                <input type="hidden" name="FilterRol" value="@Model.FilterRol" />
+                <fieldset class="gb-rolkeuze"><legend>Rollen van @Model.Naam</legend>
+                    @foreach (var rol in Model.BeschikbareRollen)
+                    {
+                        <label><input type="checkbox" name="Rollen" value="@rol" checked="@Model.GeselecteerdeRollen.Contains(rol)" /><span>@rol</span></label>
+                    }
+                </fieldset>
+                <button class="pp-knop pp-knop-blauw" type="submit">Rollen opslaan <span aria-hidden="true">→</span></button>
+            </form>
+        </section>
+    </div>
+</div>

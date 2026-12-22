@@ -3750,3 +3750,43 @@ body:not(.auth-body) { background: #f2f7fa; }
     .faq-antwoord { padding: 0 16px 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .faq-snel-link, .faq-plus, .faq-plus::before, .faq-plus::after { transition: none; }.faq-snel-link:hover { transform: none; } }
+
+/* Gebruikersbeheer */
+.gb-hero { min-height: 270px; margin-top: 20px; }
+.gb-hero-punt { color: #62ded4; }
+.gb-filter { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.gb-filter .carpool-veld { flex: 1 1 190px; margin: 0; }
+.gb-filter button { min-height: 48px; }
+.gb-wis { align-self: center; color: #1769e8; font-size: 13px; font-weight: 700; }
+.gb-lijst { overflow: hidden; border: 1px solid #dceaf2; border-radius: 18px; background: #fff; box-shadow: 0 10px 24px rgba(20, 64, 91, .06); }
+.gb-rij { display: flex; align-items: center; gap: 14px; padding: 18px 22px; color: #0b1f3b; text-decoration: none; transition: background-color .18s; }
+.gb-rij + .gb-rij { border-top: 1px solid #e6eff4; }
+.gb-rij:hover { background: #f2f9fc; color: #0b1f3b; }
+.gb-rij:focus-visible { outline: 3px solid #1769e8; outline-offset: -3px; }
+.gb-avatar { display: grid; flex: 0 0 42px; place-items: center; height: 42px; border-radius: 12px; background: #e5f1ff; color: #1769e8; font-weight: 800; }
+.gb-persoon { display: grid; flex: 1 1 180px; min-width: 0; gap: 4px; }
+.gb-persoon strong { font-size: 14px; overflow-wrap: anywhere; }
+.gb-persoon small { color: #607f91; overflow-wrap: anywhere; }
+.gb-rollen { display: flex; flex-wrap: wrap; gap: 5px; }
+.gb-rol, .gb-status { padding: 5px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.gb-rol { background: #e8f1ff; color: #1557aa; }
+.gb-status { background: #dcf4ed; color: #176d50; white-space: nowrap; }
+.gb-status-inactief { background: #eef2f4; color: #526977; }
+.gb-pijl { color: #1769e8; font-weight: 800; }
+.gb-details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr); gap: 18px; align-items: start; margin-top: 24px; }
+.gb-paneel { padding: 26px; border: 1px solid #dceaf2; border-radius: 18px; background: #fff; box-shadow: 0 10px 24px rgba(20, 64, 91, .06); }
+.gb-paneel h2 { margin: 0 0 18px; color: #0b1f3b; font-size: 22px; font-weight: 800; }
+.gb-gegevens { margin: 0; }
+.gb-gegevens div { display: grid; grid-template-columns: minmax(100px, .7fr) 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid #e6eff4; }
+.gb-gegevens dt { color: #607f91; font-size: 13px; font-weight: 600; }
+.gb-gegevens dd { margin: 0; color: #173a53; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.gb-uitleg { color: #607f91; font-size: 13px; line-height: 1.6; }
+.gb-rolkeuze { display: grid; gap: 8px; margin: 18px 0 22px; padding: 0; border: 0; }
+.gb-rolkeuze legend { margin-bottom: 10px; color: #173a53; font-size: 13px; font-weight: 700; }
+.gb-rolkeuze label { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid #dceaf2; border-radius: 10px; color: #173a53; font-size: 14px; font-weight: 700; cursor: pointer; }
+.gb-rolkeuze input { width: 18px; height: 18px; accent-color: #1769e8; }
+.gb-rolkeuze label:focus-within { outline: 2px solid #1769e8; outline-offset: 2px; }
+.gb-melding { margin-top: 20px; }
+@media (max-width: 767px) { .gb-details { grid-template-columns: 1fr; } .gb-rij { flex-wrap: wrap; } .gb-persoon { flex: 1 1 calc(100% - 60px); } .gb-rollen { margin-left: 56px; } .gb-pijl { margin-left: auto; } }
+@media (max-width: 480px) { .gb-filter { align-items: stretch; flex-direction: column; } .gb-filter .carpool-veld { flex: auto; } .gb-paneel { padding: 20px; } .gb-gegevens div { grid-template-columns: 1fr; gap: 4px; } }
+@media (prefers-reduced-motion: reduce) { .gb-rij { transition: none; } }

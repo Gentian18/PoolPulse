@@ -22,7 +22,9 @@ public class InschrijvingBevestigingMailService(
 
             var ouders = await context.VoogdZwemmers.AsNoTracking()
                 .Where(koppeling => koppeling.ZwemmerId == inschrijving.ZwemmerId &&
-                    koppeling.Voogd.IsActief && koppeling.Voogd.IsVerwijderd != true)
+                    koppeling.Voogd.IsActief && koppeling.Voogd.IsVerwijderd != true &&
+                    context.UserRoles.Any(gebruikersRol => gebruikersRol.UserId == koppeling.VoogdId &&
+                        context.Roles.Any(rol => rol.Id == gebruikersRol.RoleId && rol.NormalizedName == "OUDER")))
                 .Select(koppeling => koppeling.Voogd.Email).ToListAsync();
             var adressen = ouders.Prepend(inschrijving.Zwemmer.Email).ToList();
             var allesGelukt = adressen.All(email => !string.IsNullOrWhiteSpace(email));
