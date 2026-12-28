@@ -64,6 +64,50 @@ public class GebruikersbeheerController(
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    public async Task<IActionResult> FederatieNummerOpslaan(FederatieNummerViewModel model)
+    {
+        IActionResult Terug(string melding, bool fout)
+        {
+            TempData["GebruikersbeheerMelding"] = melding;
+            TempData["GebruikersbeheerFout"] = fout;
+            return RedirectToAction(nameof(Details), new { id = model.Id, model.Zoekterm, model.FilterRol });
+        }
+
+        var nummer = model.FederatieNummer?.Trim();
+        if (string.IsNullOrEmpty(nummer) || nummer.Length > 256)
+            return Terug("Vul een federatienummer van maximaal 256 tekens in.", true);
+
+        try
+        {
+            // Ook gelijktijdige toekenningen moeten de controle en het opslaan samen uitvoeren.
+            await using var transactie = await context.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+            var gebruiker = await userManager.FindByIdAsync(model.Id);
+            if (gebruiker == null || gebruiker.IsVerwijderd == true || !await userManager.IsInRoleAsync(gebruiker, "Zwemmer"))
+                return NotFound();
+            if (string.IsNullOrEmpty(model.ConcurrencyStamp) || gebruiker.ConcurrencyStamp != model.ConcurrencyStamp)
+                return Terug("De gebruiker is intussen gewijzigd. Controleer het federatienummer opnieuw.", true);
+
+            var genormaliseerd = nummer.ToUpperInvariant();
+            if (await context.Users.AnyAsync(g => g.Id != gebruiker.Id && g.FederatieNummer != null &&
+                g.FederatieNummer.Trim().ToUpper() == genormaliseerd))
+                return Terug("Dit federatienummer is al aan een andere gebruiker toegekend.", true);
+
+            gebruiker.FederatieNummer = nummer;
+            var resultaat = await userManager.UpdateAsync(gebruiker);
+            if (!resultaat.Succeeded)
+                return Terug("Het federatienummer kon niet worden opgeslagen. Probeer opnieuw.", true);
+            await transactie.CommitAsync();
+            return Terug("Het federatienummer is opgeslagen.", false);
+        }
+        catch (Exception ex) when (ex is DbUpdateException or DbException or InvalidOperationException { InnerException: DbException })
+        {
+            logger.LogWarning(ex, "Federatienummer voor gebruiker {GebruikerId} kon niet worden opgeslagen.", model.Id);
+            return Terug("Het federatienummer kon niet worden opgeslagen. Probeer opnieuw.", true);
+        }
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> RollenOpslaan(GebruikersbeheerRollenViewModel model)
     {
         var gebruikerId = userManager.GetUserId(User);

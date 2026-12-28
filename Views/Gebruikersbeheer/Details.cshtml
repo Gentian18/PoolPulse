@@ -24,9 +24,24 @@
                 <div><dt>Geboortedatum</dt><dd>@(Model.Geboortedatum?.ToString("dd/MM/yyyy") ?? "Niet ingevuld")</dd></div>
                 <div><dt>Geslacht</dt><dd>@(Model.Geslacht ?? "Niet ingevuld")</dd></div>
                 <div><dt>Uniek nummer</dt><dd>@Model.UniekNummer</dd></div>
+                <div><dt>Federatienummer</dt><dd>@(string.IsNullOrWhiteSpace(Model.FederatieNummer) ? "Niet ingevuld" : Model.FederatieNummer)</dd></div>
                 <div><dt>Status</dt><dd>@(Model.IsActief ? "Actief" : "Inactief")</dd></div>
             </dl>
         </section>
+        @if (Model.GeselecteerdeRollen.Contains("Zwemmer"))
+        {
+            <section class="gb-paneel" aria-labelledby="federatie-titel">
+                <p class="pp-kicker">ZWEMMER</p><h2 id="federatie-titel">Federatienummer</h2>
+                <form method="post" asp-action="FederatieNummerOpslaan">
+                    <input type="hidden" name="Id" value="@Model.Id" />
+                    <input type="hidden" name="ConcurrencyStamp" value="@Model.ConcurrencyStamp" />
+                    <input type="hidden" name="Zoekterm" value="@Model.Zoekterm" />
+                    <input type="hidden" name="FilterRol" value="@Model.FilterRol" />
+                    <div class="carpool-veld"><label for="federatieNummer">Federatienummer</label><input id="federatieNummer" name="FederatieNummer" value="@Model.FederatieNummer" maxlength="256" required /></div>
+                    <button class="pp-knop pp-knop-blauw" type="submit">Nummer opslaan <span aria-hidden="true">→</span></button>
+                </form>
+            </section>
+        }
         <section class="gb-paneel" aria-labelledby="rollen-titel">
             <p class="pp-kicker">TOEGANG</p><h2 id="rollen-titel">Rollen beheren</h2>
             <p class="gb-uitleg">Een gebruiker kan meerdere rollen hebben. Selecteer minstens één rol.</p>

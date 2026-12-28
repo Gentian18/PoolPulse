@@ -26,12 +26,22 @@ public class GebruikersbeheerDetailsViewModel
     public DateOnly? Geboortedatum { get; set; }
     public string? Geslacht { get; set; }
     public string UniekNummer { get; set; } = string.Empty;
+    public string? FederatieNummer { get; set; }
     public bool IsActief { get; set; }
     public string? Zoekterm { get; set; }
     public string? FilterRol { get; set; }
     public string? ConcurrencyStamp { get; set; }
     public List<string> BeschikbareRollen { get; set; } = [];
     public List<string> GeselecteerdeRollen { get; set; } = [];
+}
+
+public class FederatieNummerViewModel
+{
+    public string Id { get; set; } = string.Empty;
+    public string? FederatieNummer { get; set; }
+    public string? ConcurrencyStamp { get; set; }
+    public string? Zoekterm { get; set; }
+    public string? FilterRol { get; set; }
 }
 
 public class GebruikersbeheerRollenViewModel
