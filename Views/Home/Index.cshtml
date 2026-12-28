@@ -8,7 +8,7 @@
         <div class="landing-hero-inhoud">
             <p class="landing-eyebrow"><span></span> JOUW ZWEMCLUB, JOUW PLEK</p>
             <h1 id="landing-title">Samen maken<br />we <em>golven.</em></h1>
-            <p class="landing-hero-intro">Van je eerste baantje tot je volgende wedstrijd: bij PoolPulse zwemmen we samen vooruit.</p>
+            <p class="landing-hero-intro">Van je eerste baantje tot je volgende wedstrijd: bij @ViewData["Clubnaam"] zwemmen we samen vooruit.</p>
             <div class="landing-hero-acties">
                 @if (User.Identity?.IsAuthenticated == true)
                 {
@@ -31,7 +31,7 @@
     <section class="landing-welkom" aria-labelledby="landing-welkom-title">
         <div class="landing-sectiekop">
             <div>
-                <p class="landing-kicker"><span></span> WELKOM BIJ POOLPULSE</p>
+                <p class="landing-kicker"><span></span> WELKOM BIJ @ViewData["Clubnaam"]</p>
                 <h2 id="landing-welkom-title">Meer dan <em>zwemmen.</em></h2>
             </div>
             <p>Een plek waar we samen trainen, elkaar aanmoedigen en met plezier vooruitgaan.</p>

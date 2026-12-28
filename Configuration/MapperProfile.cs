@@ -119,13 +119,6 @@ public static class MapperProfile
         doel.MaxAantalInschrijvingen = bron.Capaciteit!.Value;
     }
 
-    public static ContactViewModel NaarContact(Gebruiker bron) => new()
-    {
-        Voornaam = bron.Voornaam ?? string.Empty,
-        Naam = bron.Naam ?? string.Empty,
-        Email = bron.Email ?? string.Empty
-    };
-
     public static MijnAccountViewModel NaarMijnAccount(Gebruiker bron) => new()
     {
         Voornaam = bron.Voornaam ?? string.Empty,
