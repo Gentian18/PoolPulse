@@ -25,6 +25,7 @@ public static class MapperProfile
         Geboortedatum = gebruiker.Geboortedatum,
         Geslacht = gebruiker.Geslacht?.Naam,
         UniekNummer = gebruiker.UniekNummer,
+        FederatieNummer = gebruiker.FederatieNummer,
         IsActief = gebruiker.IsActief,
         ConcurrencyStamp = gebruiker.ConcurrencyStamp,
         GeselecteerdeRollen = rollen.ToList()
