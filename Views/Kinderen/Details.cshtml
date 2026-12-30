@@ -10,7 +10,7 @@
         <div class="kinderen-hero">
             <div>
                 <h1>@Model.Voornaam @Model.Naam</h1>
-                <p>Bekijk de wedstrijdinschrijvingen van dit kind.</p>
+                <p>Bekijk de gegevens en wedstrijdinschrijvingen van dit kind.</p>
             </div>
 
             <div class="kinderen-acties">
@@ -22,6 +22,10 @@
             </div>
         </div>
 
+        @if (TempData["KindContactMelding"] is string melding)
+        {
+            <div class="melding melding-succes" role="status">@melding</div>
+        }
         <div class="kind-kaart">
             <div class="kind-info">
 
@@ -34,6 +38,10 @@
                     <strong>Uniek nummer:</strong>
                     @Model.UniekNummer
                 </p>
+
+                <p><strong>E-mailadres:</strong> @(string.IsNullOrWhiteSpace(Model.Email) ? "Niet ingevuld" : Model.Email)</p>
+                <p><strong>Gsm-nummer:</strong> @(string.IsNullOrWhiteSpace(Model.Telefoonnummer) ? "Niet ingevuld" : Model.Telefoonnummer)</p>
+                <a asp-controller="KindContact" asp-action="Aanpassen" asp-route-id="@Model.Id" class="btn-kinderen btn-kinderen-primair">Contactgegevens aanpassen</a>
 
                 @if (Model.Wedstrijden.Any())
                 {
