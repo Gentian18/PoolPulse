@@ -1,0 +1,23 @@
+@model Zwemclub.ViewModels.KindContactViewModel
+@{ ViewData["Title"] = "Contactgegevens aanpassen"; }
+<div class="kinderen-view-toevoegen">
+    <div class="kind-toevoegen-pagina">
+        <div class="kind-toevoegen-container">
+            <div class="kind-toevoegen-header"><h1>Contactgegevens</h1><p>Pas de contactgegevens van @Model.Naam aan.</p></div>
+            <div class="kind-toevoegen-formulier">
+                <form asp-action="Aanpassen" asp-route-id="@ViewContext.RouteData.Values["id"]" method="post">
+                    <input asp-for="ConcurrencyStamp" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="validatie-samenvatting" role="alert"></div>
+                    <p>Beide velden zijn optioneel. Het e-mailadres wordt ook gebruikt om aan te melden als je kind een account met wachtwoord heeft.</p>
+                    <div class="form-groep"><label asp-for="Email"></label><input asp-for="Email" type="email" maxlength="256" autocomplete="email" /><span asp-validation-for="Email" class="validatie-fout"></span></div>
+                    <div class="form-groep"><label asp-for="Telefoonnummer"></label><input asp-for="Telefoonnummer" type="tel" maxlength="50" autocomplete="tel" /><span asp-validation-for="Telefoonnummer" class="validatie-fout"></span></div>
+                    <div class="form-knoppen">
+                        <a asp-controller="Kinderen" asp-action="Details" asp-route-id="@ViewContext.RouteData.Values["id"]" class="btn-annuleren">Annuleren</a>
+                        <button type="submit" class="btn-opslaan">Gegevens opslaan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

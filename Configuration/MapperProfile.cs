@@ -164,7 +164,8 @@ public static class MapperProfile
     public static KindViewModel NaarKind(Gebruiker bron) => new()
     {
         Id = bron.Id, Voornaam = bron.Voornaam ?? string.Empty, Naam = bron.Naam ?? string.Empty,
-        Geboortedatum = bron.Geboortedatum, UniekNummer = bron.UniekNummer, ProfielFoto = bron.ProfielFoto
+        Geboortedatum = bron.Geboortedatum, UniekNummer = bron.UniekNummer, ProfielFoto = bron.ProfielFoto,
+        Email = bron.Email, Telefoonnummer = bron.PhoneNumber
     };
 
     public static AccountBevestigingViewModel NaarAccountBevestiging(Gebruiker bron, string? geslacht, string rol) => new()
