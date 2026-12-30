@@ -1,9 +1,6 @@
 @model Zwemclub.ViewModels.ContactViewModel
 @{
     ViewData["Title"] = "Contact";
-    var eersteInitiaal = string.IsNullOrWhiteSpace(Model.Voornaam) ? "" : Model.Voornaam.Trim()[..1];
-    var tweedeInitiaal = string.IsNullOrWhiteSpace(Model.Naam) ? "" : Model.Naam.Trim()[..1];
-    var initialen = (eersteInitiaal + tweedeInitiaal).ToUpperInvariant();
 }
 
 <div class="pp-page">
@@ -19,28 +16,42 @@
 
     <section id="contactgegevens" class="pp-sectie" aria-labelledby="contactgegevens-titel">
         <div class="pp-sectiekop">
-            <div><p class="pp-kicker"><span></span> CONTACTGEGEVENS</p><h2 id="contactgegevens-titel">Hoe kunnen we helpen<span>?</span></h2><p>Neem contact op met de voorzitter van de zwemclub.</p></div>
+            <div><p class="pp-kicker"><span></span> CONTACTGEGEVENS</p><h2 id="contactgegevens-titel">Hoe kunnen we helpen<span>?</span></h2><p>Neem contact op met onze zwemclub.</p></div>
             <span class="pp-merk" aria-hidden="true">POOLPULSE <span>✦</span></span>
         </div>
         <div class="pp-contact-grid">
-            @if (!string.IsNullOrWhiteSpace(Model.Email))
+            @if (!string.IsNullOrWhiteSpace(Model.Email) || !string.IsNullOrWhiteSpace(Model.Telefoonnummer) || !string.IsNullOrWhiteSpace(Model.Locatie))
             {
                 <article class="pp-contact-kaart">
                     <div class="pp-contact-kop">
-                        <span class="pp-contact-avatar" aria-hidden="true">@(string.IsNullOrWhiteSpace(initialen) ? "P" : initialen)</span>
-                        <div><p>JOUW CONTACTPERSOON</p><h3>@(string.IsNullOrWhiteSpace(Model.VolledigeNaam) ? "Voorzitter" : Model.VolledigeNaam)</h3><span>Voorzitter</span></div>
+                        <span class="pp-contact-avatar" aria-hidden="true">✉</span>
+                        <div><p>CONTACTGEGEVENS</p><h3>@Model.Clubnaam</h3><span>Zwemclub</span></div>
                     </div>
                     <div class="pp-contact-inhoud">
                         <h4>Stuur ons een bericht</h4>
                         <p>Heb je een vraag over lid worden, trainingen, wedstrijden of de werking van onze club? Neem gerust contact op.</p>
-                        <div class="pp-contact-email"><span>E-MAILADRES</span><a href="mailto:@Model.Email">@Model.Email</a></div>
-                        <a href="mailto:@Model.Email" class="pp-knop pp-knop-blauw">Stuur een e-mail <span aria-hidden="true">→</span></a>
+                        @if (!string.IsNullOrWhiteSpace(Model.Email))
+                        {
+                            <div class="pp-contact-email"><span>E-MAILADRES</span><a href="mailto:@Model.Email">@Model.Email</a></div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.Telefoonnummer))
+                        {
+                            <div class="pp-contact-email"><span>TELEFOONNUMMER</span><p>@Model.Telefoonnummer</p></div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.Locatie))
+                        {
+                            <div class="pp-contact-email"><span>LOCATIE</span><p>@Model.Locatie</p></div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.Email))
+                        {
+                            <a href="mailto:@Model.Email" class="pp-knop pp-knop-blauw">Stuur een e-mail <span aria-hidden="true">→</span></a>
+                        }
                     </div>
                 </article>
             }
             else
             {
-                <div class="pp-contact-kaart pp-contact-leeg"><span class="pp-contact-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg></span><h3>Contactgegevens niet beschikbaar</h3><p>De contactgegevens van onze voorzitter zijn momenteel niet beschikbaar.</p></div>
+                <div class="pp-contact-kaart pp-contact-leeg"><span class="pp-contact-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg></span><h3>Contactgegevens niet beschikbaar</h3><p>De contactgegevens van de zwemclub zijn momenteel niet beschikbaar.</p></div>
             }
             <aside class="pp-contact-extra">
                 <p class="pp-contact-extra-label">ONTDEK POOLPULSE</p>

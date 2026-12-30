@@ -1,30 +1,21 @@
-using Zwemclub.Configuration;
 using Zwemclub.ViewModels;
 
 namespace Zwemclub.Controllers
 {
     [AllowAnonymous]
-    public class ContactController : Controller
+    public class ContactController(ZwemclubContext context) : Controller
     {
-        private readonly UserManager<Gebruiker> _userManager;
-
-        public ContactController(UserManager<Gebruiker> userManager)
-        {
-            _userManager = userManager;
-        }
         public async Task<IActionResult> IndexAsync()
         {
-            var voorzitter =
-                await _userManager.FindByIdAsync("zwemclub-voorzitter");
-
-            if (voorzitter == null)
+            var parameters = await context.Parameters.AsNoTracking().Where(p =>
+                p.Naam == "Clubnaam" || p.Naam == "ContactEmail" || p.Naam == "ContactTelefoon" || p.Naam == "ContactLocatie").ToListAsync();
+            return View(new ContactViewModel
             {
-                return View(new ContactViewModel());
-            }
-
-            var viewModel = MapperProfile.NaarContact(voorzitter);
-
-            return View(viewModel);
+                Clubnaam = parameters.FirstOrDefault(p => p.Naam == "Clubnaam")?.Waarde ?? "Zwemclub",
+                Email = await ClubContactEmail.BepaalAsync(context, parameters.FirstOrDefault(p => p.Naam == "ContactEmail")?.Waarde),
+                Telefoonnummer = parameters.FirstOrDefault(p => p.Naam == "ContactTelefoon")?.Waarde,
+                Locatie = parameters.FirstOrDefault(p => p.Naam == "ContactLocatie")?.Waarde
+            });
         }
     }
 }

@@ -1,0 +1,70 @@
+@model Zwemclub.ViewModels.ParametersViewModel
+@{ ViewData["Title"] = "Clubgegevens"; }
+<div class="clubinstellingen">
+    <a class="clubinstellingen-terug" asp-controller="Dashboard" asp-action="Voorzitter"><span aria-hidden="true">←</span> Terug naar dashboard</a>
+    <header class="clubinstellingen-hero">
+        <div class="clubinstellingen-hero-tekst">
+            <p class="clubinstellingen-label"><span></span> JOUW CLUB, JOUW GEGEVENS</p>
+            <h1>Maak de club<br /><em>vindbaar.</em></h1>
+            <p>Houd de gegevens van je zwemclub op één plek actueel. Zo weten bezoekers altijd waar ze terechtkunnen.</p>
+        </div>
+        <div class="clubinstellingen-hero-badge" aria-hidden="true"><img src="~/images/golven.svg" alt="" /><span>POOLPULSE<small>SAMEN IN BEWEGING</small></span></div>
+    </header>
+    @if (TempData["ParametersMelding"] is string melding)
+    {
+        <div class="alert alert-success clubinstellingen-melding" role="status">@melding</div>
+    }
+    <div class="clubinstellingen-layout">
+        <section class="clubinstellingen-kaart" aria-labelledby="instellingen-titel">
+            <div class="clubinstellingen-kaart-kop">
+                <span class="clubinstellingen-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8l8-5 8 5v12M2 20h20M9 20v-6h6v6M9 9h.01M15 9h.01" /></svg></span>
+                <div><p class="clubinstellingen-kicker">DE BASIS</p><h2 id="instellingen-titel">Clubgegevens</h2><p>Dit zijn de gegevens die bezoekers van je club zien.</p></div>
+            </div>
+            @if (ViewData["ParameterOntbreekt"] is true)
+            {
+                <div class="alert alert-warning" role="alert">De instelling voor de clubnaam ontbreekt in de databank. Controleer of de databank up-to-date is.</div>
+            }
+            else
+            {
+                <form asp-action="Index" method="post" class="clubinstellingen-formulier">
+                    <div asp-validation-summary="ModelOnly" class="clubinstellingen-fout" role="alert"></div>
+                    <div class="clubinstellingen-veld clubinstellingen-vol">
+                        <div class="clubinstellingen-veld-kop"><label asp-for="Clubnaam"></label><span>Verplicht</span></div>
+                        <input asp-for="Clubnaam" maxlength="256" placeholder="Bijvoorbeeld Zwemclub De Golf" />
+                        <small>Deze naam verschijnt op de homepage.</small>
+                        <span asp-validation-for="Clubnaam" class="clubinstellingen-fout"></span>
+                    </div>
+                    <div class="clubinstellingen-scheiding clubinstellingen-vol"><span>CONTACTGEGEVENS</span><i></i></div>
+                    <div class="clubinstellingen-veld">
+                        <label asp-for="ContactEmail"></label>
+                        <input asp-for="ContactEmail" type="email" maxlength="256" placeholder="contact@zwemclub.be" />
+                        <span asp-validation-for="ContactEmail" class="clubinstellingen-fout"></span>
+                    </div>
+                    <div class="clubinstellingen-veld">
+                        <label asp-for="Telefoonnummer"></label>
+                        <input asp-for="Telefoonnummer" type="tel" maxlength="50" placeholder="Bijvoorbeeld 014 12 34 56" />
+                        <span asp-validation-for="Telefoonnummer" class="clubinstellingen-fout"></span>
+                    </div>
+                    <div class="clubinstellingen-veld clubinstellingen-vol">
+                        <label asp-for="Locatie"></label>
+                        <input asp-for="Locatie" maxlength="256" placeholder="Bijvoorbeeld Zwembad De Golf, Turnhout" />
+                        <small>De contactgegevens zijn optioneel en verschijnen op de contactpagina.</small>
+                        <span asp-validation-for="Locatie" class="clubinstellingen-fout"></span>
+                    </div>
+                    <div class="clubinstellingen-acties clubinstellingen-vol">
+                        <a asp-controller="Dashboard" asp-action="Voorzitter">Annuleren</a>
+                        <button type="submit">Wijzigingen opslaan <span aria-hidden="true">→</span></button>
+                    </div>
+                </form>
+            }
+        </section>
+        <aside class="clubinstellingen-tip">
+            <span class="clubinstellingen-tip-icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+            <p class="clubinstellingen-kicker">GOED OM TE WETEN</p>
+            <h2>Altijd bereikbaar.</h2>
+            <p>De ingevulde contactgegevens zijn voor iedereen zichtbaar op de contactpagina.</p>
+            <a asp-controller="Contact" asp-action="Index">Bekijk de contactpagina <span aria-hidden="true">↗</span></a>
+        </aside>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -105,7 +105,7 @@ namespace Zwemclub.Controllers
                         Antwoord = "Foto’s van leden worden enkel gepubliceerd wanneer de betrokken personen daarvoor toestemming hebben gegeven. Op de fotopagina staan momenteel voorbeeldbeelden.",
                         LinkTekst = "Bekijk de foto’s", LinkController = "Fotos", LinkActie = "Index" },
                     new() { Vraag = "Bij wie kan ik terecht met andere vragen?",
-                        Antwoord = "Neem contact op met de voorzitter van de club. Je vindt het e-mailadres op de contactpagina.",
+                        Antwoord = "Neem contact op met de club. Je vindt de beschikbare contactgegevens op de contactpagina.",
                         LinkTekst = "Naar de contactpagina", LinkController = "Contact", LinkActie = "Index" }
                 ]
             }

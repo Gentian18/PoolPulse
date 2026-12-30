@@ -3,8 +3,11 @@ namespace Zwemclub.Controllers
     [AllowAnonymous]
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        public async Task<IActionResult> Index([FromServices] ZwemclubContext context)
         {
+            var clubnaam = await context.Parameters.AsNoTracking()
+                .Where(p => p.Naam == "Clubnaam").Select(p => p.Waarde).FirstOrDefaultAsync();
+            ViewData["Clubnaam"] = string.IsNullOrWhiteSpace(clubnaam) ? "Zwemclub" : clubnaam;
             return View();
         }
 
