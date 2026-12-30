@@ -12,7 +12,7 @@ namespace Zwemclub.Controllers
             return View(new ContactViewModel
             {
                 Clubnaam = parameters.FirstOrDefault(p => p.Naam == "Clubnaam")?.Waarde ?? "Zwemclub",
-                Email = parameters.FirstOrDefault(p => p.Naam == "ContactEmail")?.Waarde,
+                Email = await ClubContactEmail.BepaalAsync(context, parameters.FirstOrDefault(p => p.Naam == "ContactEmail")?.Waarde),
                 Telefoonnummer = parameters.FirstOrDefault(p => p.Naam == "ContactTelefoon")?.Waarde,
                 Locatie = parameters.FirstOrDefault(p => p.Naam == "ContactLocatie")?.Waarde
             });

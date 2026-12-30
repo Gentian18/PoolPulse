@@ -23,7 +23,7 @@ public class ParametersController(ZwemclubContext context, ILogger<ParametersCon
         return View(new ParametersViewModel
         {
             Clubnaam = parameter.Waarde,
-            ContactEmail = parameters.FirstOrDefault(p => p.Naam == "ContactEmail")?.Waarde,
+            ContactEmail = await ClubContactEmail.BepaalAsync(context, parameters.FirstOrDefault(p => p.Naam == "ContactEmail")?.Waarde),
             Telefoonnummer = parameters.FirstOrDefault(p => p.Naam == "ContactTelefoon")?.Waarde,
             Locatie = parameters.FirstOrDefault(p => p.Naam == "ContactLocatie")?.Waarde
         });
@@ -74,7 +74,8 @@ public class ParametersController(ZwemclubContext context, ILogger<ParametersCon
             {
                 var bestaande = parameters.FirstOrDefault(p => p.Naam == naam);
                 if (bestaande != null) bestaande.Waarde = waarde ?? string.Empty;
-                else if (!string.IsNullOrEmpty(waarde)) context.Parameters.Add(new Parameter { Naam = naam, Waarde = waarde });
+                else if (naam == "ContactEmail" || !string.IsNullOrEmpty(waarde))
+                    context.Parameters.Add(new Parameter { Naam = naam, Waarde = waarde ?? string.Empty });
             }
             await context.SaveChangesAsync();
             await transactie.CommitAsync();
