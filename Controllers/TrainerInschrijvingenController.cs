@@ -87,6 +87,7 @@ public class TrainerInschrijvingenController(
         }
 
         var mailGelukt = true;
+        var zwemmersZonderOntvangers = new List<string>();
         foreach (var zwemmer in zwemmers)
         {
             try
@@ -98,7 +99,12 @@ public class TrainerInschrijvingenController(
                     .Select(k => k.Voogd.Email).ToListAsync();
                 var ontvangers = ouders.Prepend(zwemmer.Email)
                     .Where(email => !string.IsNullOrWhiteSpace(email))
-                    .Select(email => email!.Trim()).Distinct(StringComparer.OrdinalIgnoreCase);
+                    .Select(email => email!.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+                if (ontvangers.Count == 0)
+                {
+                    zwemmersZonderOntvangers.Add($"{zwemmer.Voornaam} {zwemmer.Naam}".Trim());
+                    continue;
+                }
                 var bericht = $"Een trainer heeft een zwemmer ingeschreven voor een wedstrijdreeks.\n\n" +
                     $"Zwemmer: {zwemmer.Voornaam} {zwemmer.Naam}\n" +
                     $"Wedstrijd: {reeks!.Wedstrijd.Naam}\nDatum: {reeks.Wedstrijd.Datum:dd/MM/yyyy}\n" +
@@ -119,9 +125,13 @@ public class TrainerInschrijvingenController(
                 mailGelukt = false;
             }
         }
-        TempData["TrainerInschrijvingMelding"] = mailGelukt
-            ? $"{ids.Count} {(ids.Count == 1 ? "zwemmer is" : "zwemmers zijn")} ingeschreven."
-            : $"{ids.Count} {(ids.Count == 1 ? "zwemmer is" : "zwemmers zijn")} ingeschreven, maar niet alle e-mails konden worden verstuurd.";
+        var melding = $"{ids.Count} {(ids.Count == 1 ? "zwemmer is" : "zwemmers zijn")} ingeschreven.";
+        if (zwemmersZonderOntvangers.Count > 0)
+            melding += $" Voor {string.Join(", ", zwemmersZonderOntvangers)} is geen e-mailadres beschikbaar bij de zwemmer of gekoppelde actieve ouders; er is geen e-mail verstuurd.";
+        if (!mailGelukt)
+            melding += " Niet alle e-mails konden worden verstuurd.";
+        TempData["TrainerInschrijvingMelding"] = melding;
+        TempData["TrainerInschrijvingWaarschuwing"] = zwemmersZonderOntvangers.Count > 0 || !mailGelukt;
         return RedirectToAction(nameof(Index), new { wedstrijdId = model.WedstrijdId, reeksId = model.ReeksId });
     }
 

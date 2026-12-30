@@ -12,7 +12,7 @@
 
     @if (TempData["TrainerInschrijvingMelding"] is string melding)
     {
-        <div class="ti-melding" role="status">@melding</div>
+        <div class="@(TempData["TrainerInschrijvingWaarschuwing"] is true ? "alert alert-warning mt-3" : "ti-melding")" role="status">@melding</div>
     }
     <div asp-validation-summary="All" class="ti-fouten" role="alert"></div>
     <div class="ib-inline-link"><a asp-controller="InschrijvingenBevestigen" asp-action="Index">Bestaande inschrijvingen bevestigen <span aria-hidden="true">→</span></a></div>
